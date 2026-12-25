@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/nest_sheet.png" id="1_uaufu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6unbm"]
+atlas = ExtResource("1_uaufu")
+region = Rect2(0, 0, 288, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3lms"]
+atlas = ExtResource("1_uaufu")
+region = Rect2(288, 0, 288, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_378ko"]
+atlas = ExtResource("1_uaufu")
+region = Rect2(576, 0, 288, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t21y"]
+atlas = ExtResource("1_uaufu")
+region = Rect2(864, 0, 288, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6unbm")
+}],
+"loop": 1,
+"name": &"off",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3lms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_378ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t21y")
+}],
+"loop": 1,
+"name": &"on",
+"speed": 4.0
+}]

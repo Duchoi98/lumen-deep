@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/plants/fan_fungus_sheet.png" id="1_iwna6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp32y"]
+atlas = ExtResource("1_iwna6")
+region = Rect2(0, 0, 192, 216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juhna"]
+atlas = ExtResource("1_iwna6")
+region = Rect2(0, 0, 192, 216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1fw6"]
+atlas = ExtResource("1_iwna6")
+region = Rect2(192, 0, 192, 216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0o38"]
+atlas = ExtResource("1_iwna6")
+region = Rect2(384, 0, 192, 216)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp32y")
+}],
+"loop": 1,
+"name": &"growing",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_juhna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1fw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0o38")
+}],
+"loop": 1,
+"name": &"ripe",
+"speed": 3.0
+}]

@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/machines_sheet.png" id="1_s4x0x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6um7"]
+atlas = ExtResource("1_s4x0x")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5uua"]
+atlas = ExtResource("1_s4x0x")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxs8x"]
+atlas = ExtResource("1_s4x0x")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq04w"]
+atlas = ExtResource("1_s4x0x")
+region = Rect2(144, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6um7")
+}],
+"loop": 1,
+"name": &"off",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5uua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxs8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq04w")
+}],
+"loop": 1,
+"name": &"on",
+"speed": 6.0
+}]

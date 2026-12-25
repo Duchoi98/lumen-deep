@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToolDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/tool_def.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/stone_pick.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+id = "stone_pick"
+display_name = "Stone Pick"
+required_research = "Stone pick"
+action_kind = 0
+dig_level = 1
+work_duration = 2.4
+texture = ExtResource("2_tex")
+hold_offset = Vector2(6, -9)
+swing_angles = PackedFloat32Array(-32, -8, 28, 4)

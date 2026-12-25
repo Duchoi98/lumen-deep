@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MaterialDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/material_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/materials/stone.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "Stone"
+display_name = "Stone"
+block_kind = 1
+required_dig_level = 1
+yield_kg = 3
+tile_atlas_coords = Vector2i(0, 0)
+texture = ExtResource("2")
+primary_color = Color(0.584, 0.702, 0.82, 1)
+highlight_color = Color(0.91, 0.957, 1, 1)
+glow_color = Color(0, 0, 0, 0)

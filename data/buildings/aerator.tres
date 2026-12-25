@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/building_def.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/aerator_frames.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = 4
+key = "aerator"
+display_name = "Aerator"
+cost_material = "Stone"
+cost_amount = 4
+power_delta = -1
+is_tile_structure = false
+tile_atlas_coords = Vector2i(0, 0)
+sprite_frames = ExtResource("2")
+light_color = Color(0.15, 0.86, 0.95, 1)
+light_radius = 32.0
+light_energy = 0.45

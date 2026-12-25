@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MaterialDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/material_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/materials/dirt.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "Dirt"
+display_name = "Dirt"
+block_kind = 5
+required_dig_level = 0
+yield_kg = 2
+tile_atlas_coords = Vector2i(1, 0)
+texture = ExtResource("2")
+primary_color = Color(0.725, 0.412, 0.251, 1)
+highlight_color = Color(1, 0.733, 0.467, 1)
+glow_color = Color(0, 0, 0, 0)

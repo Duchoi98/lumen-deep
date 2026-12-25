@@ -1,0 +1,66 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/plants/sunberry_sheet.png" id="1_ehj4b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blmwq"]
+atlas = ExtResource("1_ehj4b")
+region = Rect2(336, 0, 112, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s73pd"]
+atlas = ExtResource("1_ehj4b")
+region = Rect2(0, 0, 112, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ssu1"]
+atlas = ExtResource("1_ehj4b")
+region = Rect2(112, 0, 112, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6k83"]
+atlas = ExtResource("1_ehj4b")
+region = Rect2(224, 0, 112, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwmoi"]
+atlas = ExtResource("1_ehj4b")
+region = Rect2(224, 0, 112, 120)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blmwq")
+}],
+"loop": 1,
+"name": &"abundant",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s73pd")
+}],
+"loop": 1,
+"name": &"depleted",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ssu1")
+}],
+"loop": 1,
+"name": &"growing",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6k83")
+}],
+"loop": 1,
+"name": &"mature",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwmoi")
+}],
+"loop": 1,
+"name": &"ripe",
+"speed": 2.0
+}]

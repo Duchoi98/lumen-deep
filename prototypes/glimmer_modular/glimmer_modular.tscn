@@ -1,0 +1,133 @@
+[gd_scene load_steps=2 format=3 uid="uid://glimmer_modular_proto_01"]
+
+[ext_resource type="Script" path="res://prototypes/glimmer_modular/glimmer_modular.gd" id="1_ctrl"]
+
+[node name="GlimmerModular" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="BodyRoot" type="Node2D" parent="."]
+position = Vector2(0, -108)
+
+[node name="TailPivot" type="Node2D" parent="BodyRoot"]
+position = Vector2(-36, 46)
+
+[node name="TailSprite" type="Sprite2D" parent="BodyRoot/TailPivot"]
+z_index = -30
+position = Vector2(-148, -116)
+scale = Vector2(0.98, 0.98)
+centered = false
+
+[node name="HipFar" type="Node2D" parent="BodyRoot"]
+position = Vector2(32, 42)
+rotation = -0.0698132
+
+[node name="LegFarSprite" type="Sprite2D" parent="BodyRoot/HipFar"]
+z_index = -20
+position = Vector2(-34, -22)
+scale = Vector2(0.88, 0.86)
+centered = false
+
+[node name="ShoulderFar" type="Node2D" parent="BodyRoot"]
+position = Vector2(42, -40)
+rotation = -0.174533
+
+[node name="ArmFarSprite" type="Sprite2D" parent="BodyRoot/ShoulderFar"]
+z_index = -15
+position = Vector2(-26, -18)
+scale = Vector2(0.86, 0.84)
+centered = false
+
+[node name="TorsoSprite" type="Sprite2D" parent="BodyRoot"]
+position = Vector2(-68, -96)
+centered = false
+
+[node name="HipNear" type="Node2D" parent="BodyRoot"]
+position = Vector2(-30, 40)
+rotation = 0.0698132
+
+[node name="LegNearSprite" type="Sprite2D" parent="BodyRoot/HipNear"]
+z_index = 10
+position = Vector2(-44, -26)
+scale = Vector2(0.92, 0.88)
+centered = false
+
+[node name="ShoulderNear" type="Node2D" parent="BodyRoot"]
+position = Vector2(-32, -40)
+
+[node name="ArmNearSprite" type="Sprite2D" parent="BodyRoot/ShoulderNear"]
+z_index = 15
+position = Vector2(-32, -18)
+scale = Vector2(0.9, 0.88)
+centered = false
+
+[node name="NeckPivot" type="Node2D" parent="BodyRoot"]
+position = Vector2(4, -66)
+
+[node name="GillRightPivot" type="Node2D" parent="BodyRoot/NeckPivot"]
+position = Vector2(82, -68)
+rotation = 0.10472
+
+[node name="GillRightSprite" type="Sprite2D" parent="BodyRoot/NeckPivot/GillRightPivot"]
+z_index = 18
+position = Vector2(-12, -88)
+scale = Vector2(0.88, 0.86)
+centered = false
+
+[node name="GillLeftPivot" type="Node2D" parent="BodyRoot/NeckPivot"]
+position = Vector2(-88, -64)
+rotation = -0.10472
+
+[node name="GillLeftSprite" type="Sprite2D" parent="BodyRoot/NeckPivot/GillLeftPivot"]
+z_index = 20
+position = Vector2(-104, -108)
+scale = Vector2(0.96, 0.96)
+centered = false
+
+[node name="HeadBaseSprite" type="Sprite2D" parent="BodyRoot/NeckPivot"]
+z_index = 30
+position = Vector2(-110, -180)
+centered = false
+
+[node name="AntennaPivot" type="Node2D" parent="BodyRoot/NeckPivot"]
+position = Vector2(4, -156)
+
+[node name="BulbGlowSprite" type="Sprite2D" parent="BodyRoot/NeckPivot/AntennaPivot"]
+modulate = Color(1, 1, 1, 0.88)
+z_index = 31
+position = Vector2(-14, -170)
+scale = Vector2(0.78, 0.78)
+centered = false
+
+[node name="AntennaStalkSprite" type="Sprite2D" parent="BodyRoot/NeckPivot/AntennaPivot"]
+z_index = 32
+position = Vector2(-26, -132)
+scale = Vector2(0.95, 0.95)
+centered = false
+
+[node name="BulbPivot" type="Node2D" parent="BodyRoot/NeckPivot/AntennaPivot"]
+position = Vector2(62, -94)
+rotation = -0.20944
+
+[node name="AntennaBulbSprite" type="Sprite2D" parent="BodyRoot/NeckPivot/AntennaPivot/BulbPivot"]
+z_index = 34
+position = Vector2(-22, -14)
+scale = Vector2(0.76, 0.76)
+centered = false
+
+[node name="EyeLeftSprite" type="Sprite2D" parent="BodyRoot/NeckPivot"]
+z_index = 40
+position = Vector2(-22, -78)
+scale = Vector2(0.48, 0.48)
+centered = false
+
+[node name="EyeRightSprite" type="Sprite2D" parent="BodyRoot/NeckPivot"]
+z_index = 40
+position = Vector2(58, -86)
+scale = Vector2(0.4, 0.46)
+centered = false
+
+[node name="MouthSprite" type="Sprite2D" parent="BodyRoot/NeckPivot"]
+z_index = 41
+position = Vector2(24, -48)
+scale = Vector2(0.46, 0.46)
+centered = false

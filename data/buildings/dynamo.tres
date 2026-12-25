@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/building_def.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/dynamo_frames.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = 3
+key = "dynamo"
+display_name = "Dynamo"
+cost_material = "Stone"
+cost_amount = 5
+power_delta = 3
+is_tile_structure = false
+tile_atlas_coords = Vector2i(0, 0)
+sprite_frames = ExtResource("2")
+light_color = Color(1, 0.6, 0.26, 1)
+light_radius = 32.0
+light_energy = 0.45

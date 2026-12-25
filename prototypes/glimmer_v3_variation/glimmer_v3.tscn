@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://prototypes/glimmer_v3_variation/glimmer_v3.gd" id="1_script"]
+[ext_resource type="Shader" path="res://prototypes/glimmer_v3_variation/glimmer_pigmentation.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://prototypes/glimmer_v3_variation/assets/bodies/standard/body_master.png" id="3_body"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v3"]
+shader = ExtResource("2_shader")
+
+[node name="GlimmerV3" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="BodyMasterSprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_v3")
+texture = ExtResource("3_body")
+centered = false
+
+[node name="EyeLeftOverlay" type="Sprite2D" parent="."]
+
+[node name="EyeRightOverlay" type="Sprite2D" parent="."]
+
+[node name="MouthOverlay" type="Sprite2D" parent="."]
+
+[node name="Anchors" type="Node2D" parent="."]
+
+[node name="EyeLeftAnchor" type="Marker2D" parent="Anchors"]
+
+[node name="EyeRightAnchor" type="Marker2D" parent="Anchors"]
+
+[node name="MouthAnchor" type="Marker2D" parent="Anchors"]
+
+[node name="BulbLightAnchor" type="Marker2D" parent="Anchors"]
+
+[node name="BodyRoot" type="Marker2D" parent="Anchors"]
+
+[node name="GroundAnchor" type="Marker2D" parent="Anchors"]
