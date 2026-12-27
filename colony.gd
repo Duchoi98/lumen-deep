@@ -165,6 +165,8 @@ var start_chamber_cells: Dictionary = {}
 var start_chamber_air_count: int = 0
 var generation_fallbacks: Array[String] = []
 var generated_pocket_count: int = 0
+var glowmoss_occupancy: Dictionary = {}
+var glowmoss_load_revision: int = 0
 
 func _init(p_seed: int = DEFAULT_WORLD_SEED):
 	world_seed = p_seed
@@ -747,7 +749,7 @@ func _generate_natural_dirt_distribution(seed_val: int) -> void:
 	var protected: Dictionary = {}
 
 	# 1. Pocket floor surface deposits & irregular sediment basins across ALL pockets
-	#    (including the natural starting chamber — no flat prepared starting ledge or water shoreline).
+	#    (including the natural starting chamber ΓÇö no flat prepared starting ledge or water shoreline).
 	var floor_y_at_col: Dictionary = {}
 	var floor_cells: Array[Vector2i] = []
 	for x in range(1, W - 1):
@@ -2855,6 +2857,8 @@ func serialize_state() -> Dictionary:
 	data["dirt_richness"] = dirt_richness.duplicate()
 	data["dirt_moisture"] = dirt_moisture.duplicate()
 	data["background_geology"] = background_geology.duplicate()
+	if not glowmoss_occupancy.is_empty():
+		data["glowmoss_occupancy"] = glowmoss_occupancy.duplicate()
 	return data
 
 func save_game(path = SAVE_PATH):
@@ -2903,6 +2907,11 @@ func deserialize_state(data) -> bool:
 		# Deterministic one-time migration for legacy saves without background geology.
 		var legacy_seed: int = world_seed if data.has("world_seed") else _compute_legacy_bg_seed()
 		_generate_background_geology(legacy_seed)
+	if data.has("glowmoss_occupancy") and data["glowmoss_occupancy"] is Dictionary:
+		glowmoss_occupancy = data["glowmoss_occupancy"].duplicate()
+	else:
+		glowmoss_occupancy = {}
+	glowmoss_load_revision += 1
 	sleep_plan = int(data.get("sleep_plan", 0))
 	if data.has("schedule") and data["schedule"] is Array and data["schedule"].size() == SCHEDULE_BLOCKS:
 		schedule = data["schedule"].duplicate()

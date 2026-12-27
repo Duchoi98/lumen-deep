@@ -68,6 +68,7 @@ var muted = false
 var sounds = []
 var voices = []
 var voice = 0
+var env_art_preview_mode: bool = false
 
 func _ready():
 	settings_mgr.settings_path = settings_path
@@ -222,6 +223,44 @@ func restart():
 	last_saved_cycle = sim.current_cycle()
 	reset_ui_state()
 	refresh()
+
+# Reversible development environmental art preview mode (presentation-only; simulation untouched).
+func set_legacy_visual_visibility(opts: Dictionary) -> void:
+	if opts.has("sunberry"):
+		actors.show_sunberry = bool(opts["sunberry"])
+	if opts.has("fiber_plant"):
+		actors.show_fiber_plant = bool(opts["fiber_plant"])
+	if opts.has("simple_nest"):
+		actors.show_simple_nest = bool(opts["simple_nest"])
+	if opts.has("selection_outlines"):
+		actors.show_selection_outlines = bool(opts["selection_outlines"])
+	if opts.has("legacy_mushrooms"):
+		terrain.show_legacy_mushrooms = bool(opts["legacy_mushrooms"])
+	if opts.has("procedural_vegetation"):
+		terrain.show_procedural_vegetation = bool(opts["procedural_vegetation"])
+	if opts.has("glowmoss"):
+		terrain.show_glowmoss = bool(opts["glowmoss"])
+	if opts.has("legacy_glowmoss"):
+		terrain.show_legacy_glowmoss = bool(opts["legacy_glowmoss"])
+	if opts.has("hud"):
+		hud.visible = bool(opts["hud"])
+	if terrain != null and sim != null:
+		terrain.sync(sim, sim.registry)
+	refresh()
+
+func set_env_art_preview_mode(enabled: bool, hide_hud: bool = true) -> void:
+	env_art_preview_mode = enabled
+	set_legacy_visual_visibility({
+		"sunberry": not enabled,
+		"fiber_plant": not enabled,
+		"simple_nest": not enabled,
+		"legacy_mushrooms": not enabled,
+		"procedural_vegetation": not enabled,
+		"glowmoss": true,
+		"legacy_glowmoss": true,
+		"selection_outlines": not enabled,
+		"hud": (not hide_hud) if enabled else true,
+	})
 
 func refresh():
 	var bounds = (CENTER-Vector2(36,150))/magnify
@@ -618,6 +657,7 @@ func _input(e):
 		match e.keycode:
 			KEY_H,KEY_F1: action("help")
 			KEY_F5: action("save")
+			KEY_F8: set_env_art_preview_mode(not env_art_preview_mode)
 			KEY_F9: action("load")
 	if e is InputEventMouseMotion:
 		if painting_schedule and modal == "population":
@@ -721,7 +761,7 @@ func _glimmer_item(c) -> Dictionary:
 		"glimmer_name": str(c.name),
 		"title": str(c.name),
 		"tag": "Glimmer",
-		"summary": "%s · %d kcal · %s"%[state, int(c.kcal), sim.tool_label(c)],
+		"summary": "%s ┬╖ %d kcal ┬╖ %s"%[state, int(c.kcal), sim.tool_label(c)],
 		"rows": [
 			["Stage", life_stage],
 			["State", state],
@@ -806,7 +846,7 @@ func inspect_items(p: Vector2i) -> Array:
 			"kind": "plant",
 			"title": "Golden Reeds",
 			"tag": "Plant",
-			"summary": "Ripe · 2 kg fiber" if ripe else "Regrows in %ds"%rem_s,
+			"summary": "Ripe ┬╖ 2 kg fiber" if ripe else "Regrows in %ds"%rem_s,
 			"rows": [
 				["State", "Ripe" if ripe else "Regrowing (%ds)"%rem_s],
 				["Yield", "%d kg Fiber"%Sim.FIBER_KG],
@@ -819,7 +859,7 @@ func inspect_items(p: Vector2i) -> Array:
 			"kind": "structure",
 			"title": "Simple Nest",
 			"tag": "Building",
-			"summary": "%d/3 asleep · %d/%d kg"%[sim.beds_used(nest_pos), sim.stored_kg(nest_pos), Sim.NEST_MAT_CAP],
+			"summary": "%d/3 asleep ┬╖ %d/%d kg"%[sim.beds_used(nest_pos), sim.stored_kg(nest_pos), Sim.NEST_MAT_CAP],
 			"rows": [
 				["Beds", "%d / %d asleep"%[sim.beds_used(nest_pos), Sim.BEDS]],
 				["Materials", "%d / %d kg"%[sim.stored_kg(nest_pos), Sim.NEST_MAT_CAP]],
@@ -843,7 +883,7 @@ func inspect_items(p: Vector2i) -> Array:
 			"kind": "food",
 			"title": "Sunberry (Loose)",
 			"tag": "Food",
-			"summary": "%d u (%d kcal) · Spoils %ds"%[Sim.food_units(batch.kcal), batch.kcal, secs],
+			"summary": "%d u (%d kcal) ┬╖ Spoils %ds"%[Sim.food_units(batch.kcal), batch.kcal, secs],
 			"rows": [
 				["Amount", "%d u (%d kcal)"%[Sim.food_units(batch.kcal), batch.kcal]],
 				["Spoils in", "%ds"%secs],
@@ -858,7 +898,7 @@ func inspect_items(p: Vector2i) -> Array:
 					"kind": "drop",
 					"title": "%s (%d kg)"%[material, kg],
 					"tag": "Loose",
-					"summary": "Loose material · Gather",
+					"summary": "Loose material ┬╖ Gather",
 					"rows": [["Material", str(material)], ["Mass", "%d kg"%kg]],
 				})
 	# 8. Terrain block or Cavern air
@@ -885,7 +925,7 @@ func inspect_items(p: Vector2i) -> Array:
 					"kind": "tile",
 					"title": bname,
 					"tag": "Terrain",
-					"summary": "%s · Rich %d%% · Moist %d%% · Dig lv %d"%[bmass, rich_pct, moist_pct, req],
+					"summary": "%s ┬╖ Rich %d%% ┬╖ Moist %d%% ┬╖ Dig lv %d"%[bmass, rich_pct, moist_pct, req],
 					"hover_lines": [
 						"Mass %s"%bmass,
 						"Richness %d%%"%rich_pct,
@@ -903,7 +943,7 @@ func inspect_items(p: Vector2i) -> Array:
 					"kind": "tile",
 					"title": bname,
 					"tag": "Terrain",
-					"summary": "%s · Dig lv %d%s"%[bmass, req, "" if can_dig else " · No tool"],
+					"summary": "%s ┬╖ Dig lv %d%s"%[bmass, req, "" if can_dig else " ┬╖ No tool"],
 					"rows": [
 						["Yield", bmass],
 						["Dig level", str(req)],

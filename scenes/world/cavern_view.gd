@@ -4,6 +4,7 @@ const Sim = preload("res://colony.gd")
 const ProcArt = preload("res://scenes/world/procedural_art.gd")
 const BiomeArt = preload("res://scenes/world/biome_art.gd")
 const WaterLayerScript = preload("res://scenes/world/water_layer.gd")
+const GlowmossLayerScript = preload("res://scenes/world/glowmoss_layer.gd")
 const StoneTerrainShader = preload("res://scenes/world/stone_terrain.gdshader")
 const DirtTerrainShader = preload("res://scenes/world/dirt_terrain.gdshader")
 const STONE_TEX_PATH := "res://assets/textures/stone_basalt_seamless.png"
@@ -33,9 +34,12 @@ var _dirt_rich_tex: Texture2D
 var _terrain_sprite: Sprite2D
 var _terrain_img: Image
 var _terrain_tex: ImageTexture
+var _glowmoss_layer: Node2D
 var _water_layer: Node2D
 
 var _baked_sim_id: int = -1
+var _baked_world_seed: int = -1
+var _baked_load_rev: int = -1
 var _prev_cells: Dictionary = {}
 var _prev_water_keys: Dictionary = {}
 var _prev_floor_keys: Dictionary = {}
@@ -43,6 +47,13 @@ var _prev_dirt_richness: Dictionary = {}
 var _prev_dirt_moisture: Dictionary = {}
 var _moss_density: Dictionary = {} # Vector2i -> int (1..3), computed once per new map
 var _deco_map: Dictionary = {}     # Vector2i -> String ("lichen", "sporebells", etc.)
+
+# Reversible environmental art preview visibility flags (presentation-only; simulation state is untouched).
+var show_legacy_mushrooms: bool = true
+var show_procedural_vegetation: bool = true
+var show_glowmoss: bool = true
+var show_legacy_glowmoss: bool = true
+var _prev_vis_sig: int = -1
 
 func _ready() -> void:
 	_ensure_tileset()
@@ -136,10 +147,16 @@ func _ensure_biome_nodes() -> void:
 	_terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_terrain_sprite.texture = _terrain_tex
 	add_child(_terrain_sprite)
+
+	_glowmoss_layer = GlowmossLayerScript.new()
+	_glowmoss_layer.name = "GlowmossLayer"
+	add_child(_glowmoss_layer)
+
 	if structure_layer != null:
 		move_child(_stone_sprite, structure_layer.get_index())
 		move_child(_dirt_sprite, structure_layer.get_index())
 		move_child(_terrain_sprite, structure_layer.get_index())
+		move_child(_glowmoss_layer, structure_layer.get_index())
 
 	_water_layer = WaterLayerScript.new()
 	_water_layer.name = "WaterLayer"
@@ -155,29 +172,51 @@ func sync(sim, registry) -> void:
 		backdrop.sync_world(sim)
 
 	var sim_id: int = sim.get_instance_id()
+	var world_seed_val: int = int(sim.world_seed) if "world_seed" in sim else Sim.DEFAULT_WORLD_SEED
+	var load_rev_val: int = int(sim.glowmoss_load_revision) if "glowmoss_load_revision" in sim else 0
 	var current_water_keys: Dictionary = _collect_water_keys(sim)
 	var current_floor_keys: Dictionary = _collect_floor_keys(sim)
 
-	if _baked_sim_id != sim_id:
+	if _glowmoss_layer != null:
+		_glowmoss_layer.visible = show_glowmoss and show_legacy_glowmoss
+
+	var vis_sig: int = _vis_signature()
+	if _baked_sim_id != sim_id or _baked_world_seed != world_seed_val or _baked_load_rev != load_rev_val:
 		_baked_sim_id = sim_id
+		_baked_world_seed = world_seed_val
+		_baked_load_rev = load_rev_val
+		_prev_vis_sig = vis_sig
 		_init_biome_ecology(sim, current_water_keys)
+		if "glowmoss_occupancy" in sim:
+			if not sim.glowmoss_occupancy.is_empty():
+				_moss_density = sim.glowmoss_occupancy.duplicate()
+			else:
+				sim.glowmoss_occupancy = _moss_density.duplicate()
+		_full_bake_terrain(sim, current_water_keys)
+		if _glowmoss_layer != null:
+			_glowmoss_layer.rebuild_all(sim, _moss_density)
+	elif _prev_vis_sig != vis_sig:
+		_prev_vis_sig = vis_sig
 		_full_bake_terrain(sim, current_water_keys)
 	else:
 		var dirty: Dictionary = {}
+		var moss_dirty_rows: Dictionary = {}
 		# Detect added/removed/changed solid terrain cells
 		for p in sim.cells:
 			if not _prev_cells.has(p) or _prev_cells[p] != sim.cells[p]:
 				_mark_dirty_neighborhood(dirty, p)
-				_moss_density.erase(p)
+				_erase_moss_cell(sim, p)
 				_deco_map.erase(p)
+				_mark_moss_dirty_rows(moss_dirty_rows, p.y)
 		for p in _prev_cells:
 			if not sim.cells.has(p):
 				_mark_dirty_neighborhood(dirty, p)
 				# Freshly excavated surface & anything supported on it stays bare
-				_moss_density.erase(p)
-				_moss_density.erase(p + Vector2i.UP)
+				_erase_moss_cell(sim, p)
+				_erase_moss_cell(sim, p + Vector2i.UP)
 				_deco_map.erase(p)
 				_deco_map.erase(p + Vector2i.UP)
+				_mark_moss_dirty_rows(moss_dirty_rows, p.y)
 		# Detect water shoreline changes (moist soil tinting)
 		for p in current_water_keys:
 			if not _prev_water_keys.has(p):
@@ -189,9 +228,11 @@ func sync(sim, registry) -> void:
 		for p in current_floor_keys:
 			if not _prev_floor_keys.has(p):
 				_mark_dirty_neighborhood(dirty, p, 1)
+				moss_dirty_rows[p.y] = true
 		for p in _prev_floor_keys:
 			if not current_floor_keys.has(p):
 				_mark_dirty_neighborhood(dirty, p, 1)
+				moss_dirty_rows[p.y] = true
 		# Detect dynamic richness/moisture changes on dirt cells (update affected mask cells only)
 		var dirt_prop_dirty: Dictionary = {}
 		for p in sim.dirt_richness:
@@ -203,6 +244,8 @@ func sync(sim, registry) -> void:
 
 		if not dirty.is_empty():
 			_rebake_dirty_tiles(dirty, sim, current_water_keys)
+		if not moss_dirty_rows.is_empty() and _glowmoss_layer != null:
+			_glowmoss_layer.rebuild_rows(moss_dirty_rows.keys(), sim, _moss_density)
 		if not dirt_prop_dirty.is_empty():
 			_update_dirt_mask_dirty(dirt_prop_dirty, sim)
 
@@ -241,6 +284,16 @@ func _collect_floor_keys(sim) -> Dictionary:
 		if sim.machines[p] == Sim.FLOOR:
 			out[p] = true
 	return out
+
+func _erase_moss_cell(sim, p: Vector2i) -> void:
+	_moss_density.erase(p)
+	if "glowmoss_occupancy" in sim:
+		sim.glowmoss_occupancy.erase(p)
+
+func _mark_moss_dirty_rows(rows: Dictionary, center_y: int) -> void:
+	for ry: int in range(center_y - 2, center_y + 1):
+		if ry >= 0 and ry < Sim.H:
+			rows[ry] = true
 
 func _mark_dirty_neighborhood(dirty: Dictionary, center: Vector2i, radius: int = 1) -> void:
 	for dy: int in range(-radius, radius + 1):
@@ -562,8 +615,11 @@ func _render_solid_tile(tx: int, ty: int, sim, water_keys: Dictionary) -> void:
 			_terrain_img.set_pixel(wx, wy, col)
 
 	# Embedded Veinroots inside organic soil
-	if kind == Sim.DIRT and _deco_map.get(p, "") == "veinroots":
+	if show_procedural_vegetation and kind == Sim.DIRT and _deco_map.get(p, "") == "veinroots":
 		_stamp_sprite(ox, oy, BiomeArt.deco_sprites["veinroots"])
+
+func _vis_signature() -> int:
+	return (1 if show_legacy_mushrooms else 0) | (2 if show_procedural_vegetation else 0)
 
 func _render_open_tile_ecology(tx: int, ty: int, sim) -> void:
 	var p := Vector2i(tx, ty)
@@ -571,9 +627,14 @@ func _render_open_tile_ecology(tx: int, ty: int, sim) -> void:
 	var oy: int = ty * T
 	var has_floor_struct: bool = sim.machines.get(p, -1) == Sim.FLOOR
 
-	# Decorative biodiversity sprite (only if support still exists)
+	# Decorative biodiversity sprite (only if support still exists and category is visible)
 	var deco: String = _deco_map.get(p, "")
-	if deco != "" and deco != "veinroots" and not has_floor_struct:
+	var deco_visible: bool = true
+	if deco == "sporebells" or deco == "immature":
+		deco_visible = show_legacy_mushrooms
+	elif deco != "":
+		deco_visible = show_procedural_vegetation
+	if deco_visible and deco != "" and deco != "veinroots" and not has_floor_struct:
 		var valid: bool = false
 		if deco == "lichen":
 			valid = (
@@ -587,11 +648,6 @@ func _render_open_tile_ecology(tx: int, ty: int, sim) -> void:
 			valid = sim.cells.has(p + Vector2i.DOWN) and not sim.machines.has(p)
 		if valid and BiomeArt.deco_sprites.has(deco):
 			_stamp_sprite(ox, oy, BiomeArt.deco_sprites[deco])
-
-	# Native Glowmoss (only on initial eligible surfaces; freshly excavated stays bare)
-	var density: int = int(_moss_density.get(p, 0))
-	if density > 0 and sim.cells.has(p + Vector2i.DOWN) and not has_floor_struct:
-		BiomeArt.draw_glowmoss_tile(_terrain_img, tx, ty, density)
 
 func _stamp_sprite(ox: int, oy: int, spr: Image) -> void:
 	var sw: int = spr.get_width()

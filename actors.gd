@@ -25,6 +25,12 @@ var _machine_pool: Array = []
 var _glimmer_pool: Array = []
 var _pools_ready: bool = false
 
+# Reversible environmental art preview visibility flags (presentation-only; simulation state is untouched).
+var show_sunberry: bool = true
+var show_fiber_plant: bool = true
+var show_simple_nest: bool = true
+var show_selection_outlines: bool = true
+
 func _ready() -> void:
 	_ensure_pools()
 
@@ -55,7 +61,10 @@ func _acquire(pool: Array, root: Node2D, scene: PackedScene, index: int) -> Node
 
 func _hide_unused(pool: Array, used_count: int) -> void:
 	for i in range(used_count, pool.size()):
-		pool[i].visible = false
+		var node: Node2D = pool[i]
+		node.visible = false
+		if "light" in node and node.light != null:
+			node.light.enabled = false
 
 func sync_entities(speed_scale: float = 1.0) -> void:
 	if sim == null:
@@ -64,28 +73,32 @@ func sync_entities(speed_scale: float = 1.0) -> void:
 
 	# 1. Pooled Plants (reeds + sunberry bushes)
 	var p_idx := 0
-	var reed_def = registry.get_plant("reed") if registry != null else null
-	for p in sim.reeds:
-		var node := _acquire(_plant_pool, _plants_root, PlantScene, p_idx)
-		var rem: int = int(sim.reeds[p]) - int(sim.ticks)
-		var reed_state := "ripe" if rem <= 0 else ("harvested" if rem > int(Sim.DAY * 0.45) else "regrowing")
-		node.sync(Vector2(p.x * T + 12, p.y * T + 24), "reed", reed_def, rem <= 0, speed_scale, reed_state)
-		p_idx += 1
-
-	var bush_def = registry.get_plant("sunberry") if registry != null else null
-	for p in sim.food:
-		if sim.machines.get(p) == Sim.BUSH:
+	if show_fiber_plant:
+		var reed_def = registry.get_plant("reed") if registry != null else null
+		for p in sim.reeds:
 			var node := _acquire(_plant_pool, _plants_root, PlantScene, p_idx)
-			var kcal: int = int(sim.food[p])
-			var bush_state := "depleted" if kcal <= 0 else ("growing" if kcal < 900 else ("mature" if kcal < 2400 else "abundant"))
-			node.sync(Vector2(p.x * T + 12, p.y * T + 24), "sunberry", bush_def, kcal > 0, speed_scale, bush_state)
+			var rem: int = int(sim.reeds[p]) - int(sim.ticks)
+			var reed_state := "ripe" if rem <= 0 else ("harvested" if rem > int(Sim.DAY * 0.45) else "regrowing")
+			node.sync(Vector2(p.x * T + 12, p.y * T + 24), "reed", reed_def, rem <= 0, speed_scale, reed_state)
 			p_idx += 1
+
+	if show_sunberry:
+		var bush_def = registry.get_plant("sunberry") if registry != null else null
+		for p in sim.food:
+			if sim.machines.get(p) == Sim.BUSH:
+				var node := _acquire(_plant_pool, _plants_root, PlantScene, p_idx)
+				var kcal: int = int(sim.food[p])
+				var bush_state := "depleted" if kcal <= 0 else ("growing" if kcal < 900 else ("mature" if kcal < 2400 else "abundant"))
+				node.sync(Vector2(p.x * T + 12, p.y * T + 24), "sunberry", bush_def, kcal > 0, speed_scale, bush_state)
+				p_idx += 1
 	_hide_unused(_plant_pool, p_idx)
 
 	# 2. Pooled Machines (nest, dynamo, aerator, farm — ladders/floors live on CavernView's TileMapLayer)
 	var m_idx := 0
 	for p in sim.machines:
 		var kind: int = sim.machines[p]
+		if kind == Sim.NEST and not show_simple_nest:
+			continue
 		if kind in [Sim.NEST, Sim.DYNAMO, Sim.VENT, Sim.FARM]:
 			var bdef = registry.get_building(kind) if registry != null else null
 			var node := _acquire(_machine_pool, _machines_root, MachineScene, m_idx)
@@ -188,43 +201,44 @@ func _draw() -> void:
 			var a = sim.air[p]
 			var tint = Color("e64759").lerp(Color("49cbfa"), minf(1, a * 1.4))
 			b(p.x * T, p.y * T, T, T, Color(tint, 0.45))
-	for p in selection:
-		if tool < 0:
-			var hc = Color(0.75, 0.96, 0.92, 0.72)
-			b(p.x * T, p.y * T, T, T, Color(hc, 0.12))
-			draw_rect(Rect2(p * T, Vector2(24, 24)), hc, false, 1)
-		else:
-			var ok = sim.check(p, tool) == ""
-			var c = Color("ffcd66") if ok else Color("ef8273")
-			b(p.x * T, p.y * T, T, T, Color(c, 0.23))
-			draw_rect(Rect2(p * T, Vector2(24, 24)), c, false, 1)
-			for d in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
-				var r = p * T + d * 23
-				b(r.x - d.x * 4, r.y, 5, 2, c)
-				b(r.x, r.y - d.y * 4, 2, 5, c)
-	if inspected_cell != null:
-		var ip: Vector2i = inspected_cell
-		if inspected_kind == "background":
-			var bc := Color(0.62, 0.82, 0.96, 0.80)
-			var bfill := Color(0.55, 0.78, 0.94, 0.08)
-			var binner := Color(0.74, 0.90, 1.0, 0.36)
-			b(ip.x * T, ip.y * T, T, T, bfill)
-			draw_rect(Rect2(Vector2(ip * T) + Vector2(0.5, 0.5), Vector2(T - 1, T - 1)), bc, false, 1.0)
-			draw_rect(Rect2(Vector2(ip * T) + Vector2(2.5, 2.5), Vector2(T - 5, T - 5)), binner, false, 1.0)
-		else:
-			var ic = Color("64f5d2")
-			b(ip.x * T, ip.y * T, T, T, Color(ic, 0.16))
-			draw_rect(Rect2(ip * T, Vector2(24, 24)), ic, false, 1.5)
-			for d in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
-				var r = ip * T + d * 23
-				b(r.x - d.x * 5, r.y, 6, 2, ic)
-				b(r.x, r.y - d.y * 5, 2, 6, ic)
+	if show_selection_outlines:
+		for p in selection:
+			if tool < 0:
+				var hc = Color(0.75, 0.96, 0.92, 0.72)
+				b(p.x * T, p.y * T, T, T, Color(hc, 0.12))
+				draw_rect(Rect2(p * T, Vector2(24, 24)), hc, false, 1)
+			else:
+				var ok = sim.check(p, tool) == ""
+				var c = Color("ffcd66") if ok else Color("ef8273")
+				b(p.x * T, p.y * T, T, T, Color(c, 0.23))
+				draw_rect(Rect2(p * T, Vector2(24, 24)), c, false, 1)
+				for d in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+					var r = p * T + d * 23
+					b(r.x - d.x * 4, r.y, 5, 2, c)
+					b(r.x, r.y - d.y * 4, 2, 5, c)
+		if inspected_cell != null:
+			var ip: Vector2i = inspected_cell
+			if inspected_kind == "background":
+				var bc := Color(0.62, 0.82, 0.96, 0.80)
+				var bfill := Color(0.55, 0.78, 0.94, 0.08)
+				var binner := Color(0.74, 0.90, 1.0, 0.36)
+				b(ip.x * T, ip.y * T, T, T, bfill)
+				draw_rect(Rect2(Vector2(ip * T) + Vector2(0.5, 0.5), Vector2(T - 1, T - 1)), bc, false, 1.0)
+				draw_rect(Rect2(Vector2(ip * T) + Vector2(2.5, 2.5), Vector2(T - 5, T - 5)), binner, false, 1.0)
+			else:
+				var ic = Color("64f5d2")
+				b(ip.x * T, ip.y * T, T, T, Color(ic, 0.16))
+				draw_rect(Rect2(ip * T, Vector2(24, 24)), ic, false, 1.5)
+				for d in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+					var r = ip * T + d * 23
+					b(r.x - d.x * 5, r.y, 6, 2, ic)
+					b(r.x, r.y - d.y * 5, 2, 6, ic)
 
-	for p in flashes:
-		var fade = flashes[p] / 0.6
-		var rect = Rect2(p*T,Vector2(T,T))
-		draw_rect(rect, Color(1,0.08,0.06,fade*0.68))
-		draw_rect(rect, Color(1,0.17,0.12,fade),false,2)
+		for p in flashes:
+			var fade = flashes[p] / 0.6
+			var rect = Rect2(p*T,Vector2(T,T))
+			draw_rect(rect, Color(1,0.08,0.06,fade*0.68))
+			draw_rect(rect, Color(1,0.17,0.12,fade),false,2)
 
 # Real time keeps invalid orders visible even when planning on pause.
 func advance_flashes(delta):
