@@ -1,0 +1,254 @@
+﻿[
+    {
+        "Id":  "P01",
+        "FileName":  "1.png",
+        "RelPath":  "sources/1.png",
+        "Width":  456,
+        "Height":  579,
+        "Bytes":  322969,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P02",
+        "FileName":  "2.png",
+        "RelPath":  "sources/2.png",
+        "Width":  383,
+        "Height":  344,
+        "Bytes":  124824,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P03",
+        "FileName":  "3.png",
+        "RelPath":  "sources/3.png",
+        "Width":  405,
+        "Height":  475,
+        "Bytes":  171284,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P04",
+        "FileName":  "4.png",
+        "RelPath":  "sources/4.png",
+        "Width":  274,
+        "Height":  596,
+        "Bytes":  136592,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P05",
+        "FileName":  "5.png",
+        "RelPath":  "sources/5.png",
+        "Width":  353,
+        "Height":  403,
+        "Bytes":  135794,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P06",
+        "FileName":  "6.png",
+        "RelPath":  "sources/6.png",
+        "Width":  319,
+        "Height":  494,
+        "Bytes":  116610,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P07",
+        "FileName":  "7.png",
+        "RelPath":  "sources/7.png",
+        "Width":  485,
+        "Height":  414,
+        "Bytes":  159766,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P08",
+        "FileName":  "8.png",
+        "RelPath":  "sources/8.png",
+        "Width":  402,
+        "Height":  344,
+        "Bytes":  134549,
+        "Sheet":  "CATALOG_SHEET_01_P01_to_P08.png"
+    },
+    {
+        "Id":  "P09",
+        "FileName":  "9.png",
+        "RelPath":  "sources/9.png",
+        "Width":  853,
+        "Height":  871,
+        "Bytes":  695233,
+        "Sheet":  "CATALOG_SHEET_02_P09_to_P14.png"
+    },
+    {
+        "Id":  "P10",
+        "FileName":  "10.png",
+        "RelPath":  "sources/10.png",
+        "Width":  1313,
+        "Height":  802,
+        "Bytes":  1033639,
+        "Sheet":  "CATALOG_SHEET_02_P09_to_P14.png"
+    },
+    {
+        "Id":  "P11",
+        "FileName":  "11.png",
+        "RelPath":  "sources/11.png",
+        "Width":  1546,
+        "Height":  829,
+        "Bytes":  1404134,
+        "Sheet":  "CATALOG_SHEET_02_P09_to_P14.png"
+    },
+    {
+        "Id":  "P12",
+        "FileName":  "12.png",
+        "RelPath":  "sources/12.png",
+        "Width":  1442,
+        "Height":  803,
+        "Bytes":  1538935,
+        "Sheet":  "CATALOG_SHEET_02_P09_to_P14.png"
+    },
+    {
+        "Id":  "P13",
+        "FileName":  "13.png",
+        "RelPath":  "sources/13.png",
+        "Width":  1347,
+        "Height":  719,
+        "Bytes":  1300089,
+        "Sheet":  "CATALOG_SHEET_02_P09_to_P14.png"
+    },
+    {
+        "Id":  "P14",
+        "FileName":  "14.png",
+        "RelPath":  "sources/14.png",
+        "Width":  452,
+        "Height":  436,
+        "Bytes":  174431,
+        "Sheet":  "CATALOG_SHEET_02_P09_to_P14.png"
+    },
+    {
+        "Id":  "P15",
+        "FileName":  "15.png",
+        "RelPath":  "sources/15.png",
+        "Width":  386,
+        "Height":  560,
+        "Bytes":  157726,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P16",
+        "FileName":  "16.png",
+        "RelPath":  "sources/16.png",
+        "Width":  515,
+        "Height":  604,
+        "Bytes":  129033,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P17",
+        "FileName":  "17.png",
+        "RelPath":  "sources/17.png",
+        "Width":  232,
+        "Height":  345,
+        "Bytes":  56211,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P18",
+        "FileName":  "18.png",
+        "RelPath":  "sources/18.png",
+        "Width":  462,
+        "Height":  441,
+        "Bytes":  167668,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P19",
+        "FileName":  "19.png",
+        "RelPath":  "sources/19.png",
+        "Width":  454,
+        "Height":  441,
+        "Bytes":  115983,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P20",
+        "FileName":  "20.png",
+        "RelPath":  "sources/20.png",
+        "Width":  298,
+        "Height":  545,
+        "Bytes":  81003,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P21",
+        "FileName":  "21.png",
+        "RelPath":  "sources/21.png",
+        "Width":  238,
+        "Height":  410,
+        "Bytes":  43882,
+        "Sheet":  "CATALOG_SHEET_03_P15_to_P21.png"
+    },
+    {
+        "Id":  "P22",
+        "FileName":  "22.png",
+        "RelPath":  "sources/22.png",
+        "Width":  311,
+        "Height":  345,
+        "Bytes":  100638,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    },
+    {
+        "Id":  "P23",
+        "FileName":  "23.png",
+        "RelPath":  "sources/23.png",
+        "Width":  209,
+        "Height":  412,
+        "Bytes":  86912,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    },
+    {
+        "Id":  "P24",
+        "FileName":  "24.png",
+        "RelPath":  "sources/24.png",
+        "Width":  256,
+        "Height":  353,
+        "Bytes":  100935,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    },
+    {
+        "Id":  "P25",
+        "FileName":  "25.png",
+        "RelPath":  "sources/25.png",
+        "Width":  281,
+        "Height":  296,
+        "Bytes":  84898,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    },
+    {
+        "Id":  "P26",
+        "FileName":  "26.png",
+        "RelPath":  "sources/26.png",
+        "Width":  195,
+        "Height":  480,
+        "Bytes":  104730,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    },
+    {
+        "Id":  "P27",
+        "FileName":  "27.png",
+        "RelPath":  "sources/27.png",
+        "Width":  260,
+        "Height":  349,
+        "Bytes":  105496,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    },
+    {
+        "Id":  "P28",
+        "FileName":  "28.png",
+        "RelPath":  "sources/28.png",
+        "Width":  292,
+        "Height":  350,
+        "Bytes":  122672,
+        "Sheet":  "CATALOG_SHEET_04_P22_to_P28.png"
+    }
+]

@@ -2,9 +2,12 @@ extends RefCounted
 
 const Sim = preload("res://colony.gd")
 
-# One-shot launch handoff from MainMenu -> main.tscn.
-# Keys: "mode" ("continue" | "new"), "save_path" (String, optional).
+# One-shot launch handoff from MainMenu / LoadingScreen -> main.tscn.
+# Keys: "mode" ("continue" | "new"), "save_path" (String, optional), "world_seed" (int, optional).
 static var pending_launch: Dictionary = {}
+# One-shot preloaded simulation handoff from LoadingScreen -> main.tscn so Sim is
+# built once on a worker thread and never regenerated synchronously.
+static var preloaded_launch: Dictionary = {}
 
 static func temp_path_for(path: String) -> String:
 	return path + ".tmp"
@@ -14,10 +17,27 @@ static func backup_path_for(path: String) -> String:
 
 static func set_pending_launch(mode: String, path: String = "", world_seed: int = -1) -> void:
 	pending_launch = {"mode": mode, "save_path": path, "world_seed": world_seed}
+	preloaded_launch.clear()
+
+static func peek_pending_launch() -> Dictionary:
+	return pending_launch.duplicate()
 
 static func consume_pending_launch() -> Dictionary:
 	var out := pending_launch.duplicate()
 	pending_launch.clear()
+	return out
+
+static func set_preloaded_launch(mode: String, path: String, sim_obj, load_result: Dictionary = {}) -> void:
+	preloaded_launch = {
+		"mode": mode,
+		"save_path": path,
+		"sim": sim_obj,
+		"load_result": load_result.duplicate(),
+	}
+
+static func consume_preloaded_launch() -> Dictionary:
+	var out := preloaded_launch.duplicate()
+	preloaded_launch.clear()
 	return out
 
 static func validate_data(data) -> bool:

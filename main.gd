@@ -12,7 +12,7 @@ const START = Vector2(26.5,16.0)*24
 const PAN_SPEED = 2000.0
 const PAN_RAMP = 0.03
 const SPEEDS = [0,1,2,4]
-var sim = Sim.new()
+var sim: Sim = null
 var camera = START
 var pan_velocity = Vector2.ZERO
 var magnify = 2.0
@@ -77,6 +77,7 @@ func _ready():
 	settings_mgr.persist = persist_prefs
 	settings_mgr.load_all()
 	_sync_from_settings()
+	var launch_ctx := _prepare_sim_for_launch()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(board)
 	terrain = CavernViewScene.instantiate()
@@ -116,7 +117,7 @@ func _ready():
 		voices.append(player)
 	if get_tree() != null:
 		get_tree().set_auto_accept_quit(false)
-	_apply_pending_launch()
+	_apply_pending_launch(launch_ctx)
 	refresh()
 
 func _sync_from_settings() -> void:
@@ -134,15 +135,41 @@ func _on_settings_closed() -> void:
 		modal = "menu"
 	refresh()
 
-func _apply_pending_launch() -> void:
+func _prepare_sim_for_launch() -> Dictionary:
+	var preloaded := SaveMgr.consume_preloaded_launch()
+	if not preloaded.is_empty() and preloaded.get("sim", null) != null:
+		var lpath: String = str(preloaded.get("save_path", ""))
+		if lpath != "":
+			save_path = lpath
+		sim = preloaded.get("sim")
+		return {
+			"mode": str(preloaded.get("mode", "")),
+			"load_result": preloaded.get("load_result", {}),
+			"preloaded": true,
+		}
 	var launch := SaveMgr.consume_pending_launch()
-	var lpath: String = str(launch.get("save_path", ""))
-	if lpath != "":
-		save_path = lpath
+	var lpath2: String = str(launch.get("save_path", ""))
+	if lpath2 != "":
+		save_path = lpath2
 	var mode: String = str(launch.get("mode", ""))
+	if mode == "new":
+		var launch_seed: int = int(launch.get("world_seed", -1))
+		if launch_seed < 0:
+			launch_seed = Sim.generate_random_world_seed()
+		sim = Sim.new(launch_seed)
+		return {"mode": "new", "preloaded": false}
+	if sim == null:
+		sim = Sim.new()
 	if mode == "continue":
 		var res := SaveMgr.load_colony(sim, save_path)
-		if res.ok:
+		return {"mode": "continue", "load_result": res, "preloaded": false}
+	return {"mode": mode, "preloaded": false}
+
+func _apply_pending_launch(launch_ctx: Dictionary) -> void:
+	var mode: String = str(launch_ctx.get("mode", ""))
+	if mode == "continue":
+		var res: Dictionary = launch_ctx.get("load_result", {})
+		if bool(res.get("ok", false)):
 			reset_ui_state()
 			accumulator = 0.0
 			camera = Vector2(sim.home_pos.x + 0.5, sim.home_pos.y) * 24.0
@@ -154,7 +181,7 @@ func _apply_pending_launch() -> void:
 			last_saved_cycle = sim.current_cycle()
 			actors.bursts.clear()
 			actors.flashes.clear()
-			if res.recovered_from_backup:
+			if bool(res.get("recovered_from_backup", false)):
 				notice("Recovered colony from backup   /   %s to resume" % key_label_for("pause"))
 			else:
 				notice("Outpost loaded   /   %s to resume" % key_label_for("pause"))
@@ -162,10 +189,6 @@ func _apply_pending_launch() -> void:
 			last_saved_cycle = sim.current_cycle()
 			notice("No valid saved colony found")
 	elif mode == "new":
-		var launch_seed: int = int(launch.get("world_seed", -1))
-		if launch_seed < 0:
-			launch_seed = Sim.generate_random_world_seed()
-		sim = Sim.new(launch_seed)
 		actors.sim = sim
 		actors.registry = sim.registry
 		actors.bursts.clear()
@@ -554,6 +577,10 @@ func action(key):
 				else:
 					modal = "lost" if sim.lost != "" else ""
 			"new":
+				if auto_change_scene and get_tree() != null:
+					SaveMgr.set_pending_launch("new", save_path, Sim.generate_random_world_seed())
+					get_tree().change_scene_to_file("res://scenes/ui/LoadingScreen.tscn")
+					return
 				restart(Sim.generate_random_world_seed())
 				if auto_save_enabled:
 					SaveMgr.save_colony(sim, save_path)
@@ -564,6 +591,15 @@ func action(key):
 				else:
 					notice("Cannot save an extinct colony")
 			"load":
+				if auto_change_scene and get_tree() != null:
+					if SaveMgr.has_valid_save(save_path):
+						SaveMgr.set_pending_launch("continue", save_path)
+						get_tree().change_scene_to_file("res://scenes/ui/LoadingScreen.tscn")
+						return
+					else:
+						notice("No saved outpost yet")
+						refresh()
+						return
 				var res := SaveMgr.load_colony(sim, save_path)
 				if res.ok:
 					reset_ui_state()

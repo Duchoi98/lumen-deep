@@ -248,7 +248,7 @@ func _launch_game(mode: String) -> void:
 	last_launch_mode = mode
 	SaveMgr.set_pending_launch(mode, save_path)
 	if auto_change_scene and get_tree() != null:
-		get_tree().change_scene_to_file("res://main.tscn")
+		get_tree().change_scene_to_file("res://scenes/ui/LoadingScreen.tscn")
 
 func _input(e: InputEvent) -> void:
 	if settings_overlay != null and settings_overlay.active:
