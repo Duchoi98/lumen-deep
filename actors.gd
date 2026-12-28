@@ -2,7 +2,6 @@ extends "res://art.gd"
 
 const GlimmerScene = preload("res://scenes/world/Glimmer.tscn")
 const MachineScene = preload("res://scenes/world/Machine.tscn")
-const PlantScene = preload("res://scenes/world/Plant.tscn")
 
 var registry
 var t = 0.0
@@ -17,18 +16,12 @@ var flashes = {}
 const COATS = [0xc9ab87, 0xa3a8a1, 0x91a385]
 const SHADE = 0x0e1629
 
-var _plants_root := Node2D.new()
 var _machines_root := Node2D.new()
 var _glimmers_root := Node2D.new()
-var _plant_pool: Array = []
 var _machine_pool: Array = []
 var _glimmer_pool: Array = []
 var _pools_ready: bool = false
 
-# Reversible environmental art preview visibility flags (presentation-only; simulation state is untouched).
-var show_sunberry: bool = true
-var show_fiber_plant: bool = true
-var show_simple_nest: bool = true
 var show_selection_outlines: bool = true
 
 func _ready() -> void:
@@ -37,10 +30,6 @@ func _ready() -> void:
 func _ensure_pools() -> void:
 	if _pools_ready:
 		return
-	_plants_root.name = "Plants"
-	_plants_root.z_index = -3
-	add_child(_plants_root)
-
 	_machines_root.name = "Machines"
 	_machines_root.z_index = -2
 	add_child(_machines_root)
@@ -71,35 +60,11 @@ func sync_entities(speed_scale: float = 1.0) -> void:
 		return
 	_ensure_pools()
 
-	# 1. Pooled Plants (reeds + sunberry bushes)
-	var p_idx := 0
-	if show_fiber_plant:
-		var reed_def = registry.get_plant("reed") if registry != null else null
-		for p in sim.reeds:
-			var node := _acquire(_plant_pool, _plants_root, PlantScene, p_idx)
-			var rem: int = int(sim.reeds[p]) - int(sim.ticks)
-			var reed_state := "ripe" if rem <= 0 else ("harvested" if rem > int(Sim.DAY * 0.45) else "regrowing")
-			node.sync(Vector2(p.x * T + 12, p.y * T + 24), "reed", reed_def, rem <= 0, speed_scale, reed_state)
-			p_idx += 1
-
-	if show_sunberry:
-		var bush_def = registry.get_plant("sunberry") if registry != null else null
-		for p in sim.food:
-			if sim.machines.get(p) == Sim.BUSH:
-				var node := _acquire(_plant_pool, _plants_root, PlantScene, p_idx)
-				var kcal: int = int(sim.food[p])
-				var bush_state := "depleted" if kcal <= 0 else ("growing" if kcal < 900 else ("mature" if kcal < 2400 else "abundant"))
-				node.sync(Vector2(p.x * T + 12, p.y * T + 24), "sunberry", bush_def, kcal > 0, speed_scale, bush_state)
-				p_idx += 1
-	_hide_unused(_plant_pool, p_idx)
-
-	# 2. Pooled Machines (nest, dynamo, aerator, farm — ladders/floors live on CavernView's TileMapLayer)
+	# 1. Pooled Machines (dynamo, aerator, farm — ladders/floors live on CavernView's TileMapLayer)
 	var m_idx := 0
 	for p in sim.machines:
 		var kind: int = sim.machines[p]
-		if kind == Sim.NEST and not show_simple_nest:
-			continue
-		if kind in [Sim.NEST, Sim.DYNAMO, Sim.VENT, Sim.FARM]:
+		if kind in [Sim.DYNAMO, Sim.VENT, Sim.FARM]:
 			var bdef = registry.get_building(kind) if registry != null else null
 			var node := _acquire(_machine_pool, _machines_root, MachineScene, m_idx)
 			node.sync(sim, p, kind, bdef, speed_scale)

@@ -5,8 +5,7 @@ const ProcArt = preload("res://scenes/world/procedural_art.gd")
 const BiomeArt = preload("res://scenes/world/biome_art.gd")
 const WaterLayerScript = preload("res://scenes/world/water_layer.gd")
 const GlowmossLayerScript = preload("res://scenes/world/glowmoss_layer.gd")
-const StoneTerrainShader = preload("res://scenes/world/stone_terrain.gdshader")
-const DirtTerrainShader = preload("res://scenes/world/dirt_terrain.gdshader")
+const FgTerrainShader = preload("res://scenes/world/fg_terrain.gdshader")
 const STONE_TEX_PATH := "res://assets/textures/stone_basalt_seamless.png"
 const DIRT_POOR_TEX_PATH := "res://assets/textures/dirt_poor_dry_seamless.png"
 const DIRT_RICH_TEX_PATH := "res://assets/textures/dirt_rich_seamless.png"
@@ -22,13 +21,10 @@ const T: int = 24
 @onready var structure_layer: TileMapLayer = $StructureLayer
 
 var _tileset_ready: bool = false
-var _stone_sprite: Sprite2D
-var _stone_mask_img: Image
-var _stone_mask_tex: ImageTexture
+var _fg_sprite: Sprite2D
+var _fg_mask_img: Image
+var _fg_mask_tex: ImageTexture
 var _stone_albedo_tex: Texture2D
-var _dirt_sprite: Sprite2D
-var _dirt_mask_img: Image
-var _dirt_mask_tex: ImageTexture
 var _dirt_poor_tex: Texture2D
 var _dirt_rich_tex: Texture2D
 var _terrain_sprite: Sprite2D
@@ -46,14 +42,7 @@ var _prev_floor_keys: Dictionary = {}
 var _prev_dirt_richness: Dictionary = {}
 var _prev_dirt_moisture: Dictionary = {}
 var _moss_density: Dictionary = {} # Vector2i -> int (1..3), computed once per new map
-var _deco_map: Dictionary = {}     # Vector2i -> String ("lichen", "sporebells", etc.)
-
-# Reversible environmental art preview visibility flags (presentation-only; simulation state is untouched).
-var show_legacy_mushrooms: bool = true
-var show_procedural_vegetation: bool = true
 var show_glowmoss: bool = true
-var show_legacy_glowmoss: bool = true
-var _prev_vis_sig: int = -1
 
 func _ready() -> void:
 	_ensure_tileset()
@@ -89,53 +78,34 @@ func _ensure_biome_nodes() -> void:
 		return
 	BiomeArt.ensure_ready()
 
-	# High-resolution (72 px/tile decoupled from 24-unit grid) cached stone terrain layer
-	_stone_mask_img = Image.create(Sim.W, Sim.H, false, Image.FORMAT_RG8)
-	_stone_mask_img.fill(Color(0, 0, 0, 1))
-	_stone_mask_tex = ImageTexture.create_from_image(_stone_mask_img)
+	# Unified high-resolution (72 px/tile decoupled from 24-unit grid) foreground basalt + dirt layer
+	_fg_mask_img = Image.create(Sim.W, Sim.H, false, Image.FORMAT_RGBA8)
+	_fg_mask_img.fill(Color(0.0, 0.0, 0.5, 0.5))
+	_fg_mask_tex = ImageTexture.create_from_image(_fg_mask_img)
 	_stone_albedo_tex = _load_terrain_tex(STONE_TEX_PATH)
+	_dirt_poor_tex = _load_terrain_tex(DIRT_POOR_TEX_PATH)
+	_dirt_rich_tex = _load_terrain_tex(DIRT_RICH_TEX_PATH)
 
 	var white_img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
 	white_img.set_pixel(0, 0, Color(1, 1, 1, 1))
 	var white_tex := ImageTexture.create_from_image(white_img)
 
-	_stone_sprite = Sprite2D.new()
-	_stone_sprite.name = "StoneTerrainSprite"
-	_stone_sprite.centered = false
-	_stone_sprite.texture = white_tex
-	_stone_sprite.scale = Vector2(float(Sim.W * T), float(Sim.H * T))
-	_stone_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var smat := ShaderMaterial.new()
-	smat.shader = StoneTerrainShader
-	smat.set_shader_parameter("stone_tex", _stone_albedo_tex)
-	smat.set_shader_parameter("mask_tex", _stone_mask_tex)
-	smat.set_shader_parameter("map_size", Vector2(float(Sim.W), float(Sim.H)))
-	smat.set_shader_parameter("tex_tiles", 10.0)
-	_stone_sprite.material = smat
-	add_child(_stone_sprite)
-
-	# High-resolution (72 px/tile decoupled from 24-unit grid) dynamic dirt terrain layer
-	_dirt_mask_img = Image.create(Sim.W, Sim.H, false, Image.FORMAT_RGBA8)
-	_dirt_mask_img.fill(Color(0, 0, 0.5, 0.5))
-	_dirt_mask_tex = ImageTexture.create_from_image(_dirt_mask_img)
-	_dirt_poor_tex = _load_terrain_tex(DIRT_POOR_TEX_PATH)
-	_dirt_rich_tex = _load_terrain_tex(DIRT_RICH_TEX_PATH)
-
-	_dirt_sprite = Sprite2D.new()
-	_dirt_sprite.name = "DirtTerrainSprite"
-	_dirt_sprite.centered = false
-	_dirt_sprite.texture = white_tex
-	_dirt_sprite.scale = Vector2(float(Sim.W * T), float(Sim.H * T))
-	_dirt_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var dmat := ShaderMaterial.new()
-	dmat.shader = DirtTerrainShader
-	dmat.set_shader_parameter("dirt_poor_tex", _dirt_poor_tex)
-	dmat.set_shader_parameter("dirt_rich_tex", _dirt_rich_tex)
-	dmat.set_shader_parameter("mask_tex", _dirt_mask_tex)
-	dmat.set_shader_parameter("map_size", Vector2(float(Sim.W), float(Sim.H)))
-	dmat.set_shader_parameter("tex_tiles", 10.0)
-	_dirt_sprite.material = dmat
-	add_child(_dirt_sprite)
+	_fg_sprite = Sprite2D.new()
+	_fg_sprite.name = "ForegroundTerrainSprite"
+	_fg_sprite.centered = false
+	_fg_sprite.texture = white_tex
+	_fg_sprite.scale = Vector2(float(Sim.W * T), float(Sim.H * T))
+	_fg_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var fmat := ShaderMaterial.new()
+	fmat.shader = FgTerrainShader
+	fmat.set_shader_parameter("stone_tex", _stone_albedo_tex)
+	fmat.set_shader_parameter("dirt_poor_tex", _dirt_poor_tex)
+	fmat.set_shader_parameter("dirt_rich_tex", _dirt_rich_tex)
+	fmat.set_shader_parameter("mask_tex", _fg_mask_tex)
+	fmat.set_shader_parameter("map_size", Vector2(float(Sim.W), float(Sim.H)))
+	fmat.set_shader_parameter("tex_tiles", 10.0)
+	_fg_sprite.material = fmat
+	add_child(_fg_sprite)
 
 	_terrain_img = Image.create(Sim.W * T, Sim.H * T, false, Image.FORMAT_RGBA8)
 	_terrain_img.fill(Color(0, 0, 0, 0))
@@ -153,8 +123,7 @@ func _ensure_biome_nodes() -> void:
 	add_child(_glowmoss_layer)
 
 	if structure_layer != null:
-		move_child(_stone_sprite, structure_layer.get_index())
-		move_child(_dirt_sprite, structure_layer.get_index())
+		move_child(_fg_sprite, structure_layer.get_index())
 		move_child(_terrain_sprite, structure_layer.get_index())
 		move_child(_glowmoss_layer, structure_layer.get_index())
 
@@ -178,14 +147,12 @@ func sync(sim, registry) -> void:
 	var current_floor_keys: Dictionary = _collect_floor_keys(sim)
 
 	if _glowmoss_layer != null:
-		_glowmoss_layer.visible = show_glowmoss and show_legacy_glowmoss
+		_glowmoss_layer.visible = show_glowmoss
 
-	var vis_sig: int = _vis_signature()
 	if _baked_sim_id != sim_id or _baked_world_seed != world_seed_val or _baked_load_rev != load_rev_val:
 		_baked_sim_id = sim_id
 		_baked_world_seed = world_seed_val
 		_baked_load_rev = load_rev_val
-		_prev_vis_sig = vis_sig
 		_init_biome_ecology(sim, current_water_keys)
 		if "glowmoss_occupancy" in sim:
 			if not sim.glowmoss_occupancy.is_empty():
@@ -195,9 +162,6 @@ func sync(sim, registry) -> void:
 		_full_bake_terrain(sim, current_water_keys)
 		if _glowmoss_layer != null:
 			_glowmoss_layer.rebuild_all(sim, _moss_density)
-	elif _prev_vis_sig != vis_sig:
-		_prev_vis_sig = vis_sig
-		_full_bake_terrain(sim, current_water_keys)
 	else:
 		var dirty: Dictionary = {}
 		var moss_dirty_rows: Dictionary = {}
@@ -206,7 +170,6 @@ func sync(sim, registry) -> void:
 			if not _prev_cells.has(p) or _prev_cells[p] != sim.cells[p]:
 				_mark_dirty_neighborhood(dirty, p)
 				_erase_moss_cell(sim, p)
-				_deco_map.erase(p)
 				_mark_moss_dirty_rows(moss_dirty_rows, p.y)
 		for p in _prev_cells:
 			if not sim.cells.has(p):
@@ -214,8 +177,6 @@ func sync(sim, registry) -> void:
 				# Freshly excavated surface & anything supported on it stays bare
 				_erase_moss_cell(sim, p)
 				_erase_moss_cell(sim, p + Vector2i.UP)
-				_deco_map.erase(p)
-				_deco_map.erase(p + Vector2i.UP)
 				_mark_moss_dirty_rows(moss_dirty_rows, p.y)
 		# Detect water shoreline changes (moist soil tinting)
 		for p in current_water_keys:
@@ -247,7 +208,7 @@ func sync(sim, registry) -> void:
 		if not moss_dirty_rows.is_empty() and _glowmoss_layer != null:
 			_glowmoss_layer.rebuild_rows(moss_dirty_rows.keys(), sim, _moss_density)
 		if not dirt_prop_dirty.is_empty():
-			_update_dirt_mask_dirty(dirt_prop_dirty, sim)
+			_update_fg_mask_dirty(dirt_prop_dirty, sim)
 
 	_prev_cells = sim.cells.duplicate()
 	_prev_water_keys = current_water_keys
@@ -291,9 +252,17 @@ func _erase_moss_cell(sim, p: Vector2i) -> void:
 		sim.glowmoss_occupancy.erase(p)
 
 func _mark_moss_dirty_rows(rows: Dictionary, center_y: int) -> void:
-	for ry: int in range(center_y - 2, center_y + 1):
+	for ry: int in range(center_y - 2, center_y + 2):
 		if ry >= 0 and ry < Sim.H:
 			rows[ry] = true
+
+
+func set_glowmoss_dist_mode(mode: int, sim = null) -> void:
+	if _glowmoss_layer == null:
+		return
+	_glowmoss_layer.dist_mode = clampi(mode, 0, 2)
+	if sim != null:
+		_glowmoss_layer.rebuild_all(sim, _moss_density)
 
 func _mark_dirty_neighborhood(dirty: Dictionary, center: Vector2i, radius: int = 1) -> void:
 	for dy: int in range(-radius, radius + 1):
@@ -313,166 +282,78 @@ func _is_near_water(p: Vector2i, water_keys: Dictionary, radius: int = 2) -> boo
 
 func _init_biome_ecology(sim, water_keys: Dictionary) -> void:
 	_moss_density.clear()
-	_deco_map.clear()
-
-	# Collect native flora locations for proximity ecology
-	var flora_sites: Array[Vector2i] = []
-	for p in sim.machines:
-		var mkind: int = sim.machines[p]
-		if mkind == Sim.BUSH or mkind == Sim.REED:
-			flora_sites.append(p)
 
 	for y in Sim.H:
 		for x in Sim.W:
 			var p := Vector2i(x, y)
-			if sim.cells.has(p):
-				# Embedded veinroots inside exposed/near-surface organic soil
-				if sim.cells[p] == Sim.DIRT:
-					var exposed_near: bool = not sim.cells.has(p + Vector2i.UP) or not sim.cells.has(p + Vector2i.LEFT) or not sim.cells.has(p + Vector2i.RIGHT)
-					if exposed_near and BiomeArt.h01(x, y, 2207) > 0.72:
-						_deco_map[p] = "veinroots"
+			if sim.cells.has(p) or water_keys.has(p):
 				continue
 
-			# Open cavern cell: check floor support below
 			var below: Vector2i = p + Vector2i.DOWN
-			var has_floor: bool = sim.cells.has(below)
-			var floor_kind: int = sim.cells.get(below, 0)
-			var is_nest_area: bool = (y == Sim.HOME.y and abs(x - Sim.HOME.x) <= 1)
-			var has_machine: bool = sim.machines.has(p)
-
-			# Submerged pond floor: Aquatic Microbial Colonies
-			if water_keys.has(p):
-				if has_floor and BiomeArt.h01(x, y, 2311) > 0.32:
-					_deco_map[p] = "aquatic"
+			if not sim.cells.has(below):
 				continue
+			var floor_kind: int = sim.cells.get(below, 0)
+			var near_water: bool = _is_near_water(p, water_keys, 2)
 
-			if has_floor:
-				var near_water: bool = _is_near_water(p, water_keys, 2)
-				var near_flora: bool = false
-				for fp in flora_sites:
-					if absi(fp.x - x) <= 2 and absi(fp.y - y) <= 1:
-						near_flora = true
-						break
-
-				# Glowmoss density rules (dense on moist soil, moderate near flora, sparse on thin soil, bare on stone)
-				if floor_kind == Sim.DIRT:
-					if near_water:
-						_moss_density[p] = 3
-					elif near_flora:
-						_moss_density[p] = 2 if not is_nest_area else 1
-					elif BiomeArt.h01(x, y, 2027) > 0.25:
-						_moss_density[p] = 2 if not is_nest_area else 1
-					else:
-						_moss_density[p] = 1
-				elif floor_kind == Sim.ROCK and near_water and BiomeArt.h01(x, y, 2053) > 0.45:
+			# Base Glowmoss occupancy (further modulated by GlowmossLayer Configuration C)
+			if floor_kind == Sim.DIRT:
+				if near_water:
+					_moss_density[p] = 3
+				elif BiomeArt.h01(x, y, 2027) > 0.25:
+					_moss_density[p] = 2
+				else:
 					_moss_density[p] = 1
+			elif floor_kind == Sim.ROCK and near_water and BiomeArt.h01(x, y, 2053) > 0.45:
+				_moss_density[p] = 1
 
-				# Surface decorative biodiversity (never on nest or existing flora/structures)
-				if not has_machine and not is_nest_area:
-					var roll: float = BiomeArt.h01(x, y, 2417)
-					if floor_kind == Sim.DIRT and near_water and roll > 0.56:
-						_deco_map[p] = "sporebells"
-					elif floor_kind == Sim.DIRT and near_flora and roll > 0.72:
-						_deco_map[p] = "immature"
-					elif floor_kind == Sim.DIRT and roll > 0.88:
-						_deco_map[p] = "sporebells"
-					elif floor_kind == Sim.ROCK and roll > 0.82:
-						_deco_map[p] = "polyps"
-			else:
-				# Mineral Lichen on exposed rock walls / ceiling overhangs
-				var adj_rock: bool = (
-					sim.cells.get(p + Vector2i.LEFT, 0) == Sim.ROCK
-					or sim.cells.get(p + Vector2i.RIGHT, 0) == Sim.ROCK
-					or sim.cells.get(p + Vector2i.UP, 0) == Sim.ROCK
-				)
-				if adj_rock and not has_machine and BiomeArt.h01(x, y, 2539) > 0.89:
-					_deco_map[p] = "lichen"
+func _fg_mask_color(sim, p: Vector2i) -> Color:
+	if not sim.cells.has(p):
+		return Color(0.0, 0.0, 0.5, 0.5)
+	var kind: int = int(sim.cells[p])
+	if kind == Sim.DIRT:
+		var rich_n: float = clampf(sim.get_dirt_richness(p) / 100.0, 0.0, 1.0)
+		var moist_n: float = clampf(sim.get_dirt_moisture(p) / 100.0, 0.0, 1.0)
+		return Color(0.333, 1.0, rich_n, moist_n)
+	if kind == Sim.ROCK:
+		return Color(0.667, 1.0, 0.5, 0.5)
+	return Color(1.0, 1.0, 0.5, 0.5)
 
-func _update_stone_mask_full(sim) -> void:
-	if _stone_mask_img == null:
+func _update_fg_mask_full(sim) -> void:
+	if _fg_mask_img == null:
 		return
 	for y in Sim.H:
 		for x in Sim.W:
-			var p := Vector2i(x, y)
-			var solid: bool = sim.cells.has(p)
-			var is_rock: bool = solid and int(sim.cells[p]) == Sim.ROCK
-			_stone_mask_img.set_pixel(x, y, Color(1.0 if is_rock else 0.0, 1.0 if solid else 0.0, 0.0, 1.0))
-	_stone_mask_tex.update(_stone_mask_img)
+			_fg_mask_img.set_pixel(x, y, _fg_mask_color(sim, Vector2i(x, y)))
+	_fg_mask_tex.update(_fg_mask_img)
 
-func _update_stone_mask_dirty(dirty: Dictionary, sim) -> void:
-	if _stone_mask_img == null:
+func _update_fg_mask_dirty(dirty: Dictionary, sim) -> void:
+	if _fg_mask_img == null:
 		return
 	for p: Vector2i in dirty:
-		var solid: bool = sim.cells.has(p)
-		var is_rock: bool = solid and int(sim.cells[p]) == Sim.ROCK
-		_stone_mask_img.set_pixel(p.x, p.y, Color(1.0 if is_rock else 0.0, 1.0 if solid else 0.0, 0.0, 1.0))
-	_stone_mask_tex.update(_stone_mask_img)
-
-func _update_dirt_mask_full(sim) -> void:
-	if _dirt_mask_img == null:
-		return
-	for y in Sim.H:
-		for x in Sim.W:
-			var p := Vector2i(x, y)
-			var solid: bool = sim.cells.has(p)
-			var is_dirt: bool = solid and int(sim.cells[p]) == Sim.DIRT
-			var rich_n: float = clampf(sim.get_dirt_richness(p) / 100.0, 0.0, 1.0) if is_dirt else 0.5
-			var moist_n: float = clampf(sim.get_dirt_moisture(p) / 100.0, 0.0, 1.0) if is_dirt else 0.5
-			_dirt_mask_img.set_pixel(x, y, Color(1.0 if is_dirt else 0.0, 1.0 if solid else 0.0, rich_n, moist_n))
-	_dirt_mask_tex.update(_dirt_mask_img)
-
-func _update_dirt_mask_dirty(dirty: Dictionary, sim) -> void:
-	if _dirt_mask_img == null:
-		return
-	for p: Vector2i in dirty:
-		var solid: bool = sim.cells.has(p)
-		var is_dirt: bool = solid and int(sim.cells[p]) == Sim.DIRT
-		var rich_n: float = clampf(sim.get_dirt_richness(p) / 100.0, 0.0, 1.0) if is_dirt else 0.5
-		var moist_n: float = clampf(sim.get_dirt_moisture(p) / 100.0, 0.0, 1.0) if is_dirt else 0.5
-		_dirt_mask_img.set_pixel(p.x, p.y, Color(1.0 if is_dirt else 0.0, 1.0 if solid else 0.0, rich_n, moist_n))
-	_dirt_mask_tex.update(_dirt_mask_img)
+		if p.x >= 0 and p.x < Sim.W and p.y >= 0 and p.y < Sim.H:
+			_fg_mask_img.set_pixel(p.x, p.y, _fg_mask_color(sim, p))
+	_fg_mask_tex.update(_fg_mask_img)
 
 func _full_bake_terrain(sim, water_keys: Dictionary) -> void:
-	_update_stone_mask_full(sim)
-	_update_dirt_mask_full(sim)
+	_update_fg_mask_full(sim)
 	_terrain_img.fill(Color(0, 0, 0, 0))
-	# Pass 1: remaining solid terrain tiles (stone & dirt render via high-res GPU layers)
+	# Pass 1: remaining solid terrain tiles (stone & dirt render via unified high-res GPU layer)
 	for y in Sim.H:
 		for x in Sim.W:
 			var p := Vector2i(x, y)
 			if sim.cells.has(p):
 				_render_solid_tile(x, y, sim, water_keys)
-	# Pass 2: open-cell Glowmoss & decorative biodiversity (1-2px root overlap layers cleanly over solid floor tops)
-	for y in Sim.H:
-		for x in Sim.W:
-			var p := Vector2i(x, y)
-			if not sim.cells.has(p):
-				_render_open_tile_ecology(x, y, sim)
 	_terrain_tex.update(_terrain_img)
 
 func _rebake_dirty_tiles(dirty: Dictionary, sim, water_keys: Dictionary) -> void:
-	_update_stone_mask_dirty(dirty, sim)
-	_update_dirt_mask_dirty(dirty, sim)
+	_update_fg_mask_dirty(dirty, sim)
 	# Clear dirty tiles first
 	for p: Vector2i in dirty:
 		_clear_tile_rect(p.x, p.y)
-	# Pass 1: solid non-rock terrain tiles in dirty region
+	# Re-render solid non-rock terrain tiles in dirty region
 	for p: Vector2i in dirty:
 		if sim.cells.has(p):
 			_render_solid_tile(p.x, p.y, sim, water_keys)
-	# Pass 2: open-cell ecology in dirty region (plus open tile directly above any dirty solid tile
-	# so its 1-2px Glowmoss root overlap is preserved when the solid tile below redraws)
-	var eco_cells: Dictionary = dirty.duplicate()
-	for p: Vector2i in dirty:
-		var above := p + Vector2i.UP
-		if above.y >= 0 and not sim.cells.has(above):
-			eco_cells[above] = true
-	for p: Vector2i in eco_cells:
-		if not sim.cells.has(p):
-			if not dirty.has(p):
-				# Re-stamp only the 1-2px overlap by redrawing the open tile cleanly
-				_clear_tile_rect(p.x, p.y)
-			_render_open_tile_ecology(p.x, p.y, sim)
 	_terrain_tex.update(_terrain_img)
 
 func _clear_tile_rect(tx: int, ty: int) -> void:
@@ -613,54 +494,3 @@ func _render_solid_tile(tx: int, ty: int, sim, water_keys: Dictionary) -> void:
 				col = col.lerp(edge_lo, 0.42)
 
 			_terrain_img.set_pixel(wx, wy, col)
-
-	# Embedded Veinroots inside organic soil
-	if show_procedural_vegetation and kind == Sim.DIRT and _deco_map.get(p, "") == "veinroots":
-		_stamp_sprite(ox, oy, BiomeArt.deco_sprites["veinroots"])
-
-func _vis_signature() -> int:
-	return (1 if show_legacy_mushrooms else 0) | (2 if show_procedural_vegetation else 0)
-
-func _render_open_tile_ecology(tx: int, ty: int, sim) -> void:
-	var p := Vector2i(tx, ty)
-	var ox: int = tx * T
-	var oy: int = ty * T
-	var has_floor_struct: bool = sim.machines.get(p, -1) == Sim.FLOOR
-
-	# Decorative biodiversity sprite (only if support still exists and category is visible)
-	var deco: String = _deco_map.get(p, "")
-	var deco_visible: bool = true
-	if deco == "sporebells" or deco == "immature":
-		deco_visible = show_legacy_mushrooms
-	elif deco != "":
-		deco_visible = show_procedural_vegetation
-	if deco_visible and deco != "" and deco != "veinroots" and not has_floor_struct:
-		var valid: bool = false
-		if deco == "lichen":
-			valid = (
-				sim.cells.get(p + Vector2i.LEFT, 0) == Sim.ROCK
-				or sim.cells.get(p + Vector2i.RIGHT, 0) == Sim.ROCK
-				or sim.cells.get(p + Vector2i.UP, 0) == Sim.ROCK
-			)
-		elif deco == "aquatic":
-			valid = sim.cells.has(p + Vector2i.DOWN) and ("water" in sim and float(sim.water.get(p, 0.0)) > 0.5)
-		else:
-			valid = sim.cells.has(p + Vector2i.DOWN) and not sim.machines.has(p)
-		if valid and BiomeArt.deco_sprites.has(deco):
-			_stamp_sprite(ox, oy, BiomeArt.deco_sprites[deco])
-
-func _stamp_sprite(ox: int, oy: int, spr: Image) -> void:
-	var sw: int = spr.get_width()
-	var sh: int = spr.get_height()
-	for py in sh:
-		var wy: int = oy + py
-		if wy < 0 or wy >= _terrain_img.get_height():
-			continue
-		for px in sw:
-			var wx: int = ox + px
-			if wx < 0 or wx >= _terrain_img.get_width():
-				continue
-			var c: Color = spr.get_pixel(px, py)
-			if c.a > 0.05:
-				var dst: Color = _terrain_img.get_pixel(wx, wy)
-				_terrain_img.set_pixel(wx, wy, dst.blend(c) if dst.a > 0.01 else c)

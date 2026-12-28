@@ -7,9 +7,6 @@ const BackdropScript = preload("res://scenes/world/cavern_backdrop.gd")
 const SettingsOverlayScript = preload("res://scenes/ui/settings_overlay.gd")
 const TilesetRes = preload("res://assets/tilesets/cavern_tileset.tres")
 const GlimmerFrames = preload("res://assets/sprites/glimmer_frames.tres")
-const NestFrames = preload("res://assets/sprites/nest_frames.tres")
-const SunberryFrames = preload("res://assets/sprites/plants/sunberry_frames.tres")
-const ReedFrames = preload("res://assets/sprites/plants/reed_frames.tres")
 
 const T: int = 24
 const STAGE_SCALE: float = 2.0
@@ -167,32 +164,16 @@ func _build_diorama() -> void:
 		pl.texture_scale = m.scale
 		stage.add_child(pl)
 
-	# Native vegetation rooted on the chamber floor (y = 14)
-	_add_plant(SunberryFrames, "ripe", Vector2(14.5 * T, 14.0 * T + 21.0), 0.25)
-	_add_plant(ReedFrames, "ripe", Vector2(16.0 * T, 14.0 * T + 21.0), 0.25)
-	_add_plant(ReedFrames, "ripe", Vector2(22.4 * T, 14.0 * T + 21.0), 0.25)
-	_add_plant(SunberryFrames, "ripe", Vector2(23.8 * T, 14.0 * T + 21.0), 0.25)
+	# Soft ambient cavern glow on the asteroid back wall
+	var chamber_light := PointLight2D.new()
+	chamber_light.position = Vector2(19.2 * T, 13.6 * T)
+	chamber_light.color = Color(0.55, 0.90, 0.82)
+	chamber_light.energy = 0.45
+	chamber_light.texture = light_tex
+	chamber_light.texture_scale = 1.45
+	stage.add_child(chamber_light)
 
-	# Simple Nest on the right-center floor (tiles 18..20, y = 14)
-	var nest := AnimatedSprite2D.new()
-	nest.sprite_frames = NestFrames
-	nest.animation = "on"
-	nest.play("on")
-	nest.position = Vector2(19.2 * T, 14.0 * T + 12.0)
-	nest.scale = Vector2(0.25, 0.25)
-	nest.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	stage.add_child(nest)
-
-	# Warm nest campfire-like local illumination on the asteroid back wall
-	var nest_light := PointLight2D.new()
-	nest_light.position = Vector2(19.2 * T, 13.6 * T)
-	nest_light.color = Color(1.0, 0.85, 0.50)
-	nest_light.energy = 0.65
-	nest_light.texture = light_tex
-	nest_light.texture_scale = 1.45
-	stage.add_child(nest_light)
-
-	# Three Glimmers resting peacefully near their nest (Pip, Mica, Sol)
+	# Three Glimmers resting peacefully on the cavern floor (Pip, Mica, Sol)
 	var coats := [Color(0.95, 1.0, 0.98), Color(0.84, 0.96, 1.0), Color(1.0, 0.94, 0.82)]
 	var glimmers := [
 		{"pos": Vector2(18.6 * T, 14.0 * T + 8.0), "anim": "sleep", "flip": false, "coat": coats[0]},
@@ -211,22 +192,16 @@ func _build_diorama() -> void:
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		stage.add_child(sp)
 
-func _add_plant(frames: SpriteFrames, anim: String, pos: Vector2, sc: float) -> void:
-	var sp := AnimatedSprite2D.new()
-	sp.sprite_frames = frames
-	sp.animation = anim
-	sp.play(anim)
-	sp.position = pos
-	sp.offset = Vector2(0.0, -48.0)
-	sp.scale = Vector2(sc, sc)
-	sp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	stage.add_child(sp)
 
 func _build_ui() -> void:
 	ui_layer = _MenuUI.new()
 	ui_layer.name = "MenuUI"
 	ui_layer.menu = self
 	ui_layer.z_index = 20
+	ui_layer.light_mask = 0
+	var ui_mat := CanvasItemMaterial.new()
+	ui_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	ui_layer.material = ui_mat
 	add_child(ui_layer)
 
 	settings_overlay = SettingsOverlayScript.new()
@@ -294,8 +269,11 @@ func _input(e: InputEvent) -> void:
 
 class _MenuMockWorld extends RefCounted:
 	var cells: Dictionary
+	var background_geology_revision: int = 0
 	func _init(c: Dictionary) -> void:
 		cells = c
+	func get_background_material(_p: Vector2i) -> int:
+		return 1
 
 
 class _MenuMinerals extends "res://art.gd":
@@ -352,11 +330,11 @@ class _MenuUI extends "res://art.gd":
 		if not disabled:
 			buttons[id] = r
 		var hot: bool = (not disabled) and r.has_point(mouse)
-		var fill = 0x121c2b if disabled else (GOLD if primary else (0x30445d if hot else 0x1c2b40))
-		var stroke = 0x243245 if disabled else (GOLD if (primary or hot) else LINE)
+		var fill = 0x121c2b if disabled else ((0xffdc85 if hot else GOLD) if primary else (0x30445d if hot else 0x1c2b40))
+		var stroke = 0x243245 if disabled else ((0xfff5d6 if hot else GOLD) if primary else (GOLD if hot else LINE))
 		var title_col = 0x5d7087 if disabled else (INK if primary else WHITE)
 		var sub_col = 0x4c5d72 if disabled else (0x263549 if primary else MINT)
-		_box(r, fill, stroke, 10, 2 if (primary or hot) else 1)
+		_box(r, fill, stroke, 10, 3 if (primary and hot) else (2 if (primary or hot) else 1))
 		if subtitle == "":
 			_label(r.get_center().x, r.get_center().y + 7.0, title, 19, title_col, true, true)
 		else:

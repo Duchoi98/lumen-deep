@@ -77,8 +77,8 @@ const SLEEP_PLANS = ["Tired only", "Once per cycle", "Twice per cycle"]
 const SHRUBS = [Vector2i(18,16), Vector2i(29,16), Vector2i(33,16)]
 const TOOLS = ["Dig", "Ladder", "Floor", "Dynamo", "Aerator", "Farm", "Clear", "Simple nest", "Sunberry", "Gather", "Reeds", "Collect"]
 const ACTION_TOOLS = [HARVEST, DIG, CANCEL]
-const BUILD_TOOLS = [NEST, LADDER, FLOOR]
-const SHORTCUTS = {1:HARVEST, 2:DIG, 3:NEST, 4:LADDER, 5:FLOOR, 9:CANCEL}
+const BUILD_TOOLS = [LADDER, FLOOR]
+const SHORTCUTS = {1:HARVEST, 2:DIG, 4:LADDER, 5:FLOOR, 9:CANCEL}
 const DIRECTIONS = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.UP]
 const HOME = Vector2i(26, 16)
 const STEP = 0.1
@@ -159,6 +159,7 @@ var events = []
 var rejected_digs = {}
 
 const DEFAULT_WORLD_SEED: int = 461
+static var _random_seed_nonce: int = 0
 var world_seed: int = DEFAULT_WORLD_SEED
 var home_pos: Vector2i = HOME
 var start_chamber_cells: Dictionary = {}
@@ -168,6 +169,17 @@ var generated_pocket_count: int = 0
 var glowmoss_occupancy: Dictionary = {}
 var glowmoss_load_revision: int = 0
 
+static func generate_random_world_seed() -> int:
+	_random_seed_nonce += 1
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var wall_usec: int = int(Time.get_unix_time_from_system() * 1000000.0)
+	var raw: int = int(rng.randi()) ^ wall_usec ^ int(Time.get_ticks_usec()) ^ (_random_seed_nonce * 2654435761)
+	var s: int = absi(raw) % 999999000 + 1000
+	if s == DEFAULT_WORLD_SEED:
+		s += 1
+	return s
+
 func _init(p_seed: int = DEFAULT_WORLD_SEED):
 	world_seed = p_seed
 	# 1. Generate solid asteroid foundation and deterministic procedural pocket geometry (no water).
@@ -176,19 +188,14 @@ func _init(p_seed: int = DEFAULT_WORLD_SEED):
 	_generate_natural_dirt_distribution(world_seed)
 	# 2b. Generate independent persistent background geology correlated with initial foreground geology.
 	_generate_background_geology(world_seed)
-	# 3. Place starting nest on the 3 guaranteed ground tiles and spawn 1 Glimmer per nest tile.
-	known["Simple nest"] = true
-	machines[home_pos] = NEST
-	built_nest = true
-	var nest_tiles := nest_footprint(home_pos)
+	# 3. Spawn the 3 starting Glimmers on the 3 guaranteed starting ground tiles.
+	var start_tiles := nest_footprint(home_pos)
 	for i in 3:
 		var app_dict := AppearanceCodec.generate_starting_crew_dict(i, world_seed)
-		var c = glimmer(["Pip","Mica","Sol"][i], nest_tiles[i], i, app_dict)
+		var c = glimmer(["Pip","Mica","Sol"][i], start_tiles[i], i, app_dict)
 		c.age = MATURITY
 		c.kcal = 800+i*110
 		crew.append(c)
-	# 4. Naturally distribute reachable native food and fiber across existing soil surfaces (no free starting stone).
-	_seed_natural_starting_vegetation(world_seed)
 	apply_schedule_preset("auto")
 	# 5. Generate continuous richness and moisture across dirt cells.
 	init_dirt_properties()
@@ -749,7 +756,7 @@ func _generate_natural_dirt_distribution(seed_val: int) -> void:
 	var protected: Dictionary = {}
 
 	# 1. Pocket floor surface deposits & irregular sediment basins across ALL pockets
-	#    (including the natural starting chamber ΓÇö no flat prepared starting ledge or water shoreline).
+	#    (including the natural starting chamber — no flat prepared starting ledge or water shoreline).
 	var floor_y_at_col: Dictionary = {}
 	var floor_cells: Array[Vector2i] = []
 	for x in range(1, W - 1):
@@ -1739,7 +1746,8 @@ func _collect_dirt_context_sites() -> Dictionary:
 	return {"water": water_sites, "flora": flora_sites}
 
 func _compute_initial_dirt_richness(p: Vector2i, flora_sites: Array[Vector2i]) -> float:
-	var n: float = _dirt_fbm(float(p.x), float(p.y), float(DIRT_GEN["richness_freq"]), int(DIRT_GEN["richness_seed"]))
+	var seed_offset: int = (world_seed - DEFAULT_WORLD_SEED) * 7919
+	var n: float = _dirt_fbm(float(p.x), float(p.y), float(DIRT_GEN["richness_freq"]), int(DIRT_GEN["richness_seed"]) + seed_offset)
 	var base: float = lerpf(float(DIRT_GEN["richness_base_min"]), float(DIRT_GEN["richness_base_max"]), n)
 	var f_rad: float = float(DIRT_GEN["flora_radius"])
 	var f_dist: float = _nearest_dist(p, flora_sites)
@@ -1750,7 +1758,8 @@ func _compute_initial_dirt_richness(p: Vector2i, flora_sites: Array[Vector2i]) -
 	return clampf(base + f_boost, DIRT_MIN_PCT, DIRT_MAX_PCT)
 
 func _compute_initial_dirt_moisture(p: Vector2i, water_sites: Array[Vector2i]) -> float:
-	var n: float = _dirt_fbm(float(p.x), float(p.y), float(DIRT_GEN["moisture_freq"]), int(DIRT_GEN["moisture_seed"]))
+	var seed_offset: int = (world_seed - DEFAULT_WORLD_SEED) * 6271
+	var n: float = _dirt_fbm(float(p.x), float(p.y), float(DIRT_GEN["moisture_freq"]), int(DIRT_GEN["moisture_seed"]) + seed_offset)
 	var base: float = lerpf(float(DIRT_GEN["moisture_base_min"]), float(DIRT_GEN["moisture_base_max"]), n)
 	var w_rad: float = float(DIRT_GEN["water_radius"])
 	var w_dist: float = _nearest_dist(p, water_sites)
@@ -2851,6 +2860,7 @@ func serialize_state() -> Dictionary:
 	for key in STATE:
 		data[key] = get(key)
 	data["world_seed"] = world_seed
+	data["home_pos"] = home_pos
 	data["sleep_plan"] = sleep_plan
 	data["schedule"] = schedule.duplicate()
 	data["water"] = water.duplicate()
@@ -2888,6 +2898,14 @@ func deserialize_state(data) -> bool:
 	for key in fields:
 		set(key,data[key])
 	world_seed = int(data.get("world_seed", DEFAULT_WORLD_SEED))
+	if data.has("home_pos") and data["home_pos"] is Vector2i:
+		home_pos = data["home_pos"]
+	else:
+		home_pos = HOME
+		for mp in machines:
+			if int(machines[mp]) == NEST:
+				home_pos = mp
+				break
 	if data.has("water") and data["water"] is Dictionary:
 		water = data["water"].duplicate()
 	else:
@@ -2949,36 +2967,23 @@ func deserialize_state(data) -> bool:
 		for p in machines:
 			if machines[p] == FARM:
 				food[p] = 0
-		seed_grove()
-		food[HOME] = data.meals * 600
 	if not modern:
 		# Older colonies keep the inventions they already used.
 		known = {}
 		for key in Research.THEORIES.keys()+Research.INVENTIONS.keys():
 			known[key] = true
-		materials = {"Fiber":true,"Fruit":true,"Stone":true}
+		materials = {"Fiber":true,"Stone":true}
 		rp = 0
 		actions = 0
 		spoiled = 0
 		fiber = 0
 		piles = []
-		built_nest = true
-		for p in machines.keys():
-			if machines[p] == NEST and p != HOME:
-				machines.erase(p)
-		machines[HOME] = NEST
-		if food.has(HOME):
-			if food[HOME] > 0:
-				piles.append({"pos":HOME,"kcal":food[HOME],"life":2*DAY,"stored":false,"carrier":"","ready":ticks+30})
-			food.erase(HOME)
+		built_nest = false
 		for egg in eggs:
 			egg.pos = HOME
 		for c in crew:
 			c.merge(glimmer(c.name,c.pos,c.color))
 		reeds = {}
-		for p in machines.keys():
-			if machines[p] == REED: machines.erase(p)
-		seed_reeds()
 	# Older orders paid in full on placement.
 	for task in jobs.values():
 		if not task.has("required"):
@@ -3003,11 +3008,19 @@ func deserialize_state(data) -> bool:
 			deduct_from_storage(material,-extra)
 			if nest_stock(material) < 0:
 				add_stock(material,-nest_stock(material))
-	# Retain existing machines, but retire their queued construction and unlocks.
+	# Strip removed legacy vegetation (Sunberry, Reeds) and Simple Nest from loaded saves.
+	for p in machines.keys():
+		if machines[p] in [NEST, BUSH, REED]:
+			machines.erase(p)
+	food.clear()
+	reeds.clear()
+	piles.clear()
+	built_nest = false
+	# Retain existing machines, but retire legacy/removed queued construction and unlocks.
 	for p in jobs.keys():
-		if jobs[p].kind in [DYNAMO,VENT,FARM]:
+		if jobs[p].kind in [NEST,DYNAMO,VENT,FARM]:
 			cancel_job(p)
-	for key in ["Dynamo","Aerator","Farm","Heat transfer","Cultivation"]:
+	for key in ["Simple nest","Dynamo","Aerator","Farm","Heat transfer","Cultivation"]:
 		known.erase(key)
 	# Ensure every loaded Glimmer has a stable persistent V3 appearance (legacy-save safe).
 	for i in range(crew.size()):

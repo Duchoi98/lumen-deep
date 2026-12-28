@@ -1,6 +1,10 @@
 extends Node2D
 
 const Sim = preload("res://colony.gd")
+const BgGeologyShader = preload("res://scenes/world/bg_geology.gdshader")
+const BgContactShadowShader = preload("res://scenes/world/bg_contact_shadow.gdshader")
+const BG_BASALT_TEX_PATH := "res://assets/textures/bg_basalt_weathered_seamless.png"
+const BG_DIRT_TEX_PATH := "res://assets/textures/bg_dirt_weathered_seamless.png"
 
 const T: int = 24
 const VARIANTS_PER_KIND: int = 16
@@ -12,11 +16,19 @@ const VOID_COLOR := Color("#0a0e15")
 
 var _wall_layer: TileMapLayer
 var _strata_overlay: _StrataOverlay
-var _shadow_overlay: _ContactShadowOverlay
+var _bg_geology_sprite: Sprite2D
+var _bg_basalt_mask_img: Image
+var _bg_basalt_mask_tex: ImageTexture
+var _bg_basalt_tex: Texture2D
+var _bg_dirt_tex: Texture2D
+var _recessed_shadow_sprite: Sprite2D
+var _fg_solid_mask_img: Image
+var _fg_solid_mask_tex: ImageTexture
 var _atlas_tileset: TileSet
 
 var _synced_sim_id: int = -1
 var _synced_bg_rev: int = -1
+var _synced_fg_rev: int = -1
 
 func _ready() -> void:
 	_ensure_layers()
@@ -37,9 +49,64 @@ func _ensure_layers() -> void:
 	_strata_overlay.name = "StrataOverlay"
 	add_child(_strata_overlay)
 
-	_shadow_overlay = _ContactShadowOverlay.new()
-	_shadow_overlay.name = "ContactShadowOverlay"
-	add_child(_shadow_overlay)
+	# Unified high-resolution background geology layer (Concept C — Weathered Moist Interior).
+	# Renders approved Background Basalt V1 and Background Dirt V1 in a single pass with
+	# continuous stationary world-space geological transitions driven by colony.gd background_geology.
+	_bg_basalt_mask_img = Image.create(Sim.W, Sim.H, false, Image.FORMAT_R8)
+	_bg_basalt_mask_img.fill(Color(1.0, 0.0, 0.0, 1.0))
+	_bg_basalt_mask_tex = ImageTexture.create_from_image(_bg_basalt_mask_img)
+	_bg_basalt_tex = _load_bg_basalt_tex(BG_BASALT_TEX_PATH)
+	_bg_dirt_tex = _load_bg_basalt_tex(BG_DIRT_TEX_PATH)
+
+	var white_img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	white_img.set_pixel(0, 0, Color(1, 1, 1, 1))
+	var white_tex := ImageTexture.create_from_image(white_img)
+
+	_bg_geology_sprite = Sprite2D.new()
+	_bg_geology_sprite.name = "BgGeologySprite"
+	_bg_geology_sprite.centered = false
+	_bg_geology_sprite.texture = white_tex
+	_bg_geology_sprite.scale = Vector2(float(Sim.W * T), float(Sim.H * T))
+	_bg_geology_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var gmat := ShaderMaterial.new()
+	gmat.shader = BgGeologyShader
+	gmat.set_shader_parameter("bg_basalt_tex", _bg_basalt_tex)
+	gmat.set_shader_parameter("bg_dirt_tex", _bg_dirt_tex)
+	gmat.set_shader_parameter("bg_mask_tex", _bg_basalt_mask_tex)
+	gmat.set_shader_parameter("map_size", Vector2(float(Sim.W), float(Sim.H)))
+	gmat.set_shader_parameter("tex_tiles", 16.0)
+	_bg_geology_sprite.material = gmat
+	add_child(_bg_geology_sprite)
+
+	# Continuous shader-based recessed contact shadow layer (above background geology, below foreground).
+	_fg_solid_mask_img = Image.create(Sim.W, Sim.H, false, Image.FORMAT_R8)
+	_fg_solid_mask_img.fill(Color(0.0, 0.0, 0.0, 1.0))
+	_fg_solid_mask_tex = ImageTexture.create_from_image(_fg_solid_mask_img)
+
+	_recessed_shadow_sprite = Sprite2D.new()
+	_recessed_shadow_sprite.name = "RecessedShadowSprite"
+	_recessed_shadow_sprite.centered = false
+	_recessed_shadow_sprite.texture = white_tex
+	_recessed_shadow_sprite.scale = Vector2(float(Sim.W * T), float(Sim.H * T))
+	_recessed_shadow_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var smat := ShaderMaterial.new()
+	smat.shader = BgContactShadowShader
+	smat.set_shader_parameter("fg_solid_tex", _fg_solid_mask_tex)
+	smat.set_shader_parameter("map_size", Vector2(float(Sim.W), float(Sim.H)))
+	_recessed_shadow_sprite.material = smat
+	add_child(_recessed_shadow_sprite)
+
+func _load_bg_basalt_tex(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		var res := load(path)
+		if res is Texture2D:
+			return res
+	var img := Image.new()
+	var abs_path := ProjectSettings.globalize_path(path)
+	if img.load(abs_path) == OK:
+		img.generate_mipmaps()
+		return ImageTexture.create_from_image(img)
+	return null
 
 func _draw() -> void:
 	# Solid dark asteroid interior fill extending well beyond world bounds
@@ -57,12 +124,26 @@ func sync_world(sim) -> void:
 		return
 	var sim_id: int = sim.get_instance_id()
 	var bg_rev: int = int(sim.background_geology_revision)
+	var fg_rev: int = int(sim.get("revision")) if sim.get("revision") != null else -2
 	if _synced_sim_id != sim_id or _synced_bg_rev != bg_rev:
 		_synced_sim_id = sim_id
 		_synced_bg_rev = bg_rev
+		_synced_fg_rev = -1
 		_paint_back_wall(sim)
 		_strata_overlay.queue_redraw()
-	_shadow_overlay.update_shadows(sim)
+	if _synced_fg_rev != fg_rev:
+		_synced_fg_rev = fg_rev
+		_update_fg_solid_mask(sim)
+
+func _update_fg_solid_mask(sim) -> void:
+	if _fg_solid_mask_img == null or _fg_solid_mask_tex == null:
+		return
+	var solid_cells: Dictionary = sim.cells
+	for y in Sim.H:
+		for x in Sim.W:
+			var is_solid: bool = solid_cells.has(Vector2i(x, y))
+			_fg_solid_mask_img.set_pixel(x, y, Color(1.0 if is_solid else 0.0, 0.0, 0.0, 1.0))
+	_fg_solid_mask_tex.update(_fg_solid_mask_img)
 
 func _paint_placeholder_basalt() -> void:
 	if _synced_sim_id != -1:
@@ -100,6 +181,9 @@ func _paint_back_wall(sim) -> void:
 		for x in Sim.W:
 			var p := Vector2i(x, y)
 			var mat: int = sim.get_background_material(p)
+			var is_basalt: bool = (mat == Sim.BackgroundMaterial.BASALT)
+			if _bg_basalt_mask_img != null:
+				_bg_basalt_mask_img.set_pixel(x, y, Color(1.0 if is_basalt else 0.0, 0.0, 0.0, 1.0))
 			var row: int = ROW_DIRT if mat == Sim.BackgroundMaterial.DIRT else ROW_STONE
 			# Renderer-derived visual boundary transition between basalt and dirt formations.
 			var has_other_neighbor: bool = false
@@ -112,6 +196,8 @@ func _paint_back_wall(sim) -> void:
 				row = ROW_MIXED
 			var variant: int = _hash_int(x, y, 401 + row * 97) % VARIANTS_PER_KIND
 			_wall_layer.set_cell(p, 0, Vector2i(variant, row))
+	if _bg_basalt_mask_tex != null and _bg_basalt_mask_img != null:
+		_bg_basalt_mask_tex.update(_bg_basalt_mask_img)
 
 func _build_backwall_tileset() -> TileSet:
 	var atlas_w: int = VARIANTS_PER_KIND * T

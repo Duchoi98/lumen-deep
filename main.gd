@@ -86,6 +86,11 @@ func _ready():
 	actors.registry = sim.registry
 	board.add_child(actors)
 	hud.game = self
+	hud.z_index = 20
+	hud.light_mask = 0
+	var hud_mat := CanvasItemMaterial.new()
+	hud_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	hud.material = hud_mat
 	add_child(hud)
 	settings_overlay = SettingsOverlayScript.new()
 	settings_overlay.name = "SettingsOverlay"
@@ -157,6 +162,21 @@ func _apply_pending_launch() -> void:
 			last_saved_cycle = sim.current_cycle()
 			notice("No valid saved colony found")
 	elif mode == "new":
+		var launch_seed: int = int(launch.get("world_seed", -1))
+		if launch_seed < 0:
+			launch_seed = Sim.generate_random_world_seed()
+		sim = Sim.new(launch_seed)
+		actors.sim = sim
+		actors.registry = sim.registry
+		actors.bursts.clear()
+		actors.flashes.clear()
+		actors.overlay = false
+		reset_ui_state()
+		accumulator = 0.0
+		camera = Vector2(sim.home_pos.x + 0.5, sim.home_pos.y) * 24.0
+		magnify = 2.0
+		modal = ""
+		last_revision = -1
 		last_saved_cycle = sim.current_cycle()
 		speed = 1
 		previous_speed = 1
@@ -205,8 +225,8 @@ func reset_ui_state() -> void:
 	rmb_moved = false
 	painting_schedule = false
 
-func restart():
-	sim = Sim.new()
+func restart(p_seed: int = Sim.DEFAULT_WORLD_SEED):
+	sim = Sim.new(p_seed)
 	actors.sim = sim
 	actors.registry = sim.registry
 	actors.bursts.clear()
@@ -224,43 +244,15 @@ func restart():
 	reset_ui_state()
 	refresh()
 
-# Reversible development environmental art preview mode (presentation-only; simulation untouched).
-func set_legacy_visual_visibility(opts: Dictionary) -> void:
-	if opts.has("sunberry"):
-		actors.show_sunberry = bool(opts["sunberry"])
-	if opts.has("fiber_plant"):
-		actors.show_fiber_plant = bool(opts["fiber_plant"])
-	if opts.has("simple_nest"):
-		actors.show_simple_nest = bool(opts["simple_nest"])
-	if opts.has("selection_outlines"):
-		actors.show_selection_outlines = bool(opts["selection_outlines"])
-	if opts.has("legacy_mushrooms"):
-		terrain.show_legacy_mushrooms = bool(opts["legacy_mushrooms"])
-	if opts.has("procedural_vegetation"):
-		terrain.show_procedural_vegetation = bool(opts["procedural_vegetation"])
-	if opts.has("glowmoss"):
-		terrain.show_glowmoss = bool(opts["glowmoss"])
-	if opts.has("legacy_glowmoss"):
-		terrain.show_legacy_glowmoss = bool(opts["legacy_glowmoss"])
-	if opts.has("hud"):
-		hud.visible = bool(opts["hud"])
+# Clean presentation toggle (HUD, selection outlines, and Glowmoss visibility).
+func set_env_art_preview_mode(enabled: bool, hide_hud: bool = true) -> void:
+	env_art_preview_mode = enabled
+	actors.show_selection_outlines = not enabled
+	terrain.show_glowmoss = true
+	hud.visible = (not hide_hud) if enabled else true
 	if terrain != null and sim != null:
 		terrain.sync(sim, sim.registry)
 	refresh()
-
-func set_env_art_preview_mode(enabled: bool, hide_hud: bool = true) -> void:
-	env_art_preview_mode = enabled
-	set_legacy_visual_visibility({
-		"sunberry": not enabled,
-		"fiber_plant": not enabled,
-		"simple_nest": not enabled,
-		"legacy_mushrooms": not enabled,
-		"procedural_vegetation": not enabled,
-		"glowmoss": true,
-		"legacy_glowmoss": true,
-		"selection_outlines": not enabled,
-		"hud": (not hide_hud) if enabled else true,
-	})
 
 func refresh():
 	var bounds = (CENTER-Vector2(36,150))/magnify
@@ -546,7 +538,7 @@ func action(key):
 			"air":
 				actors.overlay = not actors.overlay
 			"center":
-				camera = START
+				camera = Vector2(sim.home_pos.x + 0.5, sim.home_pos.y) * 24.0
 				magnify = 2
 			"help","menu","restart","keys":
 				modal = key
@@ -562,7 +554,9 @@ func action(key):
 				else:
 					modal = "lost" if sim.lost != "" else ""
 			"new":
-				restart()
+				restart(Sim.generate_random_world_seed())
+				if auto_save_enabled:
+					SaveMgr.save_colony(sim, save_path)
 			"save":
 				if sim.lost == "":
 					notice("Outpost saved" if SaveMgr.save_colony(sim, save_path) else "Save failed")
@@ -574,7 +568,7 @@ func action(key):
 				if res.ok:
 					reset_ui_state()
 					accumulator = 0.0
-					camera = START
+					camera = Vector2(sim.home_pos.x + 0.5, sim.home_pos.y) * 24.0
 					magnify = 2
 					modal = ""
 					speed = 0
@@ -761,7 +755,7 @@ func _glimmer_item(c) -> Dictionary:
 		"glimmer_name": str(c.name),
 		"title": str(c.name),
 		"tag": "Glimmer",
-		"summary": "%s ┬╖ %d kcal ┬╖ %s"%[state, int(c.kcal), sim.tool_label(c)],
+		"summary": "%s · %d kcal · %s"%[state, int(c.kcal), sim.tool_label(c)],
 		"rows": [
 			["Stage", life_stage],
 			["State", state],
@@ -825,48 +819,8 @@ func inspect_items(p: Vector2i) -> Array:
 			"warning": not reachable,
 			"rows": jrows,
 		})
-	# 4. Plants (Sunberry bush / Golden reeds)
-	if sim.machines.get(p, -1) == Sim.BUSH:
-		var kcal := int(sim.food.get(p, 0))
-		out.append({
-			"kind": "plant",
-			"title": "Sunberry Bush",
-			"tag": "Plant",
-			"summary": "%d u (%d kcal)"%[Sim.food_units(kcal), kcal],
-			"rows": [
-				["Ripe fruit", "%d u (%d kcal)"%[Sim.food_units(kcal), kcal]],
-				["Growth", "+%d kcal / 30s"%Sim.BUSH_GROW_KCAL],
-				["Capacity", "%d kcal max"%Sim.BUSH_MAX_KCAL],
-			],
-		})
-	elif sim.reeds.has(p) or sim.machines.get(p, -1) == Sim.REED:
-		var ripe: bool = sim.reeds.get(p, 0) <= sim.ticks
-		var rem_s: int = maxi(0, ceili((sim.reeds.get(p, 0) - sim.ticks) * Sim.STEP))
-		out.append({
-			"kind": "plant",
-			"title": "Golden Reeds",
-			"tag": "Plant",
-			"summary": "Ripe ┬╖ 2 kg fiber" if ripe else "Regrows in %ds"%rem_s,
-			"rows": [
-				["State", "Ripe" if ripe else "Regrowing (%ds)"%rem_s],
-				["Yield", "%d kg Fiber"%Sim.FIBER_KG],
-			],
-		})
-	# 5. Structures / Nest (supports 3-tile Simple nest)
-	var nest_pos = sim.nest_at(p)
-	if nest_pos != null:
-		out.append({
-			"kind": "structure",
-			"title": "Simple Nest",
-			"tag": "Building",
-			"summary": "%d/3 asleep ┬╖ %d/%d kg"%[sim.beds_used(nest_pos), sim.stored_kg(nest_pos), Sim.NEST_MAT_CAP],
-			"rows": [
-				["Beds", "%d / %d asleep"%[sim.beds_used(nest_pos), Sim.BEDS]],
-				["Materials", "%d / %d kg"%[sim.stored_kg(nest_pos), Sim.NEST_MAT_CAP]],
-				["Food", "%d / %d u (%d kcal)"%[sim.stored_food_units(nest_pos), Sim.NEST_FOOD_UNITS, sim.stored(nest_pos)]],
-			],
-		})
-	elif sim.machines.has(p) and sim.machines[p] not in [Sim.BUSH, Sim.REED, Sim.NEST]:
+	# 4. Built structures
+	if sim.machines.has(p) and sim.machines[p] not in [Sim.BUSH, Sim.REED, Sim.NEST]:
 		var mk: int = sim.machines[p]
 		out.append({
 			"kind": "structure",
@@ -874,20 +828,6 @@ func inspect_items(p: Vector2i) -> Array:
 			"tag": "Building",
 			"summary": "Built structure",
 			"rows": [["Type", Sim.TOOLS[mk]]],
-		})
-	# 6. Loose food pile
-	var batch = sim.pile_at(p)
-	if batch != null and not batch.stored:
-		var secs: int = ceili(batch.life * Sim.STEP / 2.0)
-		out.append({
-			"kind": "food",
-			"title": "Sunberry (Loose)",
-			"tag": "Food",
-			"summary": "%d u (%d kcal) ┬╖ Spoils %ds"%[Sim.food_units(batch.kcal), batch.kcal, secs],
-			"rows": [
-				["Amount", "%d u (%d kcal)"%[Sim.food_units(batch.kcal), batch.kcal]],
-				["Spoils in", "%ds"%secs],
-			],
 		})
 	# 7. Dropped materials
 	if sim.drops.has(p):
@@ -898,7 +838,7 @@ func inspect_items(p: Vector2i) -> Array:
 					"kind": "drop",
 					"title": "%s (%d kg)"%[material, kg],
 					"tag": "Loose",
-					"summary": "Loose material ┬╖ Gather",
+					"summary": "Loose material · Gather",
 					"rows": [["Material", str(material)], ["Mass", "%d kg"%kg]],
 				})
 	# 8. Terrain block or Cavern air
@@ -925,7 +865,7 @@ func inspect_items(p: Vector2i) -> Array:
 					"kind": "tile",
 					"title": bname,
 					"tag": "Terrain",
-					"summary": "%s ┬╖ Rich %d%% ┬╖ Moist %d%% ┬╖ Dig lv %d"%[bmass, rich_pct, moist_pct, req],
+					"summary": "%s · Rich %d%% · Moist %d%% · Dig lv %d"%[bmass, rich_pct, moist_pct, req],
 					"hover_lines": [
 						"Mass %s"%bmass,
 						"Richness %d%%"%rich_pct,
@@ -943,7 +883,7 @@ func inspect_items(p: Vector2i) -> Array:
 					"kind": "tile",
 					"title": bname,
 					"tag": "Terrain",
-					"summary": "%s ┬╖ Dig lv %d%s"%[bmass, req, "" if can_dig else " ┬╖ No tool"],
+					"summary": "%s · Dig lv %d%s"%[bmass, req, "" if can_dig else " · No tool"],
 					"rows": [
 						["Yield", bmass],
 						["Dig level", str(req)],

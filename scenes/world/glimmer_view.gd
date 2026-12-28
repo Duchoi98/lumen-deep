@@ -4,15 +4,21 @@ const Sim = preload("res://colony.gd")
 const ProcArt = preload("res://scenes/world/procedural_art.gd")
 const AppearanceCodec = preload("res://scenes/world/glimmer/glimmer_appearance_codec.gd")
 const RigScript = preload("res://scenes/world/glimmer/glimmer_rig_v3.gd")
+const VisualV4Script = preload("res://scenes/world/glimmer/glimmer_visual_v4.gd")
 const IdleMotionScript = preload("res://scenes/world/glimmer/glimmer_idle_motion.gd")
 const T = 24
 const CROWN_LIGHT_COLOR = Color(1.0, 0.86, 0.48, 1.0)
 # Maps the 560x760 high-res V3 rig (~670 px body height) cleanly onto the ~34.5 px gameplay height.
 const BASE_RIG_SCALE: float = 0.0515
 
+## Reversible production visual toggle: true = Glimmer V4 static full-body, false = V3 rig fallback.
+static var use_v4_visual: bool = true
+
 @onready var rig: RigScript = $Rig
 @onready var held_tool: Sprite2D = $HeldTool
 @onready var light: PointLight2D = $Light
+
+var _visual_v4: VisualV4Script = null
 
 var _initialized: bool = false
 var _idle_motion := IdleMotionScript.new()
@@ -23,6 +29,14 @@ var _expr_hold_timer: float = 0.0
 var _happy_burst_timer: float = 0.0
 var _happy_cooldown_timer: float = 3.5
 var _happy_rng := RandomNumberGenerator.new()
+var _blink_rng := RandomNumberGenerator.new()
+var _blink_timer: float = 2.4
+var _blink_active: bool = false
+var _blink_elapsed: float = 0.0
+var _blink_close_dur: float = 0.052
+var _blink_hold_dur: float = 0.018
+var _blink_open_dur: float = 0.095
+var _pending_double_blink: bool = false
 
 var _speed_scale: float = 1.0
 var _work_phase_t: float = 0.0
@@ -30,6 +44,7 @@ var _bar_ratio: float = -1.0
 var _bar_color: Color = Color.WHITE
 var _well_fed: bool = false
 var _sleeping: bool = false
+var _last_sz: float = 1.0
 var _dig_fx_active: bool = false
 var _dig_contact: Vector2 = Vector2.ZERO
 var _dig_dir: Vector2 = Vector2.RIGHT
@@ -64,8 +79,70 @@ func _process(delta: float) -> void:
 	_work_phase_t += scaled_dt
 	_expr_hold_timer = maxf(0.0, _expr_hold_timer - delta)
 	_step_happy_timer(scaled_dt)
-	_idle_motion.step(scaled_dt, _sleeping)
+	if use_v4_visual:
+		_step_v4_blink(scaled_dt)
+	else:
+		_idle_motion.step(scaled_dt, _sleeping)
 	_update_bulb_light()
+
+
+func _ensure_visual_mode() -> void:
+	if use_v4_visual:
+		if _visual_v4 == null:
+			_visual_v4 = VisualV4Script.new()
+			_visual_v4.name = "VisualV4"
+			add_child(_visual_v4)
+			move_child(_visual_v4, 0)
+		_visual_v4.visible = true
+		if rig != null:
+			rig.visible = false
+	else:
+		if _visual_v4 != null:
+			_visual_v4.visible = false
+		if rig != null:
+			rig.visible = true
+
+
+func _step_v4_blink(dt: float) -> void:
+	if _visual_v4 == null or dt <= 0.0:
+		return
+	if _sleeping:
+		_visual_v4.set_blink_amount(0.0)
+		return
+	var clamped_dt := clampf(dt, 0.0, 0.1)
+	var blink_val := 0.0
+	if _blink_active:
+		_blink_elapsed += clamped_dt
+		var t1 := _blink_close_dur
+		var t2 := t1 + _blink_hold_dur
+		var t3 := t2 + _blink_open_dur
+		if _blink_elapsed < t1:
+			var u := _blink_elapsed / t1
+			blink_val = u * u * (3.0 - 2.0 * u)
+		elif _blink_elapsed < t2:
+			blink_val = 1.0
+		elif _blink_elapsed < t3:
+			var u := (_blink_elapsed - t2) / _blink_open_dur
+			var smooth := u * u * (3.0 - 2.0 * u)
+			blink_val = 1.0 - smooth
+		else:
+			_blink_active = false
+			blink_val = 0.0
+			if _pending_double_blink:
+				_pending_double_blink = false
+				_blink_timer = _blink_rng.randf_range(0.14, 0.22)
+			else:
+				_blink_timer = _blink_rng.randf_range(2.2, 5.6)
+	else:
+		_blink_timer -= clamped_dt
+		if _blink_timer <= 0.0:
+			_blink_active = true
+			_blink_elapsed = 0.0
+			_blink_close_dur = _blink_rng.randf_range(0.044, 0.058)
+			_blink_hold_dur = _blink_rng.randf_range(0.014, 0.022)
+			_blink_open_dur = _blink_rng.randf_range(0.078, 0.108)
+			_pending_double_blink = (_blink_rng.randf() < 0.22)
+	_visual_v4.set_blink_amount(blink_val)
 
 
 func _is_on_screen() -> bool:
@@ -124,6 +201,7 @@ func _is_urgent_expression(state: GlimmerExpression.ExpressionState) -> bool:
 
 
 func _sync_appearance(sim, c: Dictionary, index: int) -> void:
+	_ensure_visual_mode()
 	var app_dict = c.get("appearance", null)
 	if not AppearanceCodec.is_valid_dict(app_dict):
 		app_dict = AppearanceCodec.generate_legacy_dict(sim.world_seed, str(c.get("name", "Glimmer")), index)
@@ -131,30 +209,52 @@ func _sync_appearance(sim, c: Dictionary, index: int) -> void:
 		c["appearance_seed"] = int(app_dict.get("appearance_seed", 0))
 
 	var seed_val := int(app_dict.get("appearance_seed", 0))
-	var key := "%d:%d:%s:%d" % [
+	var mode_tag := "v4" if use_v4_visual else "v3"
+	var key := "%s:%d:%d:%s:%d:%.2f:%d:%d" % [
+		mode_tag,
 		seed_val,
 		int(app_dict.get("body_variant", 0)),
 		str(app_dict.get("skin_color", "")),
 		int(app_dict.get("marking_type", 0)),
+		float(app_dict.get("marking_intensity", 0.0)),
+		int(app_dict.get("eye_variant", 0)),
+		int(app_dict.get("mouth_variant", 0)),
 	]
 	if key != _bound_appearance_key:
 		_bound_appearance_key = key
 		var app := AppearanceCodec.from_dict(app_dict)
-		rig.apply_appearance(app)
+		if use_v4_visual:
+			_visual_v4.apply_appearance(app)
+			_visual_v4.apply_expression(_current_expression)
+		else:
+			rig.apply_appearance(app)
+			rig.apply_expression(_current_expression)
+			_idle_motion.bind(rig, seed_val)
 		if _bound_seed != seed_val:
 			_bound_seed = seed_val
-			_idle_motion.bind(rig, seed_val)
 			_happy_rng.seed = seed_val ^ 0x51F2A3
 			_happy_burst_timer = 0.0
 			_happy_cooldown_timer = _happy_rng.randf_range(3.0, 7.5)
+			_blink_rng.seed = seed_val if seed_val != 0 else 1001
+			_blink_active = false
+			_blink_elapsed = 0.0
+			_pending_double_blink = false
+			_blink_timer = _blink_rng.randf_range(1.2, 3.4)
 
 
 func _update_bulb_light() -> void:
-	if rig == null or light == null:
+	if light == null:
 		return
-	var bulb_local := rig.get_bulb_local_position()
-	var bulb_in_view := rig.transform * bulb_local
-	light.position = bulb_in_view
+	if use_v4_visual:
+		if _visual_v4 == null:
+			return
+		var bulb_local := _visual_v4.get_bulb_local_position()
+		light.position = _visual_v4.transform * bulb_local
+	else:
+		if rig == null:
+			return
+		var bulb_local := rig.get_bulb_local_position()
+		light.position = rig.transform * bulb_local
 	light.color = CROWN_LIGHT_COLOR
 	light.energy = 0.08 if _sleeping else 0.22
 	light.enabled = true
@@ -233,10 +333,17 @@ func sync(sim, c: Dictionary, index: int, tick_fraction: float, speed_scale: flo
 					_dig_color = Color.hex((0x9e6a43 << 8) + 255)
 
 	position = pos
-	# GroundAnchor is at (0,0) on GlimmerRigV3 so feet sit cleanly on the tile floor!
-	rig.position = Vector2.ZERO
-	rig.scale = Vector2(float(c.face) * sz * BASE_RIG_SCALE, sz * BASE_RIG_SCALE)
-	rig.rotation_degrees = work_rot
+	_last_sz = sz
+	if use_v4_visual:
+		# GroundAnchor is at (0,0) on GlimmerVisualV4 (feet-to-crown = 25.8 world px at scale 1.0)
+		_visual_v4.position = Vector2.ZERO
+		_visual_v4.scale = Vector2(float(c.face) * sz, sz)
+		_visual_v4.rotation_degrees = work_rot
+	else:
+		# GroundAnchor is at (0,0) on GlimmerRigV3 so feet sit cleanly on the tile floor!
+		rig.position = Vector2.ZERO
+		rig.scale = Vector2(float(c.face) * sz * BASE_RIG_SCALE, sz * BASE_RIG_SCALE)
+		rig.rotation_degrees = work_rot
 
 	var stam: float = float(c.get("stamina", 1.0))
 	var target_expr := _resolve_expression(sim, c, stam)
@@ -244,7 +351,10 @@ func sync(sim, c: Dictionary, index: int, tick_fraction: float, speed_scale: flo
 		if _is_urgent_expression(target_expr) or _expr_hold_timer <= 0.0:
 			_current_expression = target_expr
 			_expr_hold_timer = 0.45
-			rig.apply_expression(_current_expression)
+			if use_v4_visual:
+				_visual_v4.apply_expression(_current_expression)
+			else:
+				rig.apply_expression(_current_expression)
 
 	_update_bulb_light()
 	_sync_held_tool(sim, c, sz, frame_idx, registry)
@@ -307,16 +417,20 @@ func _draw() -> void:
 		draw_rect(Rect2(p1, Vector2(2, 2)), _dig_color)
 		draw_rect(Rect2(p2, Vector2(2, 2)), c_hi)
 		draw_rect(Rect2(p3, Vector2(1.5, 1.5)), c_sh)
+	var body_h_ratio: float = (_visual_v4.get_world_height() / 25.80) if (use_v4_visual and _visual_v4 != null) else 1.0
+	var z_y: float = -29.0 * body_h_ratio * _last_sz if use_v4_visual else -19.0
+	var bar_y: float = -42.0 * body_h_ratio * _last_sz if use_v4_visual else -36.0
+	var heart_y: float = -41.0 * body_h_ratio * _last_sz if use_v4_visual else -34.0
 	if _sleeping:
-		draw_rect(Rect2(-3, -19, 5, 1), Color.hex((0xe8ffed << 8) + 255))
-		draw_rect(Rect2(-3, -15, 5, 1), Color.hex((0xe8ffed << 8) + 255))
-		draw_line(Vector2(1, -19), Vector2(-3, -15), Color.hex((0xe8ffed << 8) + 255), 1.0)
+		draw_rect(Rect2(-3, z_y, 5, 1), Color.hex((0xe8ffed << 8) + 255))
+		draw_rect(Rect2(-3, z_y + 4.0, 5, 1), Color.hex((0xe8ffed << 8) + 255))
+		draw_line(Vector2(1, z_y), Vector2(-3, z_y + 4.0), Color.hex((0xe8ffed << 8) + 255), 1.0)
 	if _bar_ratio >= 0.0:
-		draw_rect(Rect2(-9, -36, 18, 4), Color.hex((0x0e1629 << 8) + 255))
-		draw_rect(Rect2(-8, -35, maxi(1, int(16.0 * _bar_ratio)), 2), _bar_color)
+		draw_rect(Rect2(-9, bar_y, 18, 4), Color.hex((0x0e1629 << 8) + 255))
+		draw_rect(Rect2(-8, bar_y + 1.0, maxi(1, int(16.0 * _bar_ratio)), 2), _bar_color)
 	elif _well_fed:
 		var heart := Color.hex((0xccff8a << 8) + 255)
-		draw_rect(Rect2(-3, -34, 2, 2), heart)
-		draw_rect(Rect2(1, -34, 2, 2), heart)
-		draw_rect(Rect2(-2, -33, 4, 2), heart)
-		draw_rect(Rect2(-1, -31, 2, 1), heart)
+		draw_rect(Rect2(-3, heart_y, 2, 2), heart)
+		draw_rect(Rect2(1, heart_y, 2, 2), heart)
+		draw_rect(Rect2(-2, heart_y + 1.0, 4, 2), heart)
+		draw_rect(Rect2(-1, heart_y + 3.0, 2, 1), heart)

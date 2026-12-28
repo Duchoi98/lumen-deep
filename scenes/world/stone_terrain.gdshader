@@ -169,18 +169,10 @@ void fragment() {
 	float chip_amp = mix(3.4, 1.9, top_face) + bot_face * 1.4;
 	float d = d_base + chip_n * 2.0 * chip_amp;
 
-	// --- SOFT CONTACT SHADOW CAST ONTO BACK WALL (air side of rock) ---
+	// Back-wall contact shadows are now rendered in a single unified pass by RecessedShadowSprite
+	// (bg_contact_shadow.gdshader) to prevent shadow doubling while preserving foreground silhouettes.
 	if (d < -1.2) {
-		// Directional drop/contact shadow offset slightly down-right
-		vec2 p_sh = p - vec2(0.09, 0.13);
-		float d_sh = exact_grid_sdf(p_sh) * 72.0;
-		float near_ao = 1.0 - smoothstep(0.0, 18.0, -d);
-		float drop_ao = smoothstep(-10.0, 4.0, d_sh) * (1.0 - smoothstep(0.0, 22.0, -d));
-		float sh_alpha = clamp(near_ao * 0.42 + drop_ao * 0.24, 0.0, 0.58);
-		if (sh_alpha < 0.01) {
-			discard;
-		}
-		COLOR = vec4(0.035, 0.045, 0.072, sh_alpha);
+		discard;
 	} else {
 		// --- STATIONARY WORLD-SPACE HIGH-RES BASALT TEXTURE ---
 		vec2 tex_uv = p / tex_tiles;

@@ -12,8 +12,8 @@ static func temp_path_for(path: String) -> String:
 static func backup_path_for(path: String) -> String:
 	return path + ".bak"
 
-static func set_pending_launch(mode: String, path: String = "") -> void:
-	pending_launch = {"mode": mode, "save_path": path}
+static func set_pending_launch(mode: String, path: String = "", world_seed: int = -1) -> void:
+	pending_launch = {"mode": mode, "save_path": path, "world_seed": world_seed}
 
 static func consume_pending_launch() -> Dictionary:
 	var out := pending_launch.duplicate()

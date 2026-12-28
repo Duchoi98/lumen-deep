@@ -17,9 +17,9 @@ const HINTS = [
 	"",
 	"",
 	"Cancel orders or dismantle structures. Right-click cancels 1 tile.",
-	"Sleeps three. Stores 40 kg materials and 4 food units (300 kcal each).",
 	"",
-	"Cut reeds or pick fruit. Mark a loose pile to prioritize hauling."
+	"",
+	"Mark a loose material pile to prioritize hauling."
 ]
 var game
 var buttons = {}
@@ -48,7 +48,9 @@ func box(r,fill=INK,stroke=LINE,radius=10,border=1):
 func button(id,r,title="",chosen=false,size=16):
 	buttons[id] = r
 	var hot = r.has_point(mouse)
-	box(r,GOLD if chosen else (0x30445d if hot else 0x1c2b40),GOLD if chosen or hot else LINE,7)
+	var fill = (0xffdc85 if hot else GOLD) if chosen else (0x30445d if hot else 0x1c2b40)
+	var stroke = (0xfff5d6 if hot else GOLD) if chosen else (GOLD if hot else LINE)
+	box(r,fill,stroke,7,2 if (chosen and hot) else 1)
 	if title != "":
 		label(r.get_center().x,r.get_center().y+size*0.35,title,size,INK if chosen else WHITE,true,true)
 
@@ -162,7 +164,7 @@ func resource(i,x,y):
 		5: poly(x,y,[-1,-12,9,-12,2,-2,10,-2,-6,14,-2,3,-10,3],GOLD)
 
 func supplies_rect():
-	return Rect2(22,265,300,154 if sim != null and sim.demand > 0 else 127)
+	return Rect2(22,265,300,132 if sim != null and sim.demand > 0 else 105)
 
 func supplies():
 	var rect = supplies_rect()
@@ -181,34 +183,20 @@ func supplies():
 		var free = sim.stock_of(names[i])
 		label(224,y,"%d kg"%stored,14,WHITE if stored else GRAY,true,true)
 		label(287,y,"%d kg"%free,14,MINT if free else GRAY,true,true)
-	var fy = 313 + names.size()*22
-	var loose_u = sim.loose_food_units()
-	var stored_u = sim.stored_food_units_total()
-	var total_u = loose_u + stored_u
-	label(40,fy,"Sunberry",15,WHITE)
-	label(162,fy,"%d u"%loose_u,14,GOLD if loose_u else GRAY,true,true)
-	label(224,fy,"%d u"%stored_u,14,WHITE if stored_u else GRAY,true,true)
-	label(287,fy,"%d u"%total_u,14,MINT if total_u else GRAY,true,true)
-	if rect.size.y > 128:
-		b(40,387,263,1,LINE)
-		label(40,408,"Power",14,GRAY,true)
-		label(239,408,"%d / %d kW"%[sim.demand,sim.capacity],15,RED if sim.demand > sim.capacity else MINT,true,true)
+	if rect.size.y > 106:
+		b(40,365,263,1,LINE)
+		label(40,386,"Power",14,GRAY,true)
+		label(239,386,"%d / %d kW"%[sim.demand,sim.capacity],15,RED if sim.demand > sim.capacity else MINT,true,true)
 
 func objectives():
 	box(Rect2(22,94,300,162),Color(0.045,0.082,0.14,0.96),LINE,12)
-	var ok = [sim.materials.has("Fiber"),sim.stock_of("Fiber") >= 4 or sim.built_nest or sim.jobs.values().any(func(j): return j.kind == Sim.NEST),sim.built_nest]
-	var tasks = ["Cut two golden reed clumps","Gather 4 kg of fiber","Build a Simple nest (3)"]
-	if sim.ground_kg("Fiber") > 0:
-		tasks[1] = "Have 4 kg of free fiber"
-	var title = "FIRST SHELTER"
-	if sim.built_nest:
-		title = "STONE TOOLS"
-		tasks = ["Gather a gray stone pile","Study leverage","Invent a stone pick"]
-		ok = [sim.materials.has("Stone"),sim.known.has("Leverage"),sim.known.has("Stone pick")]
+	var title = "STONE TOOLS"
+	var tasks = ["Gather a gray stone pile","Study leverage","Invent a stone pick"]
+	var ok = [sim.materials.has("Stone"),sim.known.has("Leverage"),sim.known.has("Stone pick")]
 	if sim.known.has("Stone pick"):
 		title = "EXPAND THE SETTLEMENT"
-		tasks = ["Have two simple nests","Build a woven ladder","Build a stone floor"]
-		ok = sim.settlement_goals()
+		tasks = ["Build a woven ladder","Build a stone floor","Explore the cavern"]
+		ok = [sim.machines.values().has(Sim.LADDER),sim.machines.values().has(Sim.FLOOR),sim.won]
 	if sim.won:
 		title = "SETTLEMENT ESTABLISHED"
 	label(42,122,title,16,GOLD,true)
@@ -223,12 +211,9 @@ func objectives():
 	button("research",Rect2(37,213,270,34),"Research    •    %d RP      R"%sim.rp,false,15)
 	if game.speed == 0:
 		toast("PAUSED    /    Space to resume",100)
-	elif sim.elapsed < 8:
-		toast("Cut reeds with Gather (1). Builders use loose or stored materials.",100,MINT)
-	elif sim.oxygen()<0.35 or sim.stock() < 300 or sim.demand>sim.capacity:
+	elif sim.oxygen()<0.35 or sim.demand>sim.capacity:
 		var alert = "Power shortage   /   Check power"
-		if sim.stock()<300: alert = "Low fruit supply   /   Check the grove"
-		if sim.oxygen()<0.35: alert = "Low oxygen   /   Return to the grove"
+		if sim.oxygen()<0.35: alert = "Low oxygen   /   Check ventilation"
 		toast(alert,100,RED)
 
 func tab_bar_rect():
@@ -603,8 +588,8 @@ func research():
 			y += 84
 	box(Rect2(160,551,550,231),INK,LINE,10)
 	label(179,581,"FIELD NOTES",15,GOLD,true)
-	var notes = ["Cut golden reeds for 2 kg fiber. Native bushes grow 600 kcal / 30s each.",
-		"Starting nest sleeps 3 and stores 40 kg materials + 4 food units (300 kcal each).",
+	var notes = ["Dig dirt and basalt with Dig (2) to shape the cavern.",
+		"Build woven ladders and stone floors to reach new ledges.",
 		"Builders follow the shortest total worker -> source -> site haul route.",
 		"Equip or unequip tools per Glimmer in P. Stone pick enables level 1 digging."]
 	for i in notes.size():
@@ -637,7 +622,7 @@ func keybinds():
 
 func dialog():
 	buttons.clear()
-	mouse = get_global_mouse_position()
+	mouse = game.pointer_pos()
 	b(0,0,1440,900,Color(0.01,0.035,0.08,0.75))
 	if game.modal == "research":
 		research()
@@ -650,16 +635,18 @@ func dialog():
 		return
 	if game.modal == "settings":
 		return
-	box(Rect2(427,188,586,524),PANEL,LINE,18,2)
-	var title = {"menu":"Pause Menu","help":"Field guide","lost":"The nest fell silent","won":"The grove is growing","restart":"Start a new nest?"}[game.modal]
-	label(720,250,title,30,GOLD,true,true)
+	var panel_rect := Rect2(427,152,586,596) if game.modal == "menu" else Rect2(427,188,586,524)
+	box(panel_rect,PANEL,LINE,18,2)
+	var title = {"menu":"Pause Menu","help":"Field guide","lost":"The nest fell silent","won":"The grove is growing","restart":"Start a New Game?"}[game.modal]
+	label(720,214 if game.modal == "menu" else 250,title,30,GOLD,true,true)
 	if game.modal == "menu":
-		button("back",Rect2(523,286,394,52),"Resume",true)
-		button("save",Rect2(523,350,394,50),"Save Game   F5")
-		button("settings",Rect2(523,412,394,50),"Settings")
-		button("help",Rect2(523,474,394,50),"Field Guide   H")
-		button("main_menu",Rect2(523,536,394,50),"Return to Main Menu")
-		button("quit",Rect2(523,598,394,50),"Exit Game")
+		button("back",Rect2(523,248,394,52),"Resume",true)
+		button("save",Rect2(523,314,394,50),"Save Game   F5")
+		button("restart",Rect2(523,376,394,50),"New Game")
+		button("settings",Rect2(523,438,394,50),"Settings")
+		button("help",Rect2(523,500,394,50),"Field Guide   H")
+		button("main_menu",Rect2(523,562,394,50),"Return to Main Menu")
+		button("quit",Rect2(523,624,394,50),"Exit Game")
 	elif game.modal == "help":
 		var lines = [
 			"Actions & Buildings tabs hold tools. Right-click a button to assign 1-9 or 0.",
@@ -678,17 +665,21 @@ func dialog():
 	else:
 		var win = game.modal == "won"
 		var lost = game.modal == "lost"
-		var text = "Your Glimmers built a second nest, a ladder and a stone floor." if win else (sim.lost if lost else "Unsaved progress will be lost.")
+		var text = "Your Glimmers built a second nest, a ladder and a stone floor." if win else (sim.lost if lost else "Starting a new colony will overwrite your saved colony.")
 		label(720,350,text,19,WHITE,true,true)
 		if win:
 			label(720,394,"Your colony is thriving. Keep digging and expanding your nest.",17,MINT,false,true)
-		if lost:
+		elif lost:
 			label(720,394,"Your last playable save has been preserved.",15,MINT,false,true)
 			button("load",Rect2(535,456,370,50),"Load Last Save",true)
 			button("main_menu",Rect2(535,522,370,50),"Return to Main Menu")
 			button("new",Rect2(535,588,370,50),"New Colony")
 		else:
-			button("back",Rect2(535,474,370,50),"Continue" if win else "Cancel",true)
-			button("restart" if win else "new",Rect2(535,540,370,50),"New nest",not win)
+			label(720,394,"All existing progress will be permanently lost.",15,GRAY,false,true)
+			button("back",Rect2(535,474,370,50),"Cancel",true)
+			button("new",Rect2(535,540,370,50),"New Game",false)
+		if win:
+			button("back",Rect2(535,474,370,50),"Continue",true)
+			button("restart",Rect2(535,540,370,50),"New Game",false)
 	if game.timer>0:
 		toast(game.message,734)

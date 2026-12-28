@@ -247,17 +247,10 @@ void fragment() {
 	float crumb_amp = mix(3.8, 2.5, top_face) + bot_face * 1.5;
 	float d = d_base + crumb_n * 2.0 * crumb_amp;
 
-	// --- SOFT CONTACT SHADOW CAST ONTO BACK WALL ---
+	// Back-wall contact shadows are now rendered in a single unified pass by RecessedShadowSprite
+	// (bg_contact_shadow.gdshader) to prevent shadow doubling while preserving foreground silhouettes.
 	if (d < -1.2) {
-		vec2 p_sh = p - vec2(0.09, 0.13);
-		float d_sh = exact_grid_sdf(p_sh) * 72.0;
-		float near_ao = 1.0 - smoothstep(0.0, 17.0, -d);
-		float drop_ao = smoothstep(-10.0, 4.0, d_sh) * (1.0 - smoothstep(0.0, 21.0, -d));
-		float sh_alpha = clamp(near_ao * 0.40 + drop_ao * 0.22, 0.0, 0.55);
-		if (sh_alpha < 0.01) {
-			discard;
-		}
-		COLOR = vec4(0.045, 0.032, 0.028, sh_alpha);
+		discard;
 	} else {
 		// Smoothly blended per-cell Richness (0..1) and Moisture (0..1)
 		vec2 props = sample_smooth_dirt_props(p);

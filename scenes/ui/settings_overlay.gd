@@ -31,6 +31,10 @@ func _ready() -> void:
 	font.font_names = PackedStringArray(["Segoe UI", "DejaVu Sans", "Arial"])
 	bold.font_names = font.font_names
 	bold.font_weight = 700
+	light_mask = 0
+	var mat := CanvasItemMaterial.new()
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = mat
 	visible = false
 
 func open(mgr: SettingsMgr) -> void:
@@ -75,7 +79,9 @@ func _box(r: Rect2, fill = INK, stroke = LINE, radius: int = 10, border: int = 1
 func _button(id: String, r: Rect2, title: String = "", chosen: bool = false, size: int = 15) -> void:
 	buttons[id] = r
 	var hot: bool = r.has_point(mouse)
-	_box(r, GOLD if chosen else (0x30445d if hot else 0x1c2b40), GOLD if (chosen or hot) else LINE, 7)
+	var fill = (0xffdc85 if hot else GOLD) if chosen else (0x30445d if hot else 0x1c2b40)
+	var stroke = (0xfff5d6 if hot else GOLD) if chosen else (GOLD if hot else LINE)
+	_box(r, fill, stroke, 7, 2 if (chosen and hot) else 1)
 	if title != "":
 		_label(r.get_center().x, r.get_center().y + size * 0.35, title, size, INK if chosen else WHITE, true, true)
 
