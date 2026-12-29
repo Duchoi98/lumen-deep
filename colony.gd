@@ -168,6 +168,7 @@ var generation_fallbacks: Array[String] = []
 var generated_pocket_count: int = 0
 var glowmoss_occupancy: Dictionary = {}
 var glowmoss_load_revision: int = 0
+var veilcaps: Array = []
 
 static func generate_random_world_seed() -> int:
 	_random_seed_nonce += 1
@@ -199,6 +200,218 @@ func _init(p_seed: int = DEFAULT_WORLD_SEED):
 	apply_schedule_preset("auto")
 	# 5. Generate continuous richness and moisture across dirt cells.
 	init_dirt_properties()
+	# 6. Place static Veilcap organisms deterministically using an isolated RNG.
+	_generate_veilcaps(world_seed)
+
+func veilcap_footprint(pos: Vector2i) -> Array[Vector2i]:
+	return [
+		pos,
+		pos + Vector2i(1, 0),
+		pos + Vector2i(0, -1),
+		pos + Vector2i(1, -1),
+	]
+
+func _veilcap_substrate_at(pos: Vector2i) -> String:
+	var g0: int = int(cells.get(Vector2i(pos.x, pos.y + 1), 0))
+	var g1: int = int(cells.get(Vector2i(pos.x + 1, pos.y + 1), 0))
+	if g0 == DIRT and g1 == DIRT:
+		return "dirt"
+	if g0 == ROCK and g1 == ROCK:
+		return "basalt"
+	return "mixed"
+
+func _veilcap_can_place(pos: Vector2i, occupied: Dictionary) -> bool:
+	if pos.x < 1 or pos.x + 1 >= W - 1 or pos.y < 2 or pos.y + 1 >= H - 1:
+		return false
+	var g0: int = int(cells.get(Vector2i(pos.x, pos.y + 1), 0))
+	var g1: int = int(cells.get(Vector2i(pos.x + 1, pos.y + 1), 0))
+	if not (g0 == DIRT or g0 == ROCK) or not (g1 == DIRT or g1 == ROCK):
+		return false
+	var start_tiles := nest_footprint(home_pos)
+	for p in veilcap_footprint(pos):
+		if cells.has(p):
+			return false
+		if float(water.get(p, 0.0)) > 0.01:
+			return false
+		if machines.has(p):
+			return false
+		if occupied.has(p):
+			return false
+		if start_tiles.has(p):
+			return false
+	return true
+
+func _choose_veilcap_facing(pos: Vector2i, rng: RandomNumberGenerator) -> int:
+	var left_wall: int = 0
+	var right_wall: int = 0
+	for dy in [0, -1]:
+		if cells.has(Vector2i(pos.x - 1, pos.y + dy)):
+			left_wall += 1
+		if cells.has(Vector2i(pos.x + 2, pos.y + dy)):
+			right_wall += 1
+	if left_wall > right_wall:
+		return 1
+	if right_wall > left_wall:
+		return -1
+	var left_open: int = 0
+	var right_open: int = 0
+	for step in range(1, 4):
+		for dy in [0, -1]:
+			var lp := Vector2i(pos.x - step, pos.y + dy)
+			if lp.x >= 0 and not cells.has(lp):
+				left_open += 1
+			var rp := Vector2i(pos.x + 1 + step, pos.y + dy)
+			if rp.x < W and not cells.has(rp):
+				right_open += 1
+	if right_open - left_open >= 2:
+		return 1 if rng.randf() < 0.80 else -1
+	if left_open - right_open >= 2:
+		return -1 if rng.randf() < 0.80 else 1
+	return 1 if rng.randf() < 0.50 else -1
+
+func _veilcap_shuffle_array(arr: Array, rng: RandomNumberGenerator) -> void:
+	for i in range(arr.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var tmp = arr[i]
+		arr[i] = arr[j]
+		arr[j] = tmp
+
+func _generate_veilcaps(p_seed: int) -> void:
+	veilcaps = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = (p_seed * 2654435761) ^ 0x5645494C
+
+	# Flood-fill connected air pockets to distribute Veilcaps naturally across caverns.
+	var pocket_id_by_cell: Dictionary = {}
+	var next_pocket_id: int = 0
+	for y in range(1, H - 1):
+		for x in range(1, W - 1):
+			var start := Vector2i(x, y)
+			if cells.has(start) or pocket_id_by_cell.has(start):
+				continue
+			var q: Array[Vector2i] = [start]
+			var qi: int = 0
+			pocket_id_by_cell[start] = next_pocket_id
+			while qi < q.size():
+				var cur: Vector2i = q[qi]
+				qi += 1
+				for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var nxt: Vector2i = cur + d
+					if nxt.x >= 1 and nxt.x < W - 1 and nxt.y >= 1 and nxt.y < H - 1:
+						if not cells.has(nxt) and not pocket_id_by_cell.has(nxt):
+							pocket_id_by_cell[nxt] = next_pocket_id
+							q.append(nxt)
+			next_pocket_id += 1
+
+	var candidates_by_pocket: Dictionary = {}
+	for y in range(2, H - 2):
+		for x in range(1, W - 2):
+			var pos := Vector2i(x, y)
+			if not _veilcap_can_place(pos, {}):
+				continue
+			var pid: int = int(pocket_id_by_cell.get(pos, -1))
+			if not candidates_by_pocket.has(pid):
+				candidates_by_pocket[pid] = []
+			candidates_by_pocket[pid].append(pos)
+
+	if candidates_by_pocket.is_empty():
+		return
+
+	var home_pid: int = int(pocket_id_by_cell.get(home_pos, -1))
+	var pocket_order: Array = []
+	var other_pockets: Array = []
+	for pid in candidates_by_pocket.keys():
+		if int(pid) == home_pid:
+			pocket_order.append(pid)
+		else:
+			other_pockets.append(pid)
+	other_pockets.sort()
+	_veilcap_shuffle_array(other_pockets, rng)
+	pocket_order.append_array(other_pockets)
+
+	for pid in pocket_order:
+		_veilcap_shuffle_array(candidates_by_pocket[pid], rng)
+
+	var target_total: int = clampi(pocket_order.size() + 3, 6, 11)
+	var occupied: Dictionary = {}
+	var placed_positions: Array[Vector2i] = []
+	var pair_count: int = 0
+	var per_pocket_count: Dictionary = {}
+
+	for pass_idx in range(2):
+		for pid in pocket_order:
+			if placed_positions.size() >= target_total:
+				break
+			var cap_for_pocket: int = 3 if int(pid) == home_pid else 2
+			if int(per_pocket_count.get(pid, 0)) >= cap_for_pocket:
+				continue
+			var cands: Array = candidates_by_pocket[pid]
+			var chosen_pos := Vector2i(-1, -1)
+			for cand in cands:
+				var p: Vector2i = cand
+				if not _veilcap_can_place(p, occupied):
+					continue
+				var too_close: bool = false
+				for existing in placed_positions:
+					if Vector2(p).distance_to(Vector2(existing)) < 4.5:
+						too_close = true
+						break
+				if not too_close:
+					chosen_pos = p
+					break
+			if chosen_pos.x < 0:
+				continue
+
+			for fp in veilcap_footprint(chosen_pos):
+				occupied[fp] = true
+			placed_positions.append(chosen_pos)
+			per_pocket_count[pid] = int(per_pocket_count.get(pid, 0)) + 1
+			veilcaps.append({
+				"id": veilcaps.size(),
+				"pos": chosen_pos,
+				"facing": _choose_veilcap_facing(chosen_pos, rng),
+				"substrate": _veilcap_substrate_at(chosen_pos),
+			})
+
+			# Occasional natural adjacent pair where a wide ledge has room (zero overlap).
+			if pair_count < 2 and placed_positions.size() < target_total and int(per_pocket_count.get(pid, 0)) < cap_for_pocket and rng.randf() < 0.28:
+				var offsets: Array[int] = [2, -2]
+				if rng.randf() < 0.5:
+					offsets = [-2, 2]
+				for dx in offsets:
+					var adj := chosen_pos + Vector2i(dx, 0)
+					if not _veilcap_can_place(adj, occupied):
+						continue
+					var clear_others: bool = true
+					for existing in placed_positions:
+						if existing == chosen_pos:
+							continue
+						if Vector2(adj).distance_to(Vector2(existing)) < 4.5:
+							clear_others = true and false
+							break
+					if clear_others:
+						for fp in veilcap_footprint(adj):
+							occupied[fp] = true
+						placed_positions.append(adj)
+						per_pocket_count[pid] = int(per_pocket_count.get(pid, 0)) + 1
+						pair_count += 1
+						veilcaps.append({
+							"id": veilcaps.size(),
+							"pos": adj,
+							"facing": _choose_veilcap_facing(adj, rng),
+							"substrate": _veilcap_substrate_at(adj),
+						})
+						break
+
+	veilcaps.sort_custom(func(a, b):
+		var pa: Vector2i = a["pos"]
+		var pb: Vector2i = b["pos"]
+		if pa.y != pb.y:
+			return pa.y < pb.y
+		return pa.x < pb.x
+	)
+	for i in veilcaps.size():
+		veilcaps[i]["id"] = i
 
 func _walkable_reachable(origin: Vector2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
@@ -2869,6 +3082,16 @@ func serialize_state() -> Dictionary:
 	data["background_geology"] = background_geology.duplicate()
 	if not glowmoss_occupancy.is_empty():
 		data["glowmoss_occupancy"] = glowmoss_occupancy.duplicate()
+	var serialized_veilcaps: Array = []
+	for vc in veilcaps:
+		if vc is Dictionary and vc.has("pos"):
+			serialized_veilcaps.append({
+				"id": int(vc.get("id", serialized_veilcaps.size())),
+				"pos": vc["pos"],
+				"facing": -1 if int(vc.get("facing", 1)) < 0 else 1,
+				"substrate": str(vc.get("substrate", _veilcap_substrate_at(vc["pos"]))),
+			})
+	data["veilcaps"] = serialized_veilcaps
 	return data
 
 func save_game(path = SAVE_PATH):
@@ -2930,6 +3153,19 @@ func deserialize_state(data) -> bool:
 	else:
 		glowmoss_occupancy = {}
 	glowmoss_load_revision += 1
+	if data.has("veilcaps") and data["veilcaps"] is Array:
+		veilcaps = []
+		for vc in data["veilcaps"]:
+			if vc is Dictionary and vc.has("pos") and vc["pos"] is Vector2i:
+				veilcaps.append({
+					"id": int(vc.get("id", veilcaps.size())),
+					"pos": vc["pos"],
+					"facing": -1 if int(vc.get("facing", 1)) < 0 else 1,
+					"substrate": str(vc.get("substrate", _veilcap_substrate_at(vc["pos"]))),
+				})
+	else:
+		# Deterministic one-time migration for legacy saves without Veilcap data.
+		_generate_veilcaps(world_seed)
 	sleep_plan = int(data.get("sleep_plan", 0))
 	if data.has("schedule") and data["schedule"] is Array and data["schedule"].size() == SCHEDULE_BLOCKS:
 		schedule = data["schedule"].duplicate()

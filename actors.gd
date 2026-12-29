@@ -2,6 +2,7 @@ extends "res://art.gd"
 
 const GlimmerScene = preload("res://scenes/world/Glimmer.tscn")
 const MachineScene = preload("res://scenes/world/Machine.tscn")
+const VeilcapScene = preload("res://scenes/world/Veilcap.tscn")
 
 var registry
 var t = 0.0
@@ -16,8 +17,10 @@ var flashes = {}
 const COATS = [0xc9ab87, 0xa3a8a1, 0x91a385]
 const SHADE = 0x0e1629
 
+var _veilcaps_root := Node2D.new()
 var _machines_root := Node2D.new()
 var _glimmers_root := Node2D.new()
+var _veilcap_pool: Array = []
 var _machine_pool: Array = []
 var _glimmer_pool: Array = []
 var _pools_ready: bool = false
@@ -30,6 +33,10 @@ func _ready() -> void:
 func _ensure_pools() -> void:
 	if _pools_ready:
 		return
+	_veilcaps_root.name = "Veilcaps"
+	_veilcaps_root.z_index = -3
+	add_child(_veilcaps_root)
+
 	_machines_root.name = "Machines"
 	_machines_root.z_index = -2
 	add_child(_machines_root)
@@ -59,6 +66,14 @@ func sync_entities(speed_scale: float = 1.0) -> void:
 	if sim == null:
 		return
 	_ensure_pools()
+
+	# 0. Pooled Veilcaps (static symbiotic organisms behind machines & Glimmers)
+	var v_idx := 0
+	for vc in sim.veilcaps:
+		var node := _acquire(_veilcap_pool, _veilcaps_root, VeilcapScene, v_idx)
+		node.sync(vc)
+		v_idx += 1
+	_hide_unused(_veilcap_pool, v_idx)
 
 	# 1. Pooled Machines (dynamo, aerator, farm — ladders/floors live on CavernView's TileMapLayer)
 	var m_idx := 0
