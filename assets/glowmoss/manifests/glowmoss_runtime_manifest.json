@@ -1,0 +1,2186 @@
+{
+  "basalt_bg_species": {
+    "WS01_front_bg_basalt": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "em": "WS01_front_bg_basalt_em.png",
+      "em_path": "res://assets/glowmoss/emission/WS01_front_bg_basalt_em.png",
+      "id": "WS01_front_bg_basalt",
+      "nat_path": "res://assets/glowmoss/luminous/WS01_front_bg_basalt_natural.png",
+      "natural": "WS01_front_bg_basalt_natural.png",
+      "substrate": "R"
+    },
+    "WS02_front_bg_basalt": {
+      "anchor_norm": [
+        0.5,
+        0.45
+      ],
+      "em": "WS02_front_bg_basalt_em.png",
+      "em_path": "res://assets/glowmoss/emission/WS02_front_bg_basalt_em.png",
+      "id": "WS02_front_bg_basalt",
+      "nat_path": "res://assets/glowmoss/luminous/WS02_front_bg_basalt_natural.png",
+      "natural": "WS02_front_bg_basalt_natural.png",
+      "substrate": "R"
+    },
+    "WS03_front_bg_basalt": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "em": "WS03_front_bg_basalt_em.png",
+      "em_path": "res://assets/glowmoss/emission/WS03_front_bg_basalt_em.png",
+      "id": "WS03_front_bg_basalt",
+      "nat_path": "res://assets/glowmoss/luminous/WS03_front_bg_basalt_natural.png",
+      "natural": "WS03_front_bg_basalt_natural.png",
+      "substrate": "R"
+    }
+  },
+  "bg_structures": [
+    {
+      "cov_pct": 21.92,
+      "em": "L1_BG1_branching_D_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG1_branching_D_em_MC.png",
+      "energy": 0.1067,
+      "id": "BG1_D",
+      "nat": "L1_BG1_branching_D_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG1_branching_D_nat.png",
+      "substrate": "D",
+      "type": "BG1_branching"
+    },
+    {
+      "cov_pct": 22.29,
+      "em": "L1_BG2_asymmetric_D_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG2_asymmetric_D_em_MC.png",
+      "energy": 0.1076,
+      "id": "BG2_D",
+      "nat": "L1_BG2_asymmetric_D_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG2_asymmetric_D_nat.png",
+      "substrate": "D",
+      "type": "BG2_asymmetric"
+    },
+    {
+      "cov_pct": 22.21,
+      "em": "L1_BG3_fragmented_D_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG3_fragmented_D_em_MC.png",
+      "energy": 0.107,
+      "id": "BG3_D",
+      "nat": "L1_BG3_fragmented_D_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG3_fragmented_D_nat.png",
+      "substrate": "D",
+      "type": "BG3_fragmented"
+    },
+    {
+      "cov_pct": 21.35,
+      "em": "L1_BG4_cascade_D_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG4_cascade_D_em_MC.png",
+      "energy": 0.1093,
+      "id": "BG4_D",
+      "nat": "L1_BG4_cascade_D_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG4_cascade_D_nat.png",
+      "substrate": "D",
+      "type": "BG4_cascade"
+    },
+    {
+      "cov_pct": 19.39,
+      "em": "L1_BG1_branching_R_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG1_branching_R_em_MC.png",
+      "energy": 0.0952,
+      "id": "BG1_R",
+      "nat": "L1_BG1_branching_R_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG1_branching_R_nat.png",
+      "substrate": "R",
+      "type": "BG1_branching"
+    },
+    {
+      "cov_pct": 18.73,
+      "em": "L1_BG2_asymmetric_R_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG2_asymmetric_R_em_MC.png",
+      "energy": 0.091,
+      "id": "BG2_R",
+      "nat": "L1_BG2_asymmetric_R_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG2_asymmetric_R_nat.png",
+      "substrate": "R",
+      "type": "BG2_asymmetric"
+    },
+    {
+      "cov_pct": 18.26,
+      "em": "L1_BG3_fragmented_R_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG3_fragmented_R_em_MC.png",
+      "energy": 0.0843,
+      "id": "BG3_R",
+      "nat": "L1_BG3_fragmented_R_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG3_fragmented_R_nat.png",
+      "substrate": "R",
+      "type": "BG3_fragmented"
+    },
+    {
+      "cov_pct": 22.1,
+      "em": "L1_BG4_cascade_R_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_BG4_cascade_R_em_MC.png",
+      "energy": 0.1132,
+      "id": "BG4_R",
+      "nat": "L1_BG4_cascade_R_nat.png",
+      "nat_path": "res://assets/glowmoss/background/L1_BG4_cascade_R_nat.png",
+      "substrate": "R",
+      "type": "BG4_cascade"
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 0.961,
+      "asset_id": "L1_BG1_branching_v2",
+      "em_coverage_pct": 29.3,
+      "em_path": "res://assets/glowmoss/emission/L1_BG1_branching_v2_em_MC.png",
+      "id": "BG1_v2",
+      "master_size": [
+        871,
+        906
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG1_branching_v2_nat.png",
+      "runtime_size": [
+        492,
+        512
+      ],
+      "visible_tissue_px": 56026
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 1.497,
+      "asset_id": "L1_BG1_branching_v3",
+      "em_coverage_pct": 50.25,
+      "em_path": "res://assets/glowmoss/emission/L1_BG1_branching_v3_em_MC.png",
+      "id": "BG1_v3",
+      "master_size": [
+        916,
+        612
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG1_branching_v3_nat.png",
+      "runtime_size": [
+        512,
+        342
+      ],
+      "visible_tissue_px": 21998
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 1.243,
+      "asset_id": "L1_BG2_asymmetric_v2",
+      "em_coverage_pct": 19.75,
+      "em_path": "res://assets/glowmoss/emission/L1_BG2_asymmetric_v2_em_MC.png",
+      "id": "BG2_v2",
+      "master_size": [
+        892,
+        717
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG2_asymmetric_v2_nat.png",
+      "runtime_size": [
+        512,
+        412
+      ],
+      "visible_tissue_px": 95127
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 1.047,
+      "asset_id": "L1_BG2_asymmetric_v3",
+      "em_coverage_pct": 23.9,
+      "em_path": "res://assets/glowmoss/emission/L1_BG2_asymmetric_v3_em_MC.png",
+      "id": "BG2_v3",
+      "master_size": [
+        864,
+        825
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG2_asymmetric_v3_nat.png",
+      "runtime_size": [
+        512,
+        489
+      ],
+      "visible_tissue_px": 153719
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 1.03,
+      "asset_id": "L1_BG3_fragmented_v2",
+      "em_coverage_pct": 13.33,
+      "em_path": "res://assets/glowmoss/emission/L1_BG3_fragmented_v2_em_MC.png",
+      "id": "BG3_v2",
+      "master_size": [
+        812,
+        788
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG3_fragmented_v2_nat.png",
+      "runtime_size": [
+        512,
+        497
+      ],
+      "visible_tissue_px": 57208
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 0.982,
+      "asset_id": "L1_BG3_fragmented_v3",
+      "em_coverage_pct": 25.6,
+      "em_path": "res://assets/glowmoss/emission/L1_BG3_fragmented_v3_em_MC.png",
+      "id": "BG3_v3",
+      "master_size": [
+        615,
+        626
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG3_fragmented_v3_nat.png",
+      "runtime_size": [
+        503,
+        512
+      ],
+      "visible_tissue_px": 74863
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 0.383,
+      "asset_id": "L1_BG4_cascade_v2",
+      "em_coverage_pct": 8.91,
+      "em_path": "res://assets/glowmoss/emission/L1_BG4_cascade_v2_em_MC.png",
+      "id": "BG4_v2",
+      "master_size": [
+        363,
+        946
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG4_cascade_v2_nat.png",
+      "runtime_size": [
+        196,
+        512
+      ],
+      "visible_tissue_px": 45989
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 1.041,
+      "asset_id": "L1_BG4_cascade_v3",
+      "em_coverage_pct": 10.17,
+      "em_path": "res://assets/glowmoss/emission/L1_BG4_cascade_v3_em_MC.png",
+      "id": "BG4_v3",
+      "master_size": [
+        917,
+        882
+      ],
+      "nat_path": "res://assets/glowmoss/background/L1_BG4_cascade_v3_nat.png",
+      "runtime_size": [
+        512,
+        492
+      ],
+      "visible_tissue_px": 120786
+    }
+  ],
+  "color_families": [
+    {
+      "dominant": true,
+      "id": "P1",
+      "name": "Emerald",
+      "rgb": [
+        0.22,
+        0.92,
+        0.62
+      ],
+      "weight": 0.34
+    },
+    {
+      "dominant": true,
+      "id": "P2",
+      "name": "Aqua",
+      "rgb": [
+        0.2,
+        0.88,
+        0.88
+      ],
+      "weight": 0.24
+    },
+    {
+      "dominant": true,
+      "id": "P3",
+      "name": "Deep Blue",
+      "rgb": [
+        0.26,
+        0.62,
+        0.98
+      ],
+      "weight": 0.2
+    },
+    {
+      "dominant": false,
+      "id": "P4",
+      "name": "Violet",
+      "rgb": [
+        0.64,
+        0.44,
+        0.98
+      ],
+      "weight": 0.08
+    },
+    {
+      "dominant": false,
+      "id": "P5",
+      "name": "Soft Pink",
+      "rgb": [
+        0.94,
+        0.56,
+        0.78
+      ],
+      "weight": 0.05
+    },
+    {
+      "dominant": false,
+      "id": "P6",
+      "name": "Warm Orange",
+      "rgb": [
+        0.96,
+        0.66,
+        0.28
+      ],
+      "weight": 0.05
+    },
+    {
+      "dominant": false,
+      "id": "P7",
+      "name": "Red",
+      "rgb": [
+        0.94,
+        0.34,
+        0.38
+      ],
+      "weight": 0.04
+    }
+  ],
+  "foundations": {
+    "L1_BG_D_MC1": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.98,
+        "E2": 11.99,
+        "E3": 14.82,
+        "E4": 17.57
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_BG_D_MC1_em_MC.png",
+      "id": "L1_BG_D_MC1",
+      "nat_path": "res://assets/glowmoss/foundations/L1_BG_D_MC1_natural.png",
+      "runtime_size": [
+        512.0,
+        512.0
+      ],
+      "state": "MC1",
+      "substrate": "D",
+      "surface": "bgwall",
+      "visible_tissue_px": 179445.0
+    },
+    "L1_BG_D_MC2": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 7.66,
+        "E2": 11.15,
+        "E3": 14.7,
+        "E4": 18.51
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_BG_D_MC2_em_MC.png",
+      "id": "L1_BG_D_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_BG_D_MC2_natural.png",
+      "runtime_size": [
+        511.0,
+        508.0
+      ],
+      "state": "MC2",
+      "substrate": "D",
+      "surface": "bgwall",
+      "visible_tissue_px": 152491.0
+    },
+    "L1_BG_D_MC3": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.05,
+        "E2": 11.82,
+        "E3": 15.74,
+        "E4": 19.71
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_BG_D_MC3_em_MC.png",
+      "id": "L1_BG_D_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_BG_D_MC3_natural.png",
+      "runtime_size": [
+        489.0,
+        512.0
+      ],
+      "state": "MC3",
+      "substrate": "D",
+      "surface": "bgwall",
+      "visible_tissue_px": 143103.0
+    },
+    "L1_BG_R_MC1": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.82,
+        "E2": 13.11,
+        "E3": 16.54,
+        "E4": 20.55
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_BG_R_MC1_em_MC.png",
+      "id": "L1_BG_R_MC1",
+      "nat_path": "res://assets/glowmoss/foundations/L1_BG_R_MC1_natural.png",
+      "runtime_size": [
+        512.0,
+        511.0
+      ],
+      "state": "MC1",
+      "substrate": "R",
+      "surface": "bgwall",
+      "visible_tissue_px": 159589.0
+    },
+    "L1_BG_R_MC2": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.04,
+        "E2": 12.24,
+        "E3": 15.79,
+        "E4": 20.01
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_BG_R_MC2_em_MC.png",
+      "id": "L1_BG_R_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_BG_R_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        507.0
+      ],
+      "state": "MC2",
+      "substrate": "R",
+      "surface": "bgwall",
+      "visible_tissue_px": 113714.0
+    },
+    "L1_BG_R_MC3": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 7.82,
+        "E2": 11.9,
+        "E3": 15.46,
+        "E4": 19.71
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_BG_R_MC3_em_MC.png",
+      "id": "L1_BG_R_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_BG_R_MC3_natural.png",
+      "runtime_size": [
+        512.0,
+        507.0
+      ],
+      "state": "MC3",
+      "substrate": "R",
+      "surface": "bgwall",
+      "visible_tissue_px": 116453.0
+    },
+    "L1_C_D_MC1": {
+      "anchor_norm": [
+        0.5,
+        0.06
+      ],
+      "coverage_pct": {
+        "E1": 7.24,
+        "E2": 11.18,
+        "E3": 15.51,
+        "E4": 20.01
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_C_D_MC1_em_MC.png",
+      "id": "L1_C_D_MC1",
+      "nat_path": "res://assets/glowmoss/foundations/L1_C_D_MC1_natural.png",
+      "runtime_size": [
+        457.0,
+        503.0
+      ],
+      "state": "MC1",
+      "substrate": "D",
+      "surface": "ceiling",
+      "visible_tissue_px": 144592.0
+    },
+    "L1_C_D_MC2": {
+      "anchor_norm": [
+        0.5,
+        0.06
+      ],
+      "coverage_pct": {
+        "E1": 8.3,
+        "E2": 12.5,
+        "E3": 16.64,
+        "E4": 20.9
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_C_D_MC2_em_MC.png",
+      "id": "L1_C_D_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_C_D_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        472.0
+      ],
+      "state": "MC2",
+      "substrate": "D",
+      "surface": "ceiling",
+      "visible_tissue_px": 128365.0
+    },
+    "L1_C_D_MC3": {
+      "anchor_norm": [
+        0.5,
+        0.06
+      ],
+      "coverage_pct": {
+        "E1": 9.09,
+        "E2": 13.46,
+        "E3": 17.68,
+        "E4": 21.98
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_C_D_MC3_em_MC.png",
+      "id": "L1_C_D_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_C_D_MC3_natural.png",
+      "runtime_size": [
+        512.0,
+        257.0
+      ],
+      "state": "MC3",
+      "substrate": "D",
+      "surface": "ceiling",
+      "visible_tissue_px": 68921.0
+    },
+    "L1_C_R_MC1": {
+      "anchor_norm": [
+        0.5,
+        0.06
+      ],
+      "coverage_pct": {
+        "E1": 10.17,
+        "E2": 15.63,
+        "E3": 20.32,
+        "E4": 25.92
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_C_R_MC1_em_MC.png",
+      "id": "L1_C_R_MC1",
+      "nat_path": "res://assets/glowmoss/foundations/L1_C_R_MC1_natural.png",
+      "runtime_size": [
+        457.0,
+        462.0
+      ],
+      "state": "MC1",
+      "substrate": "R",
+      "surface": "ceiling",
+      "visible_tissue_px": 128242.0
+    },
+    "L1_C_R_MC2": {
+      "anchor_norm": [
+        0.5,
+        0.06
+      ],
+      "coverage_pct": {
+        "E1": 6.44,
+        "E2": 10.6,
+        "E3": 14.55,
+        "E4": 19.48
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_C_R_MC2_em_MC.png",
+      "id": "L1_C_R_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_C_R_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        426.0
+      ],
+      "state": "MC2",
+      "substrate": "R",
+      "surface": "ceiling",
+      "visible_tissue_px": 107019.0
+    },
+    "L1_C_R_MC3": {
+      "anchor_norm": [
+        0.5,
+        0.06
+      ],
+      "coverage_pct": {
+        "E1": 8.59,
+        "E2": 13.25,
+        "E3": 16.96,
+        "E4": 21.65
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_C_R_MC3_em_MC.png",
+      "id": "L1_C_R_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_C_R_MC3_natural.png",
+      "runtime_size": [
+        512.0,
+        231.0
+      ],
+      "state": "MC3",
+      "substrate": "R",
+      "surface": "ceiling",
+      "visible_tissue_px": 60918.0
+    },
+    "L1_G_D_MC1": {
+      "anchor_norm": [
+        0.5,
+        0.94
+      ],
+      "coverage_pct": {
+        "E1": 9.21,
+        "E2": 13.35,
+        "E3": 17.27,
+        "E4": 21.36
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_G_D_MC1_em_MC.png",
+      "id": "L1_G_D_MC1",
+      "nat_path": "res://assets/glowmoss/foundations/L1_G_D_MC1_natural.png",
+      "runtime_size": [
+        512.0,
+        123.0
+      ],
+      "state": "MC1",
+      "substrate": "D",
+      "surface": "ground",
+      "visible_tissue_px": 25833.0
+    },
+    "L1_G_D_MC2": {
+      "anchor_norm": [
+        0.5,
+        0.94
+      ],
+      "coverage_pct": {
+        "E1": 5.13,
+        "E2": 8.43,
+        "E3": 11.76,
+        "E4": 16.51
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_G_D_MC2_em_MC.png",
+      "id": "L1_G_D_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_G_D_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        226.0
+      ],
+      "state": "MC2",
+      "substrate": "D",
+      "surface": "ground",
+      "visible_tissue_px": 58552.0
+    },
+    "L1_G_D_MC3": {
+      "anchor_norm": [
+        0.5,
+        0.94
+      ],
+      "coverage_pct": {
+        "E1": 8.98,
+        "E2": 13.59,
+        "E3": 17.92,
+        "E4": 23.58
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_G_D_MC3_em_MC.png",
+      "id": "L1_G_D_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_G_D_MC3_natural.png",
+      "runtime_size": [
+        512.0,
+        124.0
+      ],
+      "state": "MC3",
+      "substrate": "D",
+      "surface": "ground",
+      "visible_tissue_px": 33118.0
+    },
+    "L1_G_R_MC1": {
+      "anchor_norm": [
+        0.5,
+        0.94
+      ],
+      "coverage_pct": {
+        "E1": 8.08,
+        "E2": 11.41,
+        "E3": 14.97,
+        "E4": 18.53
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_G_R_MC1_em_MC.png",
+      "id": "L1_G_R_MC1",
+      "nat_path": "res://assets/glowmoss/foundations/L1_G_R_MC1_natural.png",
+      "runtime_size": [
+        474.0,
+        236.0
+      ],
+      "state": "MC1",
+      "substrate": "R",
+      "surface": "ground",
+      "visible_tissue_px": 62448.0
+    },
+    "L1_G_R_MC2": {
+      "anchor_norm": [
+        0.5,
+        0.94
+      ],
+      "coverage_pct": {
+        "E1": 9.22,
+        "E2": 13.76,
+        "E3": 18.45,
+        "E4": 23.24
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_G_R_MC2_em_MC.png",
+      "id": "L1_G_R_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_G_R_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        173.0
+      ],
+      "state": "MC2",
+      "substrate": "R",
+      "surface": "ground",
+      "visible_tissue_px": 62673.0
+    },
+    "L1_G_R_MC3": {
+      "anchor_norm": [
+        0.5,
+        0.94
+      ],
+      "coverage_pct": {
+        "E1": 8.8,
+        "E2": 12.89,
+        "E3": 17.06,
+        "E4": 21.24
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_G_R_MC3_em_MC.png",
+      "id": "L1_G_R_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_G_R_MC3_natural.png",
+      "runtime_size": [
+        512.0,
+        97.0
+      ],
+      "state": "MC3",
+      "substrate": "R",
+      "surface": "ground",
+      "visible_tissue_px": 28795.0
+    },
+    "L1_WL_D_MC2": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.88,
+        "E2": 13.21,
+        "E3": 17.23,
+        "E4": 21.7
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WL_D_MC2_em_MC.png",
+      "id": "L1_WL_D_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WL_D_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        453.0
+      ],
+      "state": "MC2",
+      "substrate": "D",
+      "surface": "sidewall_left",
+      "visible_tissue_px": 104352.0
+    },
+    "L1_WL_D_MC3": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.9,
+        "E2": 13.24,
+        "E3": 17.26,
+        "E4": 21.53
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WL_D_MC3_em_MC.png",
+      "id": "L1_WL_D_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WL_D_MC3_natural.png",
+      "runtime_size": [
+        291.0,
+        512.0
+      ],
+      "state": "MC3",
+      "substrate": "D",
+      "surface": "sidewall_left",
+      "visible_tissue_px": 67618.0
+    },
+    "L1_WL_R_MC2": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 9.46,
+        "E2": 13.93,
+        "E3": 18.39,
+        "E4": 23.11
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WL_R_MC2_em_MC.png",
+      "id": "L1_WL_R_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WL_R_MC2_natural.png",
+      "runtime_size": [
+        430.0,
+        512.0
+      ],
+      "state": "MC2",
+      "substrate": "R",
+      "surface": "sidewall_left",
+      "visible_tissue_px": 137807.0
+    },
+    "L1_WL_R_MC3": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.81,
+        "E2": 13.0,
+        "E3": 17.2,
+        "E4": 21.57
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WL_R_MC3_em_MC.png",
+      "id": "L1_WL_R_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WL_R_MC3_natural.png",
+      "runtime_size": [
+        286.0,
+        512.0
+      ],
+      "state": "MC3",
+      "substrate": "R",
+      "surface": "sidewall_left",
+      "visible_tissue_px": 61244.0
+    },
+    "L1_WR_D_MC2": {
+      "anchor_norm": [
+        0.92,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.88,
+        "E2": 13.21,
+        "E3": 17.23,
+        "E4": 21.7
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WR_D_MC2_em_MC.png",
+      "id": "L1_WR_D_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WR_D_MC2_natural.png",
+      "runtime_size": [
+        512.0,
+        453.0
+      ],
+      "state": "MC2",
+      "substrate": "D",
+      "surface": "sidewall_right",
+      "visible_tissue_px": 104352.0
+    },
+    "L1_WR_D_MC3": {
+      "anchor_norm": [
+        0.92,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.9,
+        "E2": 13.24,
+        "E3": 17.26,
+        "E4": 21.53
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WR_D_MC3_em_MC.png",
+      "id": "L1_WR_D_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WR_D_MC3_natural.png",
+      "runtime_size": [
+        291.0,
+        512.0
+      ],
+      "state": "MC3",
+      "substrate": "D",
+      "surface": "sidewall_right",
+      "visible_tissue_px": 67618.0
+    },
+    "L1_WR_R_MC2": {
+      "anchor_norm": [
+        0.92,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 9.48,
+        "E2": 13.94,
+        "E3": 18.38,
+        "E4": 23.11
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WR_R_MC2_em_MC.png",
+      "id": "L1_WR_R_MC2",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WR_R_MC2_natural.png",
+      "runtime_size": [
+        434.0,
+        512.0
+      ],
+      "state": "MC2",
+      "substrate": "R",
+      "surface": "sidewall_right",
+      "visible_tissue_px": 138115.0
+    },
+    "L1_WR_R_MC3": {
+      "anchor_norm": [
+        0.92,
+        0.5
+      ],
+      "coverage_pct": {
+        "E1": 8.77,
+        "E2": 12.99,
+        "E3": 17.2,
+        "E4": 21.66
+      },
+      "em_path": "res://assets/glowmoss/emission/L1_WR_R_MC3_em_MC.png",
+      "id": "L1_WR_R_MC3",
+      "nat_path": "res://assets/glowmoss/foundations/L1_WR_R_MC3_natural.png",
+      "runtime_size": [
+        288.0,
+        512.0
+      ],
+      "state": "MC3",
+      "substrate": "R",
+      "surface": "sidewall_right",
+      "visible_tissue_px": 61316.0
+    }
+  },
+  "foundations_mf": {
+    "MF1": {
+      "anchor_norm": [
+        0.5,
+        0.55
+      ],
+      "aspect_ratio": 1.848,
+      "asset_id": "L1_MF1_branching_vein",
+      "em_coverage_pct": 12.62,
+      "em_path": "res://assets/glowmoss/emission/L1_MF1_branching_vein_em_MC.png",
+      "id": "MF1",
+      "master_size": [
+        1177,
+        636
+      ],
+      "nat_path": "res://assets/glowmoss/foundations/L1_MF1_branching_vein_nat.png",
+      "runtime_size": [
+        512,
+        277
+      ],
+      "visible_tissue_px": 31708
+    },
+    "MF2": {
+      "anchor_norm": [
+        0.5,
+        0.88
+      ],
+      "aspect_ratio": 4.785,
+      "asset_id": "L1_MF2_cellular_cushion",
+      "em_coverage_pct": 12.08,
+      "em_path": "res://assets/glowmoss/emission/L1_MF2_cellular_cushion_em_MC.png",
+      "id": "MF2",
+      "master_size": [
+        1176,
+        245
+      ],
+      "nat_path": "res://assets/glowmoss/foundations/L1_MF2_cellular_cushion_nat.png",
+      "runtime_size": [
+        512,
+        107
+      ],
+      "visible_tissue_px": 31403
+    },
+    "MF3": {
+      "anchor_norm": [
+        0.5,
+        0.84
+      ],
+      "aspect_ratio": 5.333,
+      "asset_id": "L1_MF3_fibrous_mat",
+      "em_coverage_pct": 11.95,
+      "em_path": "res://assets/glowmoss/emission/L1_MF3_fibrous_mat_em_MC.png",
+      "id": "MF3",
+      "master_size": [
+        1286,
+        241
+      ],
+      "nat_path": "res://assets/glowmoss/foundations/L1_MF3_fibrous_mat_nat.png",
+      "runtime_size": [
+        512,
+        96
+      ],
+      "visible_tissue_px": 28809
+    },
+    "MF4": {
+      "anchor_norm": [
+        0.5,
+        0.58
+      ],
+      "aspect_ratio": 1.977,
+      "asset_id": "L1_MF4_fissure_colony",
+      "em_coverage_pct": 14.12,
+      "em_path": "res://assets/glowmoss/emission/L1_MF4_fissure_colony_em_MC.png",
+      "id": "MF4",
+      "master_size": [
+        1212,
+        613
+      ],
+      "nat_path": "res://assets/glowmoss/foundations/L1_MF4_fissure_colony_nat.png",
+      "runtime_size": [
+        512,
+        259
+      ],
+      "visible_tissue_px": 36982
+    },
+    "MF5": {
+      "anchor_norm": [
+        0.5,
+        0.82
+      ],
+      "aspect_ratio": 3.737,
+      "asset_id": "L1_MF5_spreading_film",
+      "em_coverage_pct": 17.58,
+      "em_path": "res://assets/glowmoss/emission/L1_MF5_spreading_film_em_MC.png",
+      "id": "MF5",
+      "master_size": [
+        1281,
+        343
+      ],
+      "nat_path": "res://assets/glowmoss/foundations/L1_MF5_spreading_film_nat.png",
+      "runtime_size": [
+        512,
+        137
+      ],
+      "visible_tissue_px": 33046
+    },
+    "MF6": {
+      "anchor_norm": [
+        0.5,
+        0.9
+      ],
+      "aspect_ratio": 2.893,
+      "asset_id": "L1_MF6_microbial_bloom",
+      "em_coverage_pct": 15.74,
+      "em_path": "res://assets/glowmoss/emission/L1_MF6_microbial_bloom_em_MC.png",
+      "id": "MF6",
+      "master_size": [
+        1241,
+        428
+      ],
+      "nat_path": "res://assets/glowmoss/foundations/L1_MF6_microbial_bloom_nat.png",
+      "runtime_size": [
+        512,
+        177
+      ],
+      "visible_tissue_px": 52344
+    }
+  },
+  "l2_supporting": {
+    "L2_C_DF": {
+      "anchor": [
+        0.5,
+        0.05
+      ],
+      "id": "L2_C_DF",
+      "name": "Drooping Ceiling Frond-Tuft",
+      "nat_path": "res://assets/glowmoss/supporting/L2_CEIL_drooping_frond_natural.png",
+      "surface": "ceiling",
+      "world_px": [
+        6.5,
+        9.2
+      ]
+    },
+    "L2_G_A1": {
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "id": "L2_G_A1",
+      "name": "Veinweb Runner",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_A1_veinweb_runner_natural.png",
+      "surface": "ground",
+      "world_px": [
+        8.5,
+        5.5
+      ]
+    },
+    "L2_G_A2": {
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "id": "L2_G_A2",
+      "name": "Pellicle Mantle",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_A2_pellicle_mantle_natural.png",
+      "surface": "ground",
+      "world_px": [
+        8.0,
+        5.8
+      ]
+    },
+    "L2_G_B1": {
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "id": "L2_G_B1",
+      "name": "Sickle Plume",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_B1_sickle_plume_natural.png",
+      "surface": "ground",
+      "world_px": [
+        7.0,
+        8.2
+      ]
+    },
+    "L2_G_B2": {
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "id": "L2_G_B2",
+      "name": "Folded Kelpette",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_B2_folded_kelpette_natural.png",
+      "surface": "ground",
+      "world_px": [
+        7.5,
+        7.8
+      ]
+    },
+    "L2_G_C1": {
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "id": "L2_G_C1",
+      "name": "Scallop Shelf",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_C1_scallop_shelf_natural.png",
+      "surface": "ground",
+      "world_px": [
+        9.0,
+        6.2
+      ]
+    },
+    "L2_G_C2": {
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "id": "L2_G_C2",
+      "name": "Cowl Drape",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_C2_cowl_drape_natural.png",
+      "surface": "ground",
+      "world_px": [
+        7.5,
+        8.0
+      ]
+    },
+    "L2_G_E2": {
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "id": "L2_G_E2",
+      "name": "Velvet Biofilm",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_E2_velvet_biofilm_natural.png",
+      "surface": "ground",
+      "world_px": [
+        8.5,
+        5.2
+      ]
+    },
+    "L2_G_F1": {
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "id": "L2_G_F1",
+      "name": "Helix Ribbon",
+      "nat_path": "res://assets/glowmoss/supporting/GM3_F1_helix_ribbon_natural.png",
+      "surface": "ground",
+      "world_px": [
+        6.8,
+        8.8
+      ]
+    },
+    "L2_W_CT": {
+      "anchor": [
+        0.08,
+        0.5
+      ],
+      "id": "L2_W_CT",
+      "name": "Crevice Bracket Tuft",
+      "nat_path": "res://assets/glowmoss/supporting/L2_WALL_crevice_tuft_natural.png",
+      "surface": "wall",
+      "world_px": [
+        7.2,
+        7.2
+      ]
+    }
+  },
+  "l3_luminous": {
+    "CE01_hanging_veil_basalt": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "CE01_hanging_veil_basalt",
+      "creation_method": "image_generation_dedicated_basalt_adaptation",
+      "em_path": "res://assets/glowmoss/emission/CE01_hanging_veil_basalt_em.png",
+      "emission_coverage_ratio": 0.0714,
+      "emission_mask_file": "emission_masks/CE01_hanging_veil_basalt_em.png",
+      "emission_pattern": "concentrated_inner_veins",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/CE01_hanging_veil_basalt_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/CE01_hanging_veil_basalt_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/CE01_hanging_veil_basalt_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        510.0,
+        1076.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/CE01_hanging_veil_basalt.png",
+      "reference_assets_used": [
+        "CE01_hanging_veil_soil_orig.png"
+      ],
+      "species_name": "Hanging Veil (CE-01 — Basalt)",
+      "substrate": "basalt",
+      "target_world_scale_px": [
+        11.5,
+        18.0
+      ]
+    },
+    "CE01_hanging_veil_soil": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "CE01_hanging_veil_soil",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/CE01_hanging_veil_soil_em.png",
+      "emission_coverage_ratio": 0.0917,
+      "emission_mask_file": "emission_masks/CE01_hanging_veil_soil_em.png",
+      "emission_pattern": "inner_fold_veins",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/CE01_hanging_veil_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/CE01_hanging_veil_soil_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/CE01_hanging_veil_soil_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        799.0,
+        1081.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/CE01_hanging_veil_soil.png",
+      "reference_assets_used": [
+        "GM3_D2_underside_gillcup.png",
+        "GM3_C1_scallop_shelf.png",
+        "veilcap_c4b.png"
+      ],
+      "species_name": "Hanging Veil (CE-01)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.0,
+        19.5
+      ]
+    },
+    "CE02_pendant_bloom_soil": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "CE02_pendant_bloom_soil",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/CE02_pendant_bloom_soil_em.png",
+      "emission_coverage_ratio": 0.1957,
+      "emission_mask_file": "emission_masks/CE02_pendant_bloom_soil_em.png",
+      "emission_pattern": "enclosed_bell_organ",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/CE02_pendant_bloom_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/CE02_pendant_bloom_soil_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/CE02_pendant_bloom_soil_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        801.0,
+        1075.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/CE02_pendant_bloom_soil.png",
+      "reference_assets_used": [
+        "GM3_D1_lumen_stalk.png",
+        "GM3_D2_underside_gillcup.png",
+        "veilcap_c4b.png"
+      ],
+      "species_name": "Pendant Bloom (CE-02)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.5,
+        22.0
+      ]
+    },
+    "CE03_suspended_tendril_soil": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "CE03_suspended_tendril_soil",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/CE03_suspended_tendril_soil_em.png",
+      "emission_coverage_ratio": 0.1179,
+      "emission_mask_file": "emission_masks/CE03_suspended_tendril_soil_em.png",
+      "emission_pattern": "intermittent_cellular_nodes",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/CE03_suspended_tendril_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/CE03_suspended_tendril_soil_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/CE03_suspended_tendril_soil_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        556.0,
+        1107.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/CE03_suspended_tendril_soil.png",
+      "reference_assets_used": [
+        "GM3_F2_cilia_fan.png",
+        "GM3_D1_lumen_stalk.png",
+        "veilcap_c4b.png"
+      ],
+      "species_name": "Suspended Tendril (CE-03)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        13.0,
+        26.0
+      ]
+    },
+    "G1_lumen_stalk_soil": {
+      "anchor_norm": [
+        0.5,
+        0.96
+      ],
+      "asset_id": "G1_lumen_stalk_soil",
+      "creation_method": "reused_approved_original_v3_master",
+      "em_path": "res://assets/glowmoss/emission/G1_lumen_stalk_soil_em.png",
+      "emission_coverage_ratio": 0.2587,
+      "emission_mask_file": "emission_masks/G1_lumen_stalk_soil_em.png",
+      "emission_pattern": "internal_vascular_stems",
+      "godot_emission_strength": 1.08,
+      "habitat": "ground",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/G1_lumen_stalk_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/G1_lumen_stalk_soil_natural.png",
+      "original_resolution_px": [
+        535.0,
+        891.0
+      ],
+      "original_source_file": "approved_reference_art/GM3_D1_lumen_stalk.png",
+      "perspective": "profile_upright",
+      "processed_resolution_px": [
+        523.0,
+        879.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/G1_lumen_stalk_soil.png",
+      "reference_assets_used": [
+        "GM3_D1_lumen_stalk.png"
+      ],
+      "species_name": "Lumen Stalk (G1)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        11.5,
+        16.0
+      ]
+    },
+    "G2_underside_gillcup_basalt": {
+      "anchor_norm": [
+        0.5,
+        0.95
+      ],
+      "asset_id": "G2_underside_gillcup_basalt",
+      "creation_method": "image_generation_dedicated_basalt_adaptation",
+      "em_path": "res://assets/glowmoss/emission/G2_underside_gillcup_basalt_em.png",
+      "emission_coverage_ratio": 0.1169,
+      "emission_mask_file": "emission_masks/G2_underside_gillcup_basalt_em.png",
+      "emission_pattern": "concentrated_recessed_gills",
+      "godot_emission_strength": 1.08,
+      "habitat": "ground",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/G2_underside_gillcup_basalt_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/G2_underside_gillcup_basalt_natural.png",
+      "original_resolution_px": [
+        1152.0,
+        864.0
+      ],
+      "original_source_file": "original_generated_art/G2_underside_gillcup_basalt_orig.png",
+      "perspective": "profile_upright",
+      "processed_resolution_px": [
+        948.0,
+        715.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/G2_underside_gillcup_basalt.png",
+      "reference_assets_used": [
+        "GM3_D2_underside_gillcup.png"
+      ],
+      "species_name": "Underside Gillcup (G2 — Basalt)",
+      "substrate": "basalt",
+      "target_world_scale_px": [
+        13.5,
+        10.0
+      ]
+    },
+    "G2_underside_gillcup_soil": {
+      "anchor_norm": [
+        0.5,
+        0.95
+      ],
+      "asset_id": "G2_underside_gillcup_soil",
+      "creation_method": "reused_approved_original_v3_master",
+      "em_path": "res://assets/glowmoss/emission/G2_underside_gillcup_soil_em.png",
+      "emission_coverage_ratio": 0.2087,
+      "emission_mask_file": "emission_masks/G2_underside_gillcup_soil_em.png",
+      "emission_pattern": "recessed_underside_gills",
+      "godot_emission_strength": 1.08,
+      "habitat": "ground",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/G2_underside_gillcup_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/G2_underside_gillcup_soil_natural.png",
+      "original_resolution_px": [
+        1036.0,
+        609.0
+      ],
+      "original_source_file": "approved_reference_art/GM3_D2_underside_gillcup.png",
+      "perspective": "profile_upright",
+      "processed_resolution_px": [
+        1024.0,
+        597.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/G2_underside_gillcup_soil.png",
+      "reference_assets_used": [
+        "GM3_D2_underside_gillcup.png"
+      ],
+      "species_name": "Underside Gillcup (G2)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        15.5,
+        11.0
+      ]
+    },
+    "G3_cilia_fan_soil": {
+      "anchor_norm": [
+        0.5,
+        0.96
+      ],
+      "asset_id": "G3_cilia_fan_soil",
+      "creation_method": "reused_approved_original_v3_master",
+      "em_path": "res://assets/glowmoss/emission/G3_cilia_fan_soil_em.png",
+      "emission_coverage_ratio": 0.0622,
+      "emission_mask_file": "emission_masks/G3_cilia_fan_soil_em.png",
+      "emission_pattern": "rib_photophores",
+      "godot_emission_strength": 1.08,
+      "habitat": "ground",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/G3_cilia_fan_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/G3_cilia_fan_soil_natural.png",
+      "original_resolution_px": [
+        796.0,
+        969.0
+      ],
+      "original_source_file": "approved_reference_art/GM3_F2_cilia_fan.png",
+      "perspective": "profile_upright",
+      "processed_resolution_px": [
+        784.0,
+        957.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/G3_cilia_fan_soil.png",
+      "reference_assets_used": [
+        "GM3_F2_cilia_fan.png"
+      ],
+      "species_name": "Cilia Fan (G3)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        13.5,
+        15.0
+      ]
+    },
+    "MAT_CE02_M1_establishment": {
+      "anchor_norm": [
+        0.5,
+        0.08
+      ],
+      "asset_id": "MAT_CE02_M1_establishment",
+      "creation_method": "image_generation_dedicated_maturity_stage",
+      "em_path": "res://assets/glowmoss/emission/MAT_CE02_M1_establishment_em.png",
+      "emission_coverage_ratio": 0.0004,
+      "emission_mask_file": "emission_masks/MAT_CE02_M1_establishment_em.png",
+      "emission_pattern": "nascent_tip_trace",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M1_initial_establishment",
+      "nat_path": "res://assets/glowmoss/luminous/MAT_CE02_M1_establishment_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/MAT_CE02_M1_establishment_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/MAT_CE02_M1_establishment_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        640.0,
+        307.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/MAT_CE02_M1_establishment.png",
+      "reference_assets_used": [
+        "CE02_pendant_bloom_soil_orig.png"
+      ],
+      "species_name": "Pendant Bloom (CE-02 — M1 Initial Establishment)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        7.5,
+        6.0
+      ]
+    },
+    "MAT_CE02_M2_early_growth": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "MAT_CE02_M2_early_growth",
+      "creation_method": "image_generation_dedicated_maturity_stage",
+      "em_path": "res://assets/glowmoss/emission/MAT_CE02_M2_early_growth_em.png",
+      "emission_coverage_ratio": 0.0031,
+      "emission_mask_file": "emission_masks/MAT_CE02_M2_early_growth_em.png",
+      "emission_pattern": "faint_stalk_vein",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M2_early_growth",
+      "nat_path": "res://assets/glowmoss/luminous/MAT_CE02_M2_early_growth_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/MAT_CE02_M2_early_growth_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/MAT_CE02_M2_early_growth_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        619.0,
+        990.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/MAT_CE02_M2_early_growth.png",
+      "reference_assets_used": [
+        "CE02_pendant_bloom_soil_orig.png"
+      ],
+      "species_name": "Pendant Bloom (CE-02 — M2 Early Growth)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        9.5,
+        13.0
+      ]
+    },
+    "MAT_CE02_M3_developing": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "MAT_CE02_M3_developing",
+      "creation_method": "image_generation_dedicated_maturity_stage",
+      "em_path": "res://assets/glowmoss/emission/MAT_CE02_M3_developing_em.png",
+      "emission_coverage_ratio": 0.1513,
+      "emission_mask_file": "emission_masks/MAT_CE02_M3_developing_em.png",
+      "emission_pattern": "emerging_inner_organ",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M3_developing_luminous_organs",
+      "nat_path": "res://assets/glowmoss/luminous/MAT_CE02_M3_developing_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/MAT_CE02_M3_developing_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/MAT_CE02_M3_developing_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        802.0,
+        1066.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/MAT_CE02_M3_developing.png",
+      "reference_assets_used": [
+        "CE02_pendant_bloom_soil_orig.png"
+      ],
+      "species_name": "Pendant Bloom (CE-02 — M3 Developing Luminous Organs)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        12.0,
+        17.5
+      ]
+    },
+    "MAT_CE02_M4_adult": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "MAT_CE02_M4_adult",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/MAT_CE02_M4_adult_em.png",
+      "emission_coverage_ratio": 0.1957,
+      "emission_mask_file": "emission_masks/MAT_CE02_M4_adult_em.png",
+      "emission_pattern": "enclosed_bell_organ",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M4_established_adult",
+      "nat_path": "res://assets/glowmoss/luminous/MAT_CE02_M4_adult_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/MAT_CE02_M4_adult_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/MAT_CE02_M4_adult_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        801.0,
+        1075.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/MAT_CE02_M4_adult.png",
+      "reference_assets_used": [
+        "GM3_D1_lumen_stalk.png",
+        "GM3_D2_underside_gillcup.png",
+        "veilcap_c4b.png"
+      ],
+      "species_name": "Pendant Bloom (CE-02 — M4 Established Adult)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.5,
+        22.0
+      ]
+    },
+    "MAT_CE02_M5_mature": {
+      "anchor_norm": [
+        0.5,
+        0.04
+      ],
+      "asset_id": "MAT_CE02_M5_mature",
+      "creation_method": "image_generation_dedicated_maturity_stage",
+      "em_path": "res://assets/glowmoss/emission/MAT_CE02_M5_mature_em.png",
+      "emission_coverage_ratio": 0.1954,
+      "emission_mask_file": "emission_masks/MAT_CE02_M5_mature_em.png",
+      "emission_pattern": "mature_multi_organ_canopy",
+      "godot_emission_strength": 1.08,
+      "habitat": "ceiling",
+      "maturity_stage": "M5_mature_specimen",
+      "nat_path": "res://assets/glowmoss/luminous/MAT_CE02_M5_mature_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/MAT_CE02_M5_mature_natural.png",
+      "original_resolution_px": [
+        864.0,
+        1152.0
+      ],
+      "original_source_file": "original_generated_art/MAT_CE02_M5_mature_orig.png",
+      "perspective": "hanging_profile",
+      "processed_resolution_px": [
+        802.0,
+        1110.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/MAT_CE02_M5_mature.png",
+      "reference_assets_used": [
+        "CE02_pendant_bloom_soil_orig.png"
+      ],
+      "species_name": "Pendant Bloom (CE-02 — M5 Mature Specimen)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        17.5,
+        29.0
+      ]
+    },
+    "WS01_front_bg_soil": {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "asset_id": "WS01_front_bg_soil",
+      "creation_method": "image_generation_dedicated_front_perspective",
+      "em_path": "res://assets/glowmoss/emission/WS01_front_bg_soil_em.png",
+      "emission_coverage_ratio": 0.1128,
+      "emission_mask_file": "emission_masks/WS01_front_bg_soil_em.png",
+      "emission_pattern": "underside_lantern_gills",
+      "godot_emission_strength": 1.08,
+      "habitat": "background_wall",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS01_front_bg_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS01_front_bg_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS01_front_bg_soil_orig.png",
+      "perspective": "front_facing_background_wall",
+      "processed_resolution_px": [
+        940.0,
+        969.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS01_front_bg_soil.png",
+      "reference_assets_used": [
+        "WS01_left_wall_soil_orig.png"
+      ],
+      "species_name": "Shelf-Bracket Lantern Polyp (WS-01)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.5,
+        14.5
+      ]
+    },
+    "WS01_left_wall_basalt": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "asset_id": "WS01_left_wall_basalt",
+      "creation_method": "image_generation_dedicated_basalt_adaptation",
+      "em_path": "res://assets/glowmoss/emission/WS01_left_wall_basalt_em.png",
+      "emission_coverage_ratio": 0.0374,
+      "emission_mask_file": "emission_masks/WS01_left_wall_basalt_em.png",
+      "emission_pattern": "concentrated_lantern_gills",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_left",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS01_left_wall_basalt_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS01_left_wall_basalt_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS01_left_wall_basalt_orig.png",
+      "perspective": "left_wall_profile",
+      "processed_resolution_px": [
+        811.0,
+        976.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS01_left_wall_basalt.png",
+      "reference_assets_used": [
+        "WS01_left_wall_soil_orig.png"
+      ],
+      "species_name": "Shelf-Bracket Lantern Polyp (WS-01 — Basalt)",
+      "substrate": "basalt",
+      "target_world_scale_px": [
+        12.0,
+        13.5
+      ]
+    },
+    "WS01_left_wall_soil": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "asset_id": "WS01_left_wall_soil",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/WS01_left_wall_soil_em.png",
+      "emission_coverage_ratio": 0.1275,
+      "emission_mask_file": "emission_masks/WS01_left_wall_soil_em.png",
+      "emission_pattern": "underside_lantern_gills",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_left",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS01_left_wall_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS01_left_wall_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS01_left_wall_soil_orig.png",
+      "perspective": "left_wall_profile",
+      "processed_resolution_px": [
+        922.0,
+        975.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS01_left_wall_soil.png",
+      "reference_assets_used": [
+        "GM3_C1_scallop_shelf.png",
+        "GM3_D2_underside_gillcup.png"
+      ],
+      "species_name": "Shelf-Bracket Lantern Polyp (WS-01)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.5,
+        14.5
+      ]
+    },
+    "WS01_right_wall_soil": {
+      "anchor_norm": [
+        0.92,
+        0.5
+      ],
+      "asset_id": "WS01_right_wall_soil",
+      "creation_method": "image_generation_dedicated_right_perspective",
+      "em_path": "res://assets/glowmoss/emission/WS01_right_wall_soil_em.png",
+      "emission_coverage_ratio": 0.1316,
+      "emission_mask_file": "emission_masks/WS01_right_wall_soil_em.png",
+      "emission_pattern": "underside_lantern_gills",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_right",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS01_right_wall_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS01_right_wall_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS01_right_wall_soil_orig.png",
+      "perspective": "right_wall_profile",
+      "processed_resolution_px": [
+        922.0,
+        975.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS01_right_wall_soil.png",
+      "reference_assets_used": [
+        "WS01_left_wall_soil_orig.png"
+      ],
+      "species_name": "Shelf-Bracket Lantern Polyp (WS-01)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.5,
+        14.5
+      ]
+    },
+    "WS02_front_bg_soil": {
+      "anchor_norm": [
+        0.5,
+        0.42
+      ],
+      "asset_id": "WS02_front_bg_soil",
+      "creation_method": "image_generation_dedicated_front_perspective",
+      "em_path": "res://assets/glowmoss/emission/WS02_front_bg_soil_em.png",
+      "emission_coverage_ratio": 0.1487,
+      "emission_mask_file": "emission_masks/WS02_front_bg_soil_em.png",
+      "emission_pattern": "staggered_bell_organs",
+      "godot_emission_strength": 1.08,
+      "habitat": "background_wall",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS02_front_bg_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS02_front_bg_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS02_front_bg_soil_orig.png",
+      "perspective": "front_facing_background_wall",
+      "processed_resolution_px": [
+        739.0,
+        940.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS02_front_bg_soil.png",
+      "reference_assets_used": [
+        "WS02_left_wall_soil_orig.png"
+      ],
+      "species_name": "Arching Tendril Bell-Cluster (WS-02)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        14.0,
+        15.5
+      ]
+    },
+    "WS02_left_wall_soil": {
+      "anchor_norm": [
+        0.08,
+        0.45
+      ],
+      "asset_id": "WS02_left_wall_soil",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/WS02_left_wall_soil_em.png",
+      "emission_coverage_ratio": 0.1842,
+      "emission_mask_file": "emission_masks/WS02_left_wall_soil_em.png",
+      "emission_pattern": "staggered_bell_organs",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_left",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS02_left_wall_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS02_left_wall_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS02_left_wall_soil_orig.png",
+      "perspective": "left_wall_profile",
+      "processed_resolution_px": [
+        885.0,
+        973.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS02_left_wall_soil.png",
+      "reference_assets_used": [
+        "GM3_D1_lumen_stalk.png",
+        "veilcap_c4b.png"
+      ],
+      "species_name": "Arching Tendril Bell-Cluster (WS-02)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        15.0,
+        15.5
+      ]
+    },
+    "WS02_right_wall_soil": {
+      "anchor_norm": [
+        0.92,
+        0.45
+      ],
+      "asset_id": "WS02_right_wall_soil",
+      "creation_method": "image_generation_dedicated_right_perspective",
+      "em_path": "res://assets/glowmoss/emission/WS02_right_wall_soil_em.png",
+      "emission_coverage_ratio": 0.1867,
+      "emission_mask_file": "emission_masks/WS02_right_wall_soil_em.png",
+      "emission_pattern": "staggered_bell_organs",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_right",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS02_right_wall_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS02_right_wall_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS02_right_wall_soil_orig.png",
+      "perspective": "right_wall_profile",
+      "processed_resolution_px": [
+        887.0,
+        974.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS02_right_wall_soil.png",
+      "reference_assets_used": [
+        "WS02_left_wall_soil_orig.png"
+      ],
+      "species_name": "Arching Tendril Bell-Cluster (WS-02)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        15.0,
+        15.5
+      ]
+    },
+    "WS03_front_bg_soil": {
+      "anchor_norm": [
+        0.5,
+        0.45
+      ],
+      "asset_id": "WS03_front_bg_soil",
+      "creation_method": "image_generation_dedicated_front_perspective",
+      "em_path": "res://assets/glowmoss/emission/WS03_front_bg_soil_em.png",
+      "emission_coverage_ratio": 0.05,
+      "emission_mask_file": "emission_masks/WS03_front_bg_soil_em.png",
+      "emission_pattern": "rib_spore_nodes",
+      "godot_emission_strength": 1.08,
+      "habitat": "background_wall",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS03_front_bg_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS03_front_bg_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS03_front_bg_soil_orig.png",
+      "perspective": "front_facing_background_wall",
+      "processed_resolution_px": [
+        956.0,
+        986.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS03_front_bg_soil.png",
+      "reference_assets_used": [
+        "WS03_left_wall_soil_orig.png"
+      ],
+      "species_name": "Fan-Frond Spore Siphon (WS-03)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        15.0,
+        14.5
+      ]
+    },
+    "WS03_left_wall_soil": {
+      "anchor_norm": [
+        0.08,
+        0.5
+      ],
+      "asset_id": "WS03_left_wall_soil",
+      "creation_method": "image_generation_from_approved_references",
+      "em_path": "res://assets/glowmoss/emission/WS03_left_wall_soil_em.png",
+      "emission_coverage_ratio": 0.0492,
+      "emission_mask_file": "emission_masks/WS03_left_wall_soil_em.png",
+      "emission_pattern": "rib_spore_nodes",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_left",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS03_left_wall_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS03_left_wall_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS03_left_wall_soil_orig.png",
+      "perspective": "left_wall_profile",
+      "processed_resolution_px": [
+        965.0,
+        951.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS03_left_wall_soil.png",
+      "reference_assets_used": [
+        "GM3_F2_cilia_fan.png",
+        "GM3_C1_scallop_shelf.png"
+      ],
+      "species_name": "Fan-Frond Spore Siphon (WS-03)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        15.0,
+        15.0
+      ]
+    },
+    "WS03_right_wall_soil": {
+      "anchor_norm": [
+        0.92,
+        0.5
+      ],
+      "asset_id": "WS03_right_wall_soil",
+      "creation_method": "image_generation_dedicated_right_perspective",
+      "em_path": "res://assets/glowmoss/emission/WS03_right_wall_soil_em.png",
+      "emission_coverage_ratio": 0.054,
+      "emission_mask_file": "emission_masks/WS03_right_wall_soil_em.png",
+      "emission_pattern": "rib_spore_nodes",
+      "godot_emission_strength": 1.08,
+      "habitat": "wall_right",
+      "maturity_stage": "M4_adult",
+      "nat_path": "res://assets/glowmoss/luminous/WS03_right_wall_soil_natural.png",
+      "natural_pigmentation_file": "natural_pigmentation/WS03_right_wall_soil_natural.png",
+      "original_resolution_px": [
+        1024.0,
+        1024.0
+      ],
+      "original_source_file": "original_generated_art/WS03_right_wall_soil_orig.png",
+      "perspective": "right_wall_profile",
+      "processed_resolution_px": [
+        966.0,
+        952.0
+      ],
+      "processed_transparent_file": "processed_transparent_art/WS03_right_wall_soil.png",
+      "reference_assets_used": [
+        "WS03_left_wall_soil_orig.png"
+      ],
+      "species_name": "Fan-Frond Spore Siphon (WS-03)",
+      "substrate": "soil",
+      "target_world_scale_px": [
+        15.0,
+        15.0
+      ]
+    }
+  },
+  "locked_config": {
+    "biological_proportions": "P2",
+    "emission_mip_bias": -0.85,
+    "exposure_baseline": "X2",
+    "l3_emission_intensity": 1.08,
+    "microbial_distribution": "M-C",
+    "microbial_emission_coverage": "E3",
+    "microbial_emission_intensity": 0.85,
+    "rendering": "F3",
+    "supporting_density": "D3",
+    "world_tile_px": 24.0
+  },
+  "veilcap_microbes": [
+    {
+      "cov_pct": 22.96,
+      "em": "L1_veilcap_root_microbes_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_veilcap_root_microbes_em_MC.png",
+      "energy": 0.1101,
+      "id": "veilcap_root",
+      "nat": "L1_veilcap_root_microbes_nat.png",
+      "nat_path": "res://assets/glowmoss/veilcap_microbes/L1_veilcap_root_microbes_nat.png"
+    },
+    {
+      "cov_pct": 21.19,
+      "em": "L1_veilcap_crevice_microbes_em_MC.png",
+      "em_path": "res://assets/glowmoss/emission/L1_veilcap_crevice_microbes_em_MC.png",
+      "energy": 0.0871,
+      "id": "veilcap_crevice",
+      "nat": "L1_veilcap_crevice_microbes_nat.png",
+      "nat_path": "res://assets/glowmoss/veilcap_microbes/L1_veilcap_crevice_microbes_nat.png"
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.78
+      ],
+      "aspect_ratio": 4.376,
+      "asset_id": "L1_veilcap_root_v2",
+      "em_coverage_pct": 21.89,
+      "em_path": "res://assets/glowmoss/emission/L1_veilcap_root_v2_em_MC.png",
+      "id": "veilcap_root_v2",
+      "master_size": [
+        1232,
+        281
+      ],
+      "nat_path": "res://assets/glowmoss/veilcap_microbes/L1_veilcap_root_v2_nat.png",
+      "runtime_size": [
+        512,
+        117
+      ],
+      "visible_tissue_px": 32805
+    },
+    {
+      "anchor_norm": [
+        0.5,
+        0.5
+      ],
+      "aspect_ratio": 0.414,
+      "asset_id": "L1_veilcap_crevice_v2",
+      "em_coverage_pct": 47.45,
+      "em_path": "res://assets/glowmoss/emission/L1_veilcap_crevice_v2_em_MC.png",
+      "id": "veilcap_crevice_v2",
+      "master_size": [
+        274,
+        662
+      ],
+      "nat_path": "res://assets/glowmoss/veilcap_microbes/L1_veilcap_crevice_v2_nat.png",
+      "runtime_size": [
+        212,
+        512
+      ],
+      "visible_tissue_px": 38187
+    }
+  ],
+  "version": "V3.4_Stage_C22_Production_Visual_Refinement"
+}

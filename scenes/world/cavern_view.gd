@@ -4,7 +4,7 @@ const Sim = preload("res://colony.gd")
 const ProcArt = preload("res://scenes/world/procedural_art.gd")
 const BiomeArt = preload("res://scenes/world/biome_art.gd")
 const WaterLayerScript = preload("res://scenes/world/water_layer.gd")
-const GlowmossLayerScript = preload("res://scenes/world/glowmoss_layer.gd")
+const GlowmossLayerScript = preload("res://scenes/world/glowmoss/glowmoss_layer_v34.gd")
 const FgTerrainShader = preload("res://scenes/world/fg_terrain.gdshader")
 const STONE_TEX_PATH := "res://assets/textures/stone_basalt_seamless.png"
 const DIRT_POOR_TEX_PATH := "res://assets/textures/dirt_poor_dry_seamless.png"
@@ -39,9 +39,10 @@ var _baked_load_rev: int = -1
 var _prev_cells: Dictionary = {}
 var _prev_water_keys: Dictionary = {}
 var _prev_floor_keys: Dictionary = {}
+var _prev_machine_keys: Dictionary = {}
 var _prev_dirt_richness: Dictionary = {}
 var _prev_dirt_moisture: Dictionary = {}
-var _moss_density: Dictionary = {} # Vector2i -> int (1..3), computed once per new map
+var _moss_density: Dictionary = {} # Legacy V2.2 density map (retained for rollback compatibility)
 var show_glowmoss: bool = true
 
 func _ready() -> void:
@@ -149,6 +150,10 @@ func sync(sim, registry) -> void:
 	if _glowmoss_layer != null:
 		_glowmoss_layer.visible = show_glowmoss
 
+	var current_machine_keys: Dictionary = {}
+	for mp in sim.machines:
+		current_machine_keys[mp] = int(sim.machines[mp])
+
 	if _baked_sim_id != sim_id or _baked_world_seed != world_seed_val or _baked_load_rev != load_rev_val:
 		_baked_sim_id = sim_id
 		_baked_world_seed = world_seed_val
@@ -161,39 +166,48 @@ func sync(sim, registry) -> void:
 				sim.glowmoss_occupancy = _moss_density.duplicate()
 		_full_bake_terrain(sim, current_water_keys)
 		if _glowmoss_layer != null:
-			_glowmoss_layer.rebuild_all(sim, _moss_density)
+			if _glowmoss_layer.has_method("rebuild_from_sim"):
+				_glowmoss_layer.rebuild_from_sim(sim)
+			else:
+				_glowmoss_layer.rebuild_all(sim, _moss_density)
 	else:
 		var dirty: Dictionary = {}
-		var moss_dirty_rows: Dictionary = {}
+		var glowmoss_changed_tiles: Array = []
 		# Detect added/removed/changed solid terrain cells
 		for p in sim.cells:
 			if not _prev_cells.has(p) or _prev_cells[p] != sim.cells[p]:
 				_mark_dirty_neighborhood(dirty, p)
 				_erase_moss_cell(sim, p)
-				_mark_moss_dirty_rows(moss_dirty_rows, p.y)
+				glowmoss_changed_tiles.append(p)
 		for p in _prev_cells:
 			if not sim.cells.has(p):
 				_mark_dirty_neighborhood(dirty, p)
-				# Freshly excavated surface & anything supported on it stays bare
 				_erase_moss_cell(sim, p)
 				_erase_moss_cell(sim, p + Vector2i.UP)
-				_mark_moss_dirty_rows(moss_dirty_rows, p.y)
-		# Detect water shoreline changes (moist soil tinting)
+				glowmoss_changed_tiles.append(p)
+		# Detect water shoreline changes (moist soil tinting + submerged colony removal)
 		for p in current_water_keys:
 			if not _prev_water_keys.has(p):
 				_mark_dirty_neighborhood(dirty, p, 2)
+				glowmoss_changed_tiles.append(p)
 		for p in _prev_water_keys:
 			if not current_water_keys.has(p):
 				_mark_dirty_neighborhood(dirty, p, 2)
-		# Detect built/removed stone floors (suppresses moss under constructed floors)
+		# Detect built/removed stone floors and machines
 		for p in current_floor_keys:
 			if not _prev_floor_keys.has(p):
 				_mark_dirty_neighborhood(dirty, p, 1)
-				moss_dirty_rows[p.y] = true
+				glowmoss_changed_tiles.append(p)
 		for p in _prev_floor_keys:
 			if not current_floor_keys.has(p):
 				_mark_dirty_neighborhood(dirty, p, 1)
-				moss_dirty_rows[p.y] = true
+				glowmoss_changed_tiles.append(p)
+		for p in current_machine_keys:
+			if not _prev_machine_keys.has(p) or _prev_machine_keys[p] != current_machine_keys[p]:
+				glowmoss_changed_tiles.append(p)
+		for p in _prev_machine_keys:
+			if not current_machine_keys.has(p):
+				glowmoss_changed_tiles.append(p)
 		# Detect dynamic richness/moisture changes on dirt cells (update affected mask cells only)
 		var dirt_prop_dirty: Dictionary = {}
 		for p in sim.dirt_richness:
@@ -205,14 +219,18 @@ func sync(sim, registry) -> void:
 
 		if not dirty.is_empty():
 			_rebake_dirty_tiles(dirty, sim, current_water_keys)
-		if not moss_dirty_rows.is_empty() and _glowmoss_layer != null:
-			_glowmoss_layer.rebuild_rows(moss_dirty_rows.keys(), sim, _moss_density)
+		if not glowmoss_changed_tiles.is_empty() and sim.has_method("revalidate_glowmoss_near"):
+			sim.revalidate_glowmoss_near(glowmoss_changed_tiles)
+		if _glowmoss_layer != null:
+			if _glowmoss_layer.has_method("sync_from_sim"):
+				_glowmoss_layer.sync_from_sim(sim)
 		if not dirt_prop_dirty.is_empty():
 			_update_fg_mask_dirty(dirt_prop_dirty, sim)
 
 	_prev_cells = sim.cells.duplicate()
 	_prev_water_keys = current_water_keys
 	_prev_floor_keys = current_floor_keys
+	_prev_machine_keys = current_machine_keys
 	_prev_dirt_richness = sim.dirt_richness.duplicate()
 	_prev_dirt_moisture = sim.dirt_moisture.duplicate()
 

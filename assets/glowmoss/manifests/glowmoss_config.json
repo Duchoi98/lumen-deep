@@ -1,0 +1,50 @@
+{
+  "stage": "V3.4 Stage C.2 \u2014 Final Ecological Composition and Biological Readability Refinement",
+  "locked_configuration": {
+    "rendering": "F3",
+    "biological_proportions": "P2",
+    "supporting_density": "D3",
+    "microbial_distribution": "M-C",
+    "microbial_emission_coverage": "E3",
+    "microbial_emission_intensity": 0.85,
+    "l3_emission_intensity": 1.08,
+    "world_tile_px": 24.0
+  },
+  "filtering_configs": {
+    "F3": {
+      "name": "Optimized Biological Rendering",
+      "mipmaps": true,
+      "fix_alpha": true,
+      "premult": true,
+      "filter_mode": 3,
+      "em_bias": -0.85
+    }
+  },
+  "exposure_modes": {
+    "X1": {
+      "name": "Stage C.1.1 Baseline Composition",
+      "l2_cluster_strength": 0.0,
+      "l1_width_mul": 1.0,
+      "satellite_prob": 0.0
+    },
+    "X2": {
+      "name": "Moderate Microbial Exposure (Recommended)",
+      "l2_cluster_strength": 0.62,
+      "l1_width_mul": 1.08,
+      "satellite_prob": 0.35
+    },
+    "X3": {
+      "name": "Prominent Microbial Exposure",
+      "l2_cluster_strength": 0.84,
+      "l1_width_mul": 1.18,
+      "satellite_prob": 0.55
+    }
+  },
+  "seeds": [
+    461,
+    777,
+    1024,
+    2048,
+    31337
+  ]
+}

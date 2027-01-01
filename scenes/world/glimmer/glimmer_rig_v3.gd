@@ -9,7 +9,7 @@ const PIGMENTATION_SHADER: Shader = preload("res://scenes/world/glimmer/shaders/
 const EYE_EXPR_SHADER: Shader = preload("res://scenes/world/glimmer/shaders/glimmer_eye_expression.gdshader")
 const MOUTH_READABILITY_SHADER: Shader = preload("res://scenes/world/glimmer/shaders/glimmer_mouth_readability.gdshader")
 
-const ASSETS_BASE := "res://prototypes/glimmer_v3_variation/assets"
+const ASSETS_BASE := "res://assets/sprites/glimmer_v3"
 const RIGS_BASE := "res://scenes/world/glimmer/rigs"
 
 const BODY_CONFIGS := {

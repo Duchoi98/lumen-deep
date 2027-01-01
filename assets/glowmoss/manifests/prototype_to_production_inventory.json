@@ -1,0 +1,1213 @@
+{
+  "total_migrated": 134,
+  "missing_count": 0,
+  "missing": [],
+  "assets": [
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_G_D_MC1_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_G_D_MC1_natural.png",
+      "bytes": 103638,
+      "sha256_16": "f44a7afdf3f8444b",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_G_D_MC1_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_G_D_MC1_em_MC.png",
+      "bytes": 14853,
+      "sha256_16": "d9172c3db75e152d",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_G_D_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_G_D_MC2_natural.png",
+      "bytes": 168126,
+      "sha256_16": "b6f7180e421a7731",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_G_D_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_G_D_MC2_em_MC.png",
+      "bytes": 35030,
+      "sha256_16": "170cb50125e41eed",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_G_D_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_G_D_MC3_natural.png",
+      "bytes": 108380,
+      "sha256_16": "f69295647509ec8e",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_G_D_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_G_D_MC3_em_MC.png",
+      "bytes": 21994,
+      "sha256_16": "380fb9f1e4c3f932",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_G_R_MC1_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_G_R_MC1_natural.png",
+      "bytes": 170733,
+      "sha256_16": "9b48958ffd7a60f3",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_G_R_MC1_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_G_R_MC1_em_MC.png",
+      "bytes": 26488,
+      "sha256_16": "22e175463ca4ff69",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_G_R_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_G_R_MC2_natural.png",
+      "bytes": 171004,
+      "sha256_16": "1ae4ee63e3914e52",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_G_R_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_G_R_MC2_em_MC.png",
+      "bytes": 33035,
+      "sha256_16": "ce3f8fbb017813c3",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_G_R_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_G_R_MC3_natural.png",
+      "bytes": 86273,
+      "sha256_16": "67e06dcf21812411",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_G_R_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_G_R_MC3_em_MC.png",
+      "bytes": 19793,
+      "sha256_16": "1adf55e757925690",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_C_D_MC1_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_C_D_MC1_natural.png",
+      "bytes": 334418,
+      "sha256_16": "ed68a0f42b7e8e1b",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_C_D_MC1_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_C_D_MC1_em_MC.png",
+      "bytes": 57012,
+      "sha256_16": "a12f94b716f78ea2",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_C_D_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_C_D_MC2_natural.png",
+      "bytes": 297886,
+      "sha256_16": "b85706f061620b9c",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_C_D_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_C_D_MC2_em_MC.png",
+      "bytes": 57199,
+      "sha256_16": "b594c5837366df6d",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_C_D_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_C_D_MC3_natural.png",
+      "bytes": 174758,
+      "sha256_16": "933ff61811cf25bd",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_C_D_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_C_D_MC3_em_MC.png",
+      "bytes": 41309,
+      "sha256_16": "637b8fd9f3f68f89",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_C_R_MC1_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_C_R_MC1_natural.png",
+      "bytes": 306860,
+      "sha256_16": "569682c78644be3a",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_C_R_MC1_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_C_R_MC1_em_MC.png",
+      "bytes": 42786,
+      "sha256_16": "378c32a3ba7de4ff",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_C_R_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_C_R_MC2_natural.png",
+      "bytes": 257535,
+      "sha256_16": "811a36d9bf5e64c9",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_C_R_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_C_R_MC2_em_MC.png",
+      "bytes": 53819,
+      "sha256_16": "b88a9e531f7bb848",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_C_R_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_C_R_MC3_natural.png",
+      "bytes": 163453,
+      "sha256_16": "6002059fef6f7811",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_C_R_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_C_R_MC3_em_MC.png",
+      "bytes": 36475,
+      "sha256_16": "25af400f0383ea08",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WL_D_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WL_D_MC2_natural.png",
+      "bytes": 258273,
+      "sha256_16": "da02c49bf54ea30b",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WL_D_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WL_D_MC2_em_MC.png",
+      "bytes": 47942,
+      "sha256_16": "767c47966a0a57a0",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WL_D_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WL_D_MC3_natural.png",
+      "bytes": 179849,
+      "sha256_16": "7bc44d48e7a3312d",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WL_D_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WL_D_MC3_em_MC.png",
+      "bytes": 40873,
+      "sha256_16": "4394e5b77dd1786a",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WR_D_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WR_D_MC2_natural.png",
+      "bytes": 258251,
+      "sha256_16": "9e270771154c8fc7",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WR_D_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WR_D_MC2_em_MC.png",
+      "bytes": 47211,
+      "sha256_16": "03a7ae910469d759",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WR_D_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WR_D_MC3_natural.png",
+      "bytes": 180003,
+      "sha256_16": "3e729601e391ef35",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WR_D_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WR_D_MC3_em_MC.png",
+      "bytes": 40079,
+      "sha256_16": "3dc2dfef7f82b3e7",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WL_R_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WL_R_MC2_natural.png",
+      "bytes": 369336,
+      "sha256_16": "e9104f84ad66ab52",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WL_R_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WL_R_MC2_em_MC.png",
+      "bytes": 67512,
+      "sha256_16": "68964f81cd55c6d7",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WL_R_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WL_R_MC3_natural.png",
+      "bytes": 186560,
+      "sha256_16": "ca979a9840c0ae66",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WL_R_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WL_R_MC3_em_MC.png",
+      "bytes": 41849,
+      "sha256_16": "2d6b616d00602b21",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WR_R_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WR_R_MC2_natural.png",
+      "bytes": 371702,
+      "sha256_16": "58c5f9c1fdfb66ee",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WR_R_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WR_R_MC2_em_MC.png",
+      "bytes": 67036,
+      "sha256_16": "aea1be325f71cf8d",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_WR_R_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_WR_R_MC3_natural.png",
+      "bytes": 187386,
+      "sha256_16": "fe23a463985e967e",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_WR_R_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_WR_R_MC3_em_MC.png",
+      "bytes": 40580,
+      "sha256_16": "5520c051f9d6ebde",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_BG_D_MC1_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_BG_D_MC1_natural.png",
+      "bytes": 523800,
+      "sha256_16": "2ed5f0573dac4bc5",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_BG_D_MC1_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG_D_MC1_em_MC.png",
+      "bytes": 77260,
+      "sha256_16": "9dec508db973e35a",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_BG_D_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_BG_D_MC2_natural.png",
+      "bytes": 466925,
+      "sha256_16": "77e9ab8511d9717b",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_BG_D_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG_D_MC2_em_MC.png",
+      "bytes": 82401,
+      "sha256_16": "84df210b8dd88b76",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_BG_D_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_BG_D_MC3_natural.png",
+      "bytes": 442939,
+      "sha256_16": "e8e96375f87fc83f",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_BG_D_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG_D_MC3_em_MC.png",
+      "bytes": 79440,
+      "sha256_16": "bb8f795478aa6a98",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_BG_R_MC1_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_BG_R_MC1_natural.png",
+      "bytes": 488681,
+      "sha256_16": "bd5725e915b9404e",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_BG_R_MC1_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG_R_MC1_em_MC.png",
+      "bytes": 68019,
+      "sha256_16": "432d871a6d410617",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_BG_R_MC2_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_BG_R_MC2_natural.png",
+      "bytes": 389019,
+      "sha256_16": "b5d4e4bb29055f49",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_BG_R_MC2_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG_R_MC2_em_MC.png",
+      "bytes": 61216,
+      "sha256_16": "a7d51693ce1c5ba0",
+      "premult_natural": false
+    },
+    {
+      "category": "L1_foundation",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/L1_BG_R_MC3_natural.png",
+      "production_res": "res://assets/glowmoss/foundations/L1_BG_R_MC3_natural.png",
+      "bytes": 404877,
+      "sha256_16": "95e674cc204ea6d7",
+      "premult_natural": true
+    },
+    {
+      "category": "L1_foundation",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1_1/artwork/dist_patterns/L1_BG_R_MC3_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG_R_MC3_em_MC.png",
+      "bytes": 63108,
+      "sha256_16": "b807e031be402757",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_A1_veinweb_runner_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_A1_veinweb_runner_natural.png",
+      "bytes": 274460,
+      "sha256_16": "fd75192001cafbd7",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_A2_pellicle_mantle_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_A2_pellicle_mantle_natural.png",
+      "bytes": 379012,
+      "sha256_16": "b21bb8c7c3a9284e",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_B1_sickle_plume_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_B1_sickle_plume_natural.png",
+      "bytes": 538117,
+      "sha256_16": "671aea3f2d6d83a8",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_B2_folded_kelpette_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_B2_folded_kelpette_natural.png",
+      "bytes": 1028628,
+      "sha256_16": "d14bb4be36b82e14",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_C1_scallop_shelf_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_C1_scallop_shelf_natural.png",
+      "bytes": 844695,
+      "sha256_16": "70b3247c93113016",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_C2_cowl_drape_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_C2_cowl_drape_natural.png",
+      "bytes": 828303,
+      "sha256_16": "97d3a258d170fb2a",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_E2_velvet_biofilm_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_E2_velvet_biofilm_natural.png",
+      "bytes": 513959,
+      "sha256_16": "384aa357d4a23492",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/reference_assets/v3_l2/GM3_F1_helix_ribbon_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/GM3_F1_helix_ribbon_natural.png",
+      "bytes": 419798,
+      "sha256_16": "c6f99290750118e7",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/L2_CEIL_drooping_frond_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/L2_CEIL_drooping_frond_natural.png",
+      "bytes": 255162,
+      "sha256_16": "b975902b28223aee",
+      "premult_natural": false
+    },
+    {
+      "category": "L2_supporting",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/L2_WALL_crevice_tuft_natural.png",
+      "production_res": "res://assets/glowmoss/supporting/L2_WALL_crevice_tuft_natural.png",
+      "bytes": 401431,
+      "sha256_16": "cf2a9d69d101d423",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/G1_lumen_stalk_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/G1_lumen_stalk_soil_natural.png",
+      "bytes": 165188,
+      "sha256_16": "a35d22fc5a91ac8e",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/G1_lumen_stalk_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/G1_lumen_stalk_soil_em.png",
+      "bytes": 57956,
+      "sha256_16": "f94a4089aab263d0",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/G2_underside_gillcup_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/G2_underside_gillcup_soil_natural.png",
+      "bytes": 197528,
+      "sha256_16": "cece07fa536b86c8",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/G2_underside_gillcup_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/G2_underside_gillcup_soil_em.png",
+      "bytes": 69835,
+      "sha256_16": "40e0ce90a81cbd2c",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/G3_cilia_fan_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/G3_cilia_fan_soil_natural.png",
+      "bytes": 286541,
+      "sha256_16": "83c98ac0152acf47",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/G3_cilia_fan_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/G3_cilia_fan_soil_em.png",
+      "bytes": 65108,
+      "sha256_16": "c1244f8a7f4cfec3",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/CE01_hanging_veil_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/CE01_hanging_veil_soil_natural.png",
+      "bytes": 272079,
+      "sha256_16": "3cb65d01e27df99c",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/CE01_hanging_veil_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/CE01_hanging_veil_soil_em.png",
+      "bytes": 77341,
+      "sha256_16": "ef3b712adf9fa961",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/CE02_pendant_bloom_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/CE02_pendant_bloom_soil_natural.png",
+      "bytes": 177023,
+      "sha256_16": "0567c0d022123371",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/CE02_pendant_bloom_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/CE02_pendant_bloom_soil_em.png",
+      "bytes": 62155,
+      "sha256_16": "3f67b911deee78ce",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/CE03_suspended_tendril_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/CE03_suspended_tendril_soil_natural.png",
+      "bytes": 190465,
+      "sha256_16": "c06d642ba36b43f3",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/CE03_suspended_tendril_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/CE03_suspended_tendril_soil_em.png",
+      "bytes": 53761,
+      "sha256_16": "83de24218ad6e029",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS01_left_wall_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS01_left_wall_soil_natural.png",
+      "bytes": 321521,
+      "sha256_16": "cc843c7f49275d89",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS01_left_wall_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS01_left_wall_soil_em.png",
+      "bytes": 97880,
+      "sha256_16": "e4fab361d3ea32bb",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS01_front_bg_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS01_front_bg_soil_natural.png",
+      "bytes": 411337,
+      "sha256_16": "10c327e78a0761b7",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS01_front_bg_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS01_front_bg_soil_em.png",
+      "bytes": 98220,
+      "sha256_16": "214ac174c971d254",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS01_right_wall_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS01_right_wall_soil_natural.png",
+      "bytes": 320854,
+      "sha256_16": "8199063134290131",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS01_right_wall_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS01_right_wall_soil_em.png",
+      "bytes": 99119,
+      "sha256_16": "536560a95733de12",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS02_left_wall_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS02_left_wall_soil_natural.png",
+      "bytes": 279609,
+      "sha256_16": "3730ebd3b548f909",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS02_left_wall_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS02_left_wall_soil_em.png",
+      "bytes": 93077,
+      "sha256_16": "cad208026c06bed3",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS02_front_bg_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS02_front_bg_soil_natural.png",
+      "bytes": 319477,
+      "sha256_16": "53123b1823931b77",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS02_front_bg_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS02_front_bg_soil_em.png",
+      "bytes": 102401,
+      "sha256_16": "966e4b76296a8c2b",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS02_right_wall_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS02_right_wall_soil_natural.png",
+      "bytes": 282082,
+      "sha256_16": "1a2e31be8f553e23",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS02_right_wall_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS02_right_wall_soil_em.png",
+      "bytes": 94504,
+      "sha256_16": "5b2bc37d376e655a",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS03_left_wall_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS03_left_wall_soil_natural.png",
+      "bytes": 394850,
+      "sha256_16": "1cabfb2a674c300f",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS03_left_wall_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS03_left_wall_soil_em.png",
+      "bytes": 81557,
+      "sha256_16": "68d489e5024a2ae9",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS03_front_bg_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS03_front_bg_soil_natural.png",
+      "bytes": 317776,
+      "sha256_16": "d8d96b15189187ec",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS03_front_bg_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS03_front_bg_soil_em.png",
+      "bytes": 69823,
+      "sha256_16": "8668627b554a5522",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS03_right_wall_soil_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS03_right_wall_soil_natural.png",
+      "bytes": 397300,
+      "sha256_16": "b52ba75158176fee",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS03_right_wall_soil_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS03_right_wall_soil_em.png",
+      "bytes": 83204,
+      "sha256_16": "bd4b8c1cd0dda6e7",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/G2_underside_gillcup_basalt_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/G2_underside_gillcup_basalt_natural.png",
+      "bytes": 295381,
+      "sha256_16": "876203a607065db6",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/G2_underside_gillcup_basalt_em.png",
+      "production_res": "res://assets/glowmoss/emission/G2_underside_gillcup_basalt_em.png",
+      "bytes": 72283,
+      "sha256_16": "6e3ac695c683ffdf",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/CE01_hanging_veil_basalt_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/CE01_hanging_veil_basalt_natural.png",
+      "bytes": 189434,
+      "sha256_16": "2cbd2812b4f64c41",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/CE01_hanging_veil_basalt_em.png",
+      "production_res": "res://assets/glowmoss/emission/CE01_hanging_veil_basalt_em.png",
+      "bytes": 42721,
+      "sha256_16": "d490163c534748ce",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/WS01_left_wall_basalt_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS01_left_wall_basalt_natural.png",
+      "bytes": 303448,
+      "sha256_16": "ddee0cce6a2d1097",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/WS01_left_wall_basalt_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS01_left_wall_basalt_em.png",
+      "bytes": 33164,
+      "sha256_16": "2fbd3ae142ca7971",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/MAT_CE02_M1_establishment_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/MAT_CE02_M1_establishment_natural.png",
+      "bytes": 110338,
+      "sha256_16": "8c8ae3c85bc94e31",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/MAT_CE02_M1_establishment_em.png",
+      "production_res": "res://assets/glowmoss/emission/MAT_CE02_M1_establishment_em.png",
+      "bytes": 4581,
+      "sha256_16": "d3454fe287b42222",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/MAT_CE02_M2_early_growth_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/MAT_CE02_M2_early_growth_natural.png",
+      "bytes": 129272,
+      "sha256_16": "02d065cc3afd89a2",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/MAT_CE02_M2_early_growth_em.png",
+      "production_res": "res://assets/glowmoss/emission/MAT_CE02_M2_early_growth_em.png",
+      "bytes": 12408,
+      "sha256_16": "6ecde4284d95342b",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/MAT_CE02_M3_developing_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/MAT_CE02_M3_developing_natural.png",
+      "bytes": 140328,
+      "sha256_16": "fb5b51d45f052dd4",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/MAT_CE02_M3_developing_em.png",
+      "production_res": "res://assets/glowmoss/emission/MAT_CE02_M3_developing_em.png",
+      "bytes": 42082,
+      "sha256_16": "c7e5fcaf8bebd3af",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/MAT_CE02_M4_adult_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/MAT_CE02_M4_adult_natural.png",
+      "bytes": 177023,
+      "sha256_16": "0567c0d022123371",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/MAT_CE02_M4_adult_em.png",
+      "production_res": "res://assets/glowmoss/emission/MAT_CE02_M4_adult_em.png",
+      "bytes": 62155,
+      "sha256_16": "3f67b911deee78ce",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_luminous",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/natural_pigmentation/MAT_CE02_M5_mature_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/MAT_CE02_M5_mature_natural.png",
+      "bytes": 213068,
+      "sha256_16": "31d6d41ea100cb9b",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_luminous",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_b_2/emission_masks/MAT_CE02_M5_mature_em.png",
+      "production_res": "res://assets/glowmoss/emission/MAT_CE02_M5_mature_em.png",
+      "bytes": 75661,
+      "sha256_16": "934848ef18dcfc21",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_basalt_bg",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/WS01_front_bg_basalt_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS01_front_bg_basalt_natural.png",
+      "bytes": 301770,
+      "sha256_16": "dfb15fddb2a58d38",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_basalt_bg",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/WS01_front_bg_basalt_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS01_front_bg_basalt_em.png",
+      "bytes": 263257,
+      "sha256_16": "8d523deb6b56c1a3",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_basalt_bg",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/WS02_front_bg_basalt_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS02_front_bg_basalt_natural.png",
+      "bytes": 256173,
+      "sha256_16": "be3c75cbdeed4be4",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_basalt_bg",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/WS02_front_bg_basalt_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS02_front_bg_basalt_em.png",
+      "bytes": 160002,
+      "sha256_16": "bf41e16edd95560b",
+      "premult_natural": false
+    },
+    {
+      "category": "L3_basalt_bg",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/WS03_front_bg_basalt_natural.png",
+      "production_res": "res://assets/glowmoss/luminous/WS03_front_bg_basalt_natural.png",
+      "bytes": 321994,
+      "sha256_16": "42c61c288dea86cf",
+      "premult_natural": true
+    },
+    {
+      "category": "L3_basalt_bg",
+      "role": "emission",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_1/artwork/runtime_512/WS03_front_bg_basalt_em.png",
+      "production_res": "res://assets/glowmoss/emission/WS03_front_bg_basalt_em.png",
+      "bytes": 289660,
+      "sha256_16": "319f2a119e45e091",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG1_branching_D_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG1_branching_D_nat.png",
+      "bytes": 150465,
+      "sha256_16": "e64213939567e69a",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG1_branching_D_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG1_branching_D_em_MC.png",
+      "bytes": 38310,
+      "sha256_16": "81b7213067778bf7",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG2_asymmetric_D_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG2_asymmetric_D_nat.png",
+      "bytes": 111774,
+      "sha256_16": "c53124e5abe69afe",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG2_asymmetric_D_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG2_asymmetric_D_em_MC.png",
+      "bytes": 29139,
+      "sha256_16": "d1f2a84fa5e27d50",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG3_fragmented_D_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG3_fragmented_D_nat.png",
+      "bytes": 83403,
+      "sha256_16": "80ce0f5683c6867d",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG3_fragmented_D_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG3_fragmented_D_em_MC.png",
+      "bytes": 21293,
+      "sha256_16": "1f55f11513e96e5d",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG4_cascade_D_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG4_cascade_D_nat.png",
+      "bytes": 257076,
+      "sha256_16": "4ca0bb2d2ed3a9e3",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG4_cascade_D_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG4_cascade_D_em_MC.png",
+      "bytes": 67944,
+      "sha256_16": "a3e1635ec864b787",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG1_branching_R_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG1_branching_R_nat.png",
+      "bytes": 179350,
+      "sha256_16": "37c27d1ce2a72cf1",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG1_branching_R_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG1_branching_R_em_MC.png",
+      "bytes": 49718,
+      "sha256_16": "658ff5823c7602db",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG2_asymmetric_R_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG2_asymmetric_R_nat.png",
+      "bytes": 130144,
+      "sha256_16": "8ab18340cc54ed51",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG2_asymmetric_R_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG2_asymmetric_R_em_MC.png",
+      "bytes": 35924,
+      "sha256_16": "a64011376906a644",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG3_fragmented_R_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG3_fragmented_R_nat.png",
+      "bytes": 101045,
+      "sha256_16": "d3303b0446a7cce4",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG3_fragmented_R_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG3_fragmented_R_em_MC.png",
+      "bytes": 26682,
+      "sha256_16": "01c5e8b2f69360f9",
+      "premult_natural": false
+    },
+    {
+      "category": "BG_structure",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG4_cascade_R_nat.png",
+      "production_res": "res://assets/glowmoss/background/L1_BG4_cascade_R_nat.png",
+      "bytes": 249589,
+      "sha256_16": "a43573988d7ff057",
+      "premult_natural": true
+    },
+    {
+      "category": "BG_structure",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/bg_structures/L1_BG4_cascade_R_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_BG4_cascade_R_em_MC.png",
+      "bytes": 69167,
+      "sha256_16": "cc66fa91ee892913",
+      "premult_natural": false
+    },
+    {
+      "category": "Veilcap_microbes",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/veilcap_microbes/L1_veilcap_root_microbes_nat.png",
+      "production_res": "res://assets/glowmoss/veilcap_microbes/L1_veilcap_root_microbes_nat.png",
+      "bytes": 35498,
+      "sha256_16": "7046eb38da727169",
+      "premult_natural": true
+    },
+    {
+      "category": "Veilcap_microbes",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/veilcap_microbes/L1_veilcap_root_microbes_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_veilcap_root_microbes_em_MC.png",
+      "bytes": 8961,
+      "sha256_16": "4c41e91fe60df5a1",
+      "premult_natural": false
+    },
+    {
+      "category": "Veilcap_microbes",
+      "role": "natural",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/veilcap_microbes/L1_veilcap_crevice_microbes_nat.png",
+      "production_res": "res://assets/glowmoss/veilcap_microbes/L1_veilcap_crevice_microbes_nat.png",
+      "bytes": 36347,
+      "sha256_16": "8bd4d0ca3999e35d",
+      "premult_natural": true
+    },
+    {
+      "category": "Veilcap_microbes",
+      "role": "emission_MC",
+      "source_prototype": "prototypes/glowmoss_v3_4/stage_c_2/artwork/veilcap_microbes/L1_veilcap_crevice_microbes_em_MC.png",
+      "production_res": "res://assets/glowmoss/emission/L1_veilcap_crevice_microbes_em_MC.png",
+      "bytes": 10126,
+      "sha256_16": "8ed81f016aadf342",
+      "premult_natural": false
+    }
+  ]
+}
